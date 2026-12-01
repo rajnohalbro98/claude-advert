@@ -1,0 +1,168 @@
+/* Samsung Galaxy retail campaign — shared design system (One UI–inspired)
+   Canvas: 1080 × 1350 (4:5). All sizes are in canvas pixels.
+   Font: "Samsung Sharp Sans" when its files are present (see assets/fonts/README.md),
+   otherwise the bundled Montserrat fallback. @font-face rules are injected by build.mjs. */
+
+:root {
+  --ff: "Samsung Sharp Sans", "SamsungSharpSans", "Campaign Fallback Sans", sans-serif;
+
+  --samsung-blue: #1428A0;
+  --blue: #1D4ED8;
+  --blue-bright: #2F7BFF;
+  --blue-ice: #9CC6FF;
+  --black: #000000;
+  --ink: #0B0D12;
+  --ink-2: #3A404C;
+  --muted: #5A6170;
+  --cool-grey: #8A93A3;
+  --silver: #C9CED6;
+  --silver-2: #E4E7EC;
+  --paper: #F3F5F8;
+  --white: #FFFFFF;
+
+  --pad-x: 52px;
+  --radius-card: 34px;
+  --radius-inner: 22px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1350px; background: #000; }
+body { font-family: var(--ff); -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+
+/* ---------- page frame ---------- */
+.page {
+  position: relative; width: 1080px; height: 1350px; overflow: hidden;
+  display: flex; flex-direction: column;
+  padding: 44px var(--pad-x) 38px;
+  color: var(--fg); background: var(--bg);
+}
+.theme-light {
+  --bg: var(--paper); --fg: var(--ink); --fg-muted: var(--muted); --accent: var(--samsung-blue);
+  --card-bg: var(--white); --card-border: rgba(15, 23, 42, 0.06);
+  --card-shadow: 0 18px 40px -18px rgba(16, 24, 40, 0.22), 0 2px 8px rgba(16, 24, 40, 0.05);
+  --chip-bg: rgba(20, 40, 160, 0.08); --chip-fg: var(--samsung-blue);
+  --ph-bg: rgba(47, 123, 255, 0.12); --ph-line: rgba(20, 40, 160, 0.55);
+  --rule: rgba(15, 23, 42, 0.08);
+  --ghost-fill: linear-gradient(160deg, rgba(20,40,160,0.07), rgba(20,40,160,0.02));
+  --ghost-line: rgba(20, 40, 160, 0.35); --ghost-text: rgba(20, 40, 160, 0.65);
+}
+.theme-dark {
+  --bg: #04060B; --fg: #FFFFFF; --fg-muted: #AEB5C2; --accent: #6FA8FF;
+  --card-bg: linear-gradient(165deg, rgba(255,255,255,0.085), rgba(255,255,255,0.03));
+  --card-border: rgba(255, 255, 255, 0.10);
+  --card-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.9);
+  --chip-bg: rgba(111, 168, 255, 0.16); --chip-fg: #BFD8FF;
+  --ph-bg: rgba(111, 168, 255, 0.16); --ph-line: rgba(156, 198, 255, 0.7);
+  --rule: rgba(255, 255, 255, 0.10);
+  --ghost-fill: linear-gradient(160deg, rgba(156,198,255,0.12), rgba(156,198,255,0.03));
+  --ghost-line: rgba(156, 198, 255, 0.45); --ghost-text: rgba(191, 216, 255, 0.8);
+}
+
+/* decorative background layers */
+.bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.bg-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.page > *:not(.bg) { position: relative; z-index: 1; }
+
+/* ---------- header ---------- */
+.topbar { display: flex; align-items: center; justify-content: space-between; height: 40px; }
+.store-mark { display: flex; align-items: center; gap: 14px; }
+.store-mark img { height: 40px; width: auto; }
+.store-word { font-size: 21px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+.store-word small { font-weight: 500; letter-spacing: 0.04em; text-transform: none; color: var(--fg-muted); font-size: 21px; margin-left: 4px; }
+.top-right { display: flex; align-items: center; gap: 12px; }
+.series-chip {
+  display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 18px;
+  border-radius: 999px; font-size: 21px; font-weight: 700; letter-spacing: 0.02em;
+  background: var(--chip-bg); color: var(--chip-fg);
+}
+.series-chip i { width: 10px; height: 10px; border-radius: 50%; background: var(--blue-bright); box-shadow: 0 0 12px var(--blue-bright); }
+.page-no { font-size: 21px; font-weight: 600; color: var(--fg-muted); letter-spacing: 0.06em; }
+
+.headline {
+  margin-top: 20px; font-size: 54px; line-height: 1.02; font-weight: 700; letter-spacing: -0.012em;
+  text-transform: uppercase;
+}
+.headline span { display: block; }
+.headline.one-line span { display: inline; }
+.headline .hl-2 { color: var(--accent); }
+
+.content { flex: 1; min-height: 0; margin-top: 24px; display: flex; flex-direction: column; gap: 16px; }
+
+/* ---------- footer ---------- */
+.footer {
+  margin-top: 20px; height: 54px; display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  padding: 0 22px; border-radius: 999px; background: var(--card-bg); border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow); font-size: 21px; font-weight: 500;
+}
+.footer .fi { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; min-width: 0; }
+.footer svg { width: 24px; height: 24px; flex: none; color: var(--accent); }
+.disclaimer { margin-top: 10px; font-size: 18px; color: var(--fg-muted); text-align: center; }
+
+/* ---------- editable placeholders ---------- */
+.ph {
+  background: var(--ph-bg); border-radius: 8px; padding: 0 0.2em;
+  text-decoration: underline dashed var(--ph-line); text-decoration-thickness: 2px; text-underline-offset: 0.18em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+
+/* ---------- cards ---------- */
+.card {
+  position: relative; border-radius: var(--radius-card); background: var(--card-bg);
+  border: 1px solid var(--card-border); box-shadow: var(--card-shadow); padding: 20px 22px; min-width: 0; min-height: 0;
+}
+.chip {
+  display: inline-flex; align-items: center; height: 34px; padding: 0 13px; border-radius: 999px;
+  background: var(--chip-bg); color: var(--chip-fg); font-size: 21px; font-weight: 700; white-space: nowrap; letter-spacing: 0.01em;
+}
+.chip.ph-chip { font-weight: 600; }
+
+/* product name: "Galaxy" brand line + model line */
+.pname { line-height: 1.08; font-weight: 700; letter-spacing: -0.005em; }
+.pname .pn-brand { display: block; font-size: 21px; font-weight: 600; color: var(--fg-muted); letter-spacing: 0.01em; margin-bottom: 2px; }
+.pname .pn-model { display: block; font-size: 30px; }
+.pname.inline .pn-brand, .pname.inline .pn-model { display: inline; }
+.pname.inline .pn-brand { font-size: inherit; color: inherit; font-weight: inherit; margin: 0; }
+
+/* ---------- price hierarchy ---------- */
+.pb { display: flex; flex-direction: column; min-width: 0; }
+.pb-rrp { font-size: var(--rrp); font-weight: 500; color: var(--fg-muted); white-space: nowrap; line-height: 1.2; }
+.pb-label { margin-top: 6px; font-size: var(--lbl); font-weight: 700; letter-spacing: 0.08em; color: var(--accent); white-space: nowrap; line-height: 1.1; }
+.pb-promo { display: flex; align-items: baseline; gap: 0.08em; font-weight: 800; white-space: nowrap; line-height: 1; letter-spacing: -0.02em; margin-top: 2px; }
+.pb-cur { font-size: var(--cur); font-weight: 700; letter-spacing: 0; margin-right: 0.12em; }
+.pb-amt { font-size: var(--amt); }
+.pb-sm { --rrp: 22px; --lbl: 20px; --amt: 58px; --cur: 26px; }
+.pb-md { --rrp: 25px; --lbl: 21px; --amt: 66px; --cur: 29px; }
+.pb-lg { --rrp: 28px; --lbl: 22px; --amt: 80px; --cur: 34px; }
+.pb-xl { --rrp: 36px; --lbl: 26px; --amt: 108px; --cur: 44px; }
+
+.fb { display: flex; align-items: flex-start; gap: 10px; font-size: 22px; line-height: 1.22; font-weight: 500; min-width: 0; }
+.fb svg { width: 26px; height: 26px; flex: none; color: var(--accent); margin-top: -1px; }
+.fb b { font-weight: 700; letter-spacing: 0.04em; }
+.fb.none .fb-val { color: var(--fg-muted); }
+.fb-lg { font-size: 26px; }
+.fb-lg svg { width: 30px; height: 30px; }
+
+/* ---------- image slots ---------- */
+.slot { position: relative; display: flex; align-items: center; justify-content: center; flex: none; }
+.slot img.prod { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 22px 26px rgba(0,0,0,0.28)) drop-shadow(0 4px 6px rgba(0,0,0,0.12)); }
+.theme-dark .slot img.prod { filter: drop-shadow(0 26px 34px rgba(0,0,0,0.7)) drop-shadow(0 0 30px rgba(47,123,255,0.18)); }
+.ghost {
+  position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden;
+  background: var(--ghost-fill); border: 2px dashed var(--ghost-line);
+}
+.ghost-label {
+  font-size: 13px; font-weight: 600; letter-spacing: 0.04em; color: var(--ghost-text); white-space: nowrap; text-align: center; line-height: 1.25;
+}
+.ghost-label em { display: block; font-style: normal; font-weight: 700; letter-spacing: 0.14em; font-size: 11px; opacity: 0.85; }
+.ghost:not(.vertical) .ghost-label { white-space: normal; overflow-wrap: anywhere; padding: 0 8px; }
+.ghost.vertical .ghost-label { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 11px; }
+.ghost.vertical .ghost-label em { display: inline; }
+
+/* ---------- price matrix (rows = models, cols = variants) ---------- */
+.matrix { display: grid; gap: 12px; }
+.mx-head { font-size: 22px; font-weight: 700; color: var(--fg-muted); letter-spacing: 0.06em; text-transform: uppercase; padding-left: 4px; align-self: end; }
+.mx-cell { border-radius: var(--radius-inner); background: var(--cell-bg, rgba(127,140,160,0.08)); padding: 14px 16px; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.mx-cell.empty { background: transparent; border: none; }
+
+/* ---------- icons ---------- */
+svg.i { stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

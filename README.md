@@ -1,0 +1,114 @@
+# Samsung Galaxy promotional campaign — Samsung Experience Store (Malaysia)
+
+Ten 1080 × 1350 px (4:5) retail advertising pages for Instagram, Facebook, WhatsApp and in-store screens.
+All 66 promotional prices and freebies from the brief are generated from **one data file** (`campaign.json`) and
+checked automatically against the brief (`brief/product-list.md`).
+
+![All ten pages](output/contact-sheet.png)
+
+## Status: what is finished and what is still needed
+
+| Item | Status |
+|---|---|
+| 10 page layouts, One UI–inspired design, price hierarchy, freebies | ✅ Done. QC passes: no overflow, overlap or tiny text; promo price is the largest text on every page |
+| All products, variants, promo prices and freebies from the brief | ✅ 66 price entries, verified line by line against the brief (`npm run qc`) |
+| **Product images** | ⬜ **Not included.** 44 image slots are waiting for licensed Shutterstock files. Each shows a dashed outline with the file name it expects. See [`docs/IMAGE_SOURCING.md`](docs/IMAGE_SOURCING.md) |
+| **Samsung Sharp Sans** | ⬜ **Not included.** It is Samsung's proprietary typeface and can't be redistributed. Pages render in Montserrat (OFL), a geometric stand-in of similar width. Drop the font files in `assets/fonts/` and rebuild ([how](assets/fonts/README.md)) |
+| RRP values | ⬜ Placeholder `RM [RRP]` on every price. No RRP was supplied, so none were invented |
+| Store location, contact number, validity dates | ⬜ Placeholders `[Store location]`, `[Contact number]`, `[Campaign validity dates]` |
+| Offer conditions (A07 4G, Buds 4, Buds 4 Pro, Watch Ultra 2) | ⬜ Placeholders `[Variant]` / `[Condition]`. The brief gives two prices but not what separates them |
+| Page 9 bundle price and bundle freebie | ⬜ Placeholders `RM [Price]` / `[Freebie]`. No bundle offers were invented |
+| Store logo | Optional. Text "SAMSUNG EXPERIENCE STORE" is used until `assets/brand/store-logo.png` exists |
+
+Placeholders are drawn with a blue tint and dashed underline so they can't be missed. Don't publish a page
+while any are still visible.
+
+## Pages
+
+| # | File | Headline | Contents |
+|---|---|---|---|
+| 1 | `output/page-01-galaxy-a-series-budget.png` | BIG VALUE. BIGGER POSSIBILITIES. | A06 5G, A07 4G (×2), A07 5G, A07s, A08, A17 LTE, A17 5G, A18 64GB |
+| 2 | `output/page-02-galaxy-a-series-mid-range.png` | UPGRADE YOUR EVERYDAY. | Hero A57 (3 variants), A18 128GB, A26, A27, A37 |
+| 3 | `output/page-03-galaxy-s-series.png` | PREMIUM POWER. EXCEPTIONAL VALUE. | Hero S26 Ultra (256/512/1TB), S26+, S26, S26 FE Activated, S25 FE |
+| 4 | `output/page-04-galaxy-z-series.png` | UNFOLD YOUR NEXT EXPERIENCE. | Flip 8, Fold 8, Fold 8 Ultra: each shown folded and unfolded |
+| 5 | `output/page-05-galaxy-tab-ultra.png` | YOUR WORLD. ON A BIGGER SCREEN. | Hero Tab S11 Ultra (4 variants), Tab S10 Ultra WiFi |
+| 6 | `output/page-06-galaxy-tab-fe-and-s.png` | PRODUCTIVITY MEETS ENTERTAINMENT. | Hero Tab S12 Ultra, Tab S12+, Tab S10 FE+ (WiFi / 5G each) |
+| 7 | `output/page-07-galaxy-buds.png` | MAKE EVERY MOMENT SOUND BETTER. | Buds 4 Pro (×2), Buds 4 (×2), Buds 3 Pro, Buds 3, Buds 3 FE, Buds 2 Pro, Buds Core |
+| 8 | `output/page-08-galaxy-watch.png` | TIME TO LEVEL UP. | Watch Ultra column (rugged) + Watch 9, Watch 8, Watch 8 Classic, Watch 6, Watch 4, Fit 3 |
+| 9 | `output/page-09-galaxy-ecosystem.png` | BETTER TOGETHER. | 3 pairings with individual promo prices + editable bundle price and freebie |
+| 10 | `output/page-10-grand-promotion-hero.png` | YOUR NEXT GALAXY STARTS HERE. | S26 Ultra hero + Flip 8, A57, Tab S12 Ultra, Buds 3 Pro, Watch 9 + "VISIT US TODAY" |
+
+Hi-res copies at 2160 × 2700 are in `output/hires/`. The contact sheet is `output/contact-sheet.png`.
+The full QC results are in [`docs/QC_REPORT.md`](docs/QC_REPORT.md).
+
+## Editing
+
+Everything you would normally change lives in `campaign.json`. Leave a value as `null` to keep its placeholder.
+
+```jsonc
+"store": {
+  "brand": "Samsung Experience Store",      // text shown in every header and the page-10 CTA tile
+  "location": "Lot 1-23, Example Mall, KL",  // footer, every page
+  "contact": "+60 3-1234 5678",
+  "validity": "1–31 December 2026",
+  "disclaimer": "Terms & conditions apply."  // optional line under the footer (null = hidden)
+},
+"products": {
+  "a17-5g": { "name": "Galaxy A17 5G", "offers": [ { "promo": 1399, "rrp": 1499, "freebie": "25W adapter" } ] },
+  "buds4":  { "offers": [ { "condition": "With trade-in", "promo": 599, ... }, { "condition": "Standard", "promo": 699, ... } ] }
+}
+```
+
+- **RRP:** enter the official RRP as a number (`"rrp": 1499`). QC warns if an RRP is below its promo price.
+  No discount or "save RM…" text is ever generated.
+- **Two-price items:** fill `variant` (A07 4G) or `condition` (Buds 4, Buds 4 Pro, Watch Ultra 2).
+- **Page 9 bundles:** change the paired items with `"items": ["s26#0", "buds3-pro#0"]`, where `#n` is the offer index.
+  Fill `bundlePrice` and `bundleFreebie` only with official values.
+- **Page 10:** pick `hero` and `featured` offers the same way. QC requires one product from each series.
+- Promo prices and freebies are checked against `brief/product-list.md`. If the brief changes, update that file
+  too, or QC will fail.
+
+## Adding images, font and logo
+
+- Product images: save licensed files as `assets/products/<slot>.png` (or .webp/.jpg). The slot names, the
+  Shutterstock search for each and the licence rules are in [`docs/IMAGE_SOURCING.md`](docs/IMAGE_SOURCING.md).
+- Font: [`assets/fonts/README.md`](assets/fonts/README.md).
+- Logo: `assets/brand/store-logo.png` (transparent PNG).
+- Optional background photos: `assets/backgrounds/page-NN.jpg`.
+
+Then rebuild. Images are always scaled with `object-fit: contain`, so they are never stretched or cropped.
+
+## Building
+
+Requires Node 18+ and Playwright's Chromium.
+
+```bash
+npm install              # installs Playwright (once)
+npx playwright install chromium
+npm run all              # build PNGs → refresh docs/IMAGE_SOURCING.md → run QC
+```
+
+| Command | Does |
+|---|---|
+| `npm run build` | Renders `build/*.html` and `output/*.png` + `output/hires/*@2x.png` + contact sheet, and measures every page |
+| `npm run qc` | Checks names, prices and freebies against the brief, then layout (overflow, overlaps, text on images, font sizes, promo hierarchy), and writes `docs/QC_REPORT.md`. Exits non-zero on failure |
+| `npm run sourcing` | Regenerates the image-slot checklist in `docs/IMAGE_SOURCING.md` |
+
+Run QC again after adding the real font or images: Samsung Sharp Sans has different widths from the
+fallback, and QC flags anything that no longer fits.
+
+## Design system
+
+- **Canvas:** 1080 × 1350, 52 px side margins, a fixed header (store mark, series chip, page number, two-tone
+  headline) and a fixed footer (location · contact · validity) on every page.
+- **Price hierarchy:** RRP line → `PROMO PRICE` label → promo amount (800 weight) → `FREEBIE:` line. The promo
+  amount is 2.6–3× the RRP size and larger than every other text on the page, headline included (54 px vs 58 px
+  or more). No customer-facing text is under 20 px.
+- **Colour:** Samsung Blue `#1428A0`, One UI accent `#2F7BFF`, black, white, silver `#C9CED6`, cool grey `#8A93A3`.
+  Light pages: A series, Tab FE/S, Watch, Ecosystem. Dark pages: S, Z, Tab Ultra, Buds, the hero cover.
+- **Surfaces:** 34 px-radius cards, soft shadows, glass panels on dark pages, rugged textured panel for the
+  Watch Ultra column, and claim-free One UI shapes (toggle, slider, calendar dots) on page 5.
+- Source: `src/render.mjs` (templates), `src/styles.css` (atoms), `src/layouts.css` (page layouts),
+  `src/build.mjs` (render + measure), `src/qc.mjs`, `src/sourcing.mjs`.
+
+The Samsung logo and wordmark are not recreated anywhere. Use the official brand assets supplied to your store.

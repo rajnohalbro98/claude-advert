@@ -1,0 +1,19 @@
+{
+  "name": "samsung-galaxy-retail-campaign",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "10-page Samsung Galaxy retail promotion (1080x1350) generated from campaign.json, with automated QC against the brief.",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "qc": "node src/qc.mjs",
+    "sourcing": "node src/sourcing.mjs",
+    "all": "node src/build.mjs && node src/sourcing.mjs && node src/qc.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.45.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
