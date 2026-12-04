@@ -58,6 +58,10 @@ dashed outline labelled with the file name it expects. Nothing is redrawn or gen
 6. Run \`npm run all\`. The slot picks the file up automatically, with object-fit: contain, so it is never
    distorted. QC then checks that no text overlaps the image.
 
+**Without a command line:** on GitHub, open \`assets/products\` on the campaign branch, choose **Add file → Upload
+files**, drop the images in and commit to the same branch. If the file names don't match the slots, list which
+product each file is and they can be renamed and checked before the rebuild.
+
 If no licensable image of the exact model exists, you may use the closest model **only** where it looks the
 same. Do not present a different model as the advertised product. Record any substitution in the notes column of
 your own tracker.

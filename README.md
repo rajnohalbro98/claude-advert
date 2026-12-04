@@ -41,7 +41,32 @@ while any are still visible.
 Hi-res copies at 2160 × 2700 are in `output/hires/`. The contact sheet is `output/contact-sheet.png`.
 The full QC results are in [`docs/QC_REPORT.md`](docs/QC_REPORT.md).
 
-## Editing
+## Filling in RRPs, store details and bundles (no code needed)
+
+1. Open **[`forms/campaign-details.xlsx`](forms/campaign-details.xlsx)** in Excel, Google Sheets or Numbers.
+   - **Prices:** all 66 price entries with their promo price and freebie. Type the official RRP in the yellow
+     column, and for A07 4G, Buds 4, Buds 4 Pro and Watch Ultra 2 enter the yellow label that separates their two
+     prices. Leave a cell blank to keep its placeholder.
+   - **Store & bundles:** location, contact number, validity dates, optional disclaimer, page-9 bundle price and
+     freebie (official offers only).
+   - **Images:** the 44 product-image slots with a Shutterstock search link each, plus tick columns for your
+     licence checks.
+   Promo prices and freebies are grey: they come from the brief and are never read back from the sheet.
+2. Upload the filled file to `forms/` on this branch (GitHub → **Add file → Upload files**), or paste the rows
+   into the chat.
+3. Apply it and rebuild:
+
+   ```bash
+   npm run form:apply -- forms/campaign-details.xlsx   # copies the yellow cells into campaign.json
+   npm run all                                          # rebuild, QC, refresh the form
+   ```
+
+   `form:apply` lists every change, refuses non-numeric prices and edited IDs, and warns when an RRP is below its
+   promo price. `npm run form` regenerates the form from `campaign.json` at any time.
+
+Footer text wraps to two lines inside the footer when it has to. If an address is still too long, QC reports it.
+
+## Editing campaign.json directly
 
 Everything you would normally change lives in `campaign.json`. Leave a value as `null` to keep its placeholder.
 
@@ -61,7 +86,8 @@ Everything you would normally change lives in `campaign.json`. Leave a value as 
 
 - **RRP:** enter the official RRP as a number (`"rrp": 1499`). QC warns if an RRP is below its promo price.
   No discount or "save RM…" text is ever generated.
-- **Two-price items:** fill `variant` (A07 4G) or `condition` (Buds 4, Buds 4 Pro, Watch Ultra 2).
+- **Two-price items:** fill `variantLabel` (A07 4G) or `condition` (Buds 4, Buds 4 Pro, Watch Ultra 2). These
+  labels are not part of the brief's product names, so filling them never affects the brief check.
 - **Page 9 bundles:** change the paired items with `"items": ["s26#0", "buds3-pro#0"]`, where `#n` is the offer index.
   Fill `bundlePrice` and `bundleFreebie` only with official values.
 - **Page 10:** pick `hero` and `featured` offers the same way. QC requires one product from each series.
@@ -71,7 +97,9 @@ Everything you would normally change lives in `campaign.json`. Leave a value as 
 ## Adding images, font and logo
 
 - Product images: save licensed files as `assets/products/<slot>.png` (or .webp/.jpg). The slot names, the
-  Shutterstock search for each and the licence rules are in [`docs/IMAGE_SOURCING.md`](docs/IMAGE_SOURCING.md).
+  Shutterstock search for each and the licence rules are in [`docs/IMAGE_SOURCING.md`](docs/IMAGE_SOURCING.md)
+  and the form's **Images** sheet. Without a command line: GitHub → `assets/products` on this branch →
+  **Add file → Upload files**. Transparent PNGs at 1200 px or more on the long side work best.
 - Font: [`assets/fonts/README.md`](assets/fonts/README.md).
 - Logo: `assets/brand/store-logo.png` (transparent PNG).
 - Optional background photos: `assets/backgrounds/page-NN.jpg`.
@@ -93,6 +121,7 @@ npm run all              # build PNGs → refresh docs/IMAGE_SOURCING.md → run
 | `npm run build` | Renders `build/*.html` and `output/*.png` + `output/hires/*@2x.png` + contact sheet, and measures every page |
 | `npm run qc` | Checks names, prices and freebies against the brief, then layout (overflow, overlaps, text on images, font sizes, promo hierarchy), and writes `docs/QC_REPORT.md`. Exits non-zero on failure |
 | `npm run sourcing` | Regenerates the image-slot checklist in `docs/IMAGE_SOURCING.md` |
+| `npm run form` / `npm run form:apply -- <file>` | Writes the fill-in spreadsheet / copies a filled one into `campaign.json` (needs Python 3 + `pip install openpyxl`) |
 
 Run QC again after adding the real font or images: Samsung Sharp Sans has different widths from the
 fallback, and QC flags anything that no longer fits.

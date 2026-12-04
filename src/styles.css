@@ -91,12 +91,18 @@ body { font-family: var(--ff); -webkit-font-smoothing: antialiased; text-renderi
 /* ---------- footer ---------- */
 .footer {
   margin-top: 20px; height: 54px; display: flex; align-items: center; justify-content: space-between; gap: 18px;
-  padding: 0 22px; border-radius: 999px; background: var(--card-bg); border: 1px solid var(--card-border);
-  box-shadow: var(--card-shadow); font-size: 21px; font-weight: 500;
+  padding: 0 24px; border-radius: 999px; background: var(--card-bg); border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow); font-size: 21px; font-weight: 500; line-height: 1.08;
 }
-.footer .fi { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; min-width: 0; }
+/* Long store details wrap to two balanced lines inside the same 54px pill; QC flags anything longer. */
+.footer .fi { display: inline-flex; align-items: center; gap: 10px; min-width: 0; flex: 0 1 auto; }
+.footer .fi-tel { flex: none; white-space: nowrap; }
+.footer .ft { min-width: 0; text-wrap: balance; }
 .footer svg { width: 24px; height: 24px; flex: none; color: var(--accent); }
-.disclaimer { margin-top: 10px; font-size: 18px; color: var(--fg-muted); text-align: center; }
+/* The optional disclaimer line takes its height from the bottom margin, so page layouts keep their space. */
+.page.has-disclaimer { padding-bottom: 16px; }
+.has-disclaimer .footer { margin-top: 16px; }
+.disclaimer { margin-top: 6px; font-size: 20px; line-height: 1.1; color: var(--fg-muted); text-align: center; white-space: nowrap; }
 
 /* ---------- editable placeholders ---------- */
 .ph {

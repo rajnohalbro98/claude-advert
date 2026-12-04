@@ -104,6 +104,7 @@ export function createRenderer({ root, data, outDir }) {
   function chips(o, cls = '') {
     let out = '';
     if ('variant' in o) out += `<span class="chip">${val(o.variant, P.variant)}</span>`;
+    if ('variantLabel' in o) out += `<span class="chip">${val(o.variantLabel, P.variant)}</span>`; // store-supplied label, not part of the brief name
     if ('condition' in o) out += `<span class="chip">${val(o.condition, P.condition)}</span>`;
     return out ? `<div class="chips ${cls}">${out}</div>` : '';
   }
@@ -256,9 +257,9 @@ export function createRenderer({ root, data, outDir }) {
   function footer() {
     const s = data.store;
     return `<div class="footer">
-        <span class="fi">${ICON.pin}${val(s.location, P.location)}</span>
-        <span class="fi">${ICON.phone}${val(s.contact, P.contact)}</span>
-        <span class="fi">${ICON.cal}Valid: ${val(s.validity, P.validity)}</span>
+        <span class="fi fi-loc">${ICON.pin}<span class="ft">${val(s.location, P.location)}</span></span>
+        <span class="fi fi-tel">${ICON.phone}<span class="ft">${val(s.contact, P.contact)}</span></span>
+        <span class="fi fi-date">${ICON.cal}<span class="ft">Valid: ${val(s.validity, P.validity)}</span></span>
       </div>${s.disclaimer ? `<div class="disclaimer">${esc(s.disclaimer)}</div>` : ''}`;
   }
   function bg(pg, decor) {
@@ -414,7 +415,7 @@ export function createRenderer({ root, data, outDir }) {
 <link rel="stylesheet" href="${rel(path.join(root, 'src/styles.css'))}">
 <link rel="stylesheet" href="${rel(path.join(root, 'src/layouts.css'))}">
 </head><body>
-<main class="page theme-${THEME[pg.layout]} L-${pg.layout}" data-page="${pg.n}">
+<main class="page theme-${THEME[pg.layout]} L-${pg.layout}${data.store.disclaimer ? ' has-disclaimer' : ''}" data-page="${pg.n}">
   ${bg(pg, DECOR[pg.layout] ?? '')}
   ${header(pg)}
   <section class="content">${body}</section>

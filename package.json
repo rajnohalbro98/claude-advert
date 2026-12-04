@@ -8,7 +8,9 @@
     "build": "node src/build.mjs",
     "qc": "node src/qc.mjs",
     "sourcing": "node src/sourcing.mjs",
-    "all": "node src/build.mjs && node src/sourcing.mjs && node src/qc.mjs"
+    "all": "node src/build.mjs && node src/sourcing.mjs && node src/qc.mjs && python3 src/form.py make",
+    "form": "python3 src/form.py make",
+    "form:apply": "python3 src/form.py apply"
   },
   "devDependencies": {
     "playwright": "^1.45.0"

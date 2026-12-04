@@ -62,7 +62,7 @@ function measurePage() {
   const label = (el) => (el.className && typeof el.className === 'string' ? el.className.split(' ')[0] : el.tagName.toLowerCase());
 
   // 1. text outside its card / outside the canvas
-  const containersOf = (el) => { const out = []; let n = el.parentElement; while (n && n !== page) { if (n.matches('.mx-cell, .card, .content')) out.push(n); n = n.parentElement; } return out; };
+  const containersOf = (el) => { const out = []; let n = el.parentElement; while (n && n !== page) { if (n.matches('.mx-cell, .card, .content, .footer')) out.push(n); n = n.parentElement; } return out; };
   for (const t of textRects) {
     const boxes = containersOf(t.el).map((c) => c.getBoundingClientRect());
     for (const r of t.rects) {

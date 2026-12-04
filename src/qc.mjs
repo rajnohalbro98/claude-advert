@@ -77,7 +77,7 @@ for (const pg of data.pages.filter((p) => p.n <= 8)) {
     }
     if ((x.o.freebie ?? null) !== expected) fail(`Page ${pg.n}: "${x.full}" freebie is ${JSON.stringify(x.o.freebie)}, brief says ${JSON.stringify(expected)}`);
     if (x.o.rrp != null && x.o.rrp < x.o.promo) warn(`Page ${pg.n}: "${x.full}" RRP ${money(x.o.rrp)} is below the promo price ${money(x.o.promo)}`);
-    rows.push({ page: pg.n, name: x.full, extra: x.o.condition !== undefined ? 'condition' : (x.o.variant === null ? 'variant' : ''), rrp: x.o.rrp, promo: x.o.promo, freebie: x.o.freebie, offer: x.o });
+    rows.push({ page: pg.n, name: x.full, extra: 'condition' in x.o ? 'condition' : ('variantLabel' in x.o ? 'variant' : ''), rrp: x.o.rrp, promo: x.o.promo, freebie: x.o.freebie, offer: x.o });
   }
   if (b.products.reduce((a, p) => a + p.prices.length, 0) !== offers.length) fail(`Page ${pg.n}: brief lists ${b.products.reduce((a, p) => a + p.prices.length, 0)} prices, campaign has ${offers.length}`);
 }
@@ -122,7 +122,7 @@ else {
 // ---------- report ----------
 const rrpNull = rows.filter((r) => r.rrp == null).length;
 const fbText = (f) => (f == null ? `${data.placeholders.noFreebie} (none specified)` : f);
-const extraText = (r) => (r.extra === 'condition' ? (r.offer.condition ?? data.placeholders.condition) : r.extra === 'variant' ? (r.offer.variant ?? data.placeholders.variant) : '');
+const extraText = (r) => (r.extra === 'condition' ? (r.offer.condition ?? data.placeholders.condition) : r.extra === 'variant' ? (r.offer.variantLabel ?? data.placeholders.variant) : '');
 const font = dom?.pages[0]?.sharpAvailable ? 'Samsung Sharp Sans (from assets/fonts/)' : 'Montserrat fallback — Samsung Sharp Sans files not supplied (see assets/fonts/README.md)';
 const ok = (b) => (b ? '✅' : '❌');
 
