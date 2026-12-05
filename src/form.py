@@ -90,13 +90,6 @@ def title(ws, text, note):
     ws['A2'].font = Font(italic=True, color=GREY)
 
 
-def protect(ws):
-    ws.protection.sheet = True
-    ws.protection.formatColumns = False
-    ws.protection.formatRows = False
-    ws.protection.formatCells = False
-
-
 def make(out):
     data = load()
     wb = Workbook()
@@ -110,7 +103,7 @@ def make(out):
         ('Prices', 'Four products have two promo prices in the brief but nothing that says which is which (A07 4G, Buds 4, Buds 4 Pro, Watch Ultra 2). Their "Label" cells are yellow: enter what separates the two prices. That text appears as a chip next to the price.'),
         ('Store & bundles', 'Store location, contact number and campaign validity dates appear in the footer of every page. Bundle price and bundle freebie (page 9) only if they are official offers: leave them blank otherwise.'),
         ('Images', 'Checklist of the 44 product photos the pages need, with a Shutterstock search link for each. The two tick columns are for your own licence tracking; they are not read back.'),
-        ('Grey cells', 'Promo prices and freebies come from your brief and cannot be changed here. To change one, say so in the chat (the brief file and the QC check are updated together).'),
+        ('Grey cells', 'Promo prices and freebies come from your brief. They are not read back, so editing them here changes nothing. To change one, say so in the chat (the brief file and the QC check are updated together).'),
         ('Send it back', 'Upload the filled file to the forms/ folder of the GitHub branch (Add file > Upload files), or copy the filled rows and paste them into the Claude chat. The pages are then rebuilt and re-checked.'),
     ]
     ws.append([])
@@ -156,7 +149,6 @@ def make(out):
         ws.cell(row=r, column=9).protection = Protection(locked=False)
         ws.cell(row=r, column=9).alignment = WRAP
     ws.freeze_panes = ws.cell(row=hr + 1, column=4)
-    protect(ws)
 
     # --- Store & bundles
     ws = wb.create_sheet('Store & bundles')
@@ -193,7 +185,6 @@ def make(out):
     ws.append([])
     ws.append(['', 'Only enter a bundle price or freebie that is an official offer. Leave blank otherwise.'])
     ws.cell(row=ws.max_row, column=2).font = Font(italic=True, color=GREY)
-    protect(ws)
 
     # --- Images
     ws = wb.create_sheet('Images')
