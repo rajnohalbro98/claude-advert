@@ -14,10 +14,10 @@ checked automatically against the brief (`brief/product-list.md`).
 | All products, variants, promo prices and freebies from the brief | ✅ 66 price entries, verified line by line against the brief (`npm run qc`) |
 | **Product images** | ⬜ **Not included.** 44 image slots are waiting for licensed Shutterstock files. Each shows a dashed outline with the file name it expects. See [`docs/IMAGE_SOURCING.md`](docs/IMAGE_SOURCING.md) |
 | **Samsung Sharp Sans** | ⬜ **Not included.** It is Samsung's proprietary typeface and can't be redistributed. Pages render in Montserrat (OFL), a geometric stand-in of similar width. Drop the font files in `assets/fonts/` and rebuild ([how](assets/fonts/README.md)) |
-| RRP values | ⬜ Placeholder `RM [RRP]` on every price. No RRP was supplied, so none were invented |
-| Store location, contact number, validity dates | ⬜ Placeholders `[Store location]`, `[Contact number]`, `[Campaign validity dates]` |
-| Offer conditions (A07 4G, Buds 4, Buds 4 Pro, Watch Ultra 2) | ⬜ Placeholders `[Variant]` / `[Condition]`. The brief gives two prices but not what separates them |
-| Page 9 bundle price and bundle freebie | ⬜ Placeholders `RM [Price]` / `[Freebie]`. No bundle offers were invented |
+| RRP values | 🟨 60 of 66 entered from the store's form. Still `RM [RRP]`: A06 5G, A17 5G (the RM1,299 entered is below its RM1,399 promo price, so it was not applied), Watch 8 40mm and 44mm, Watch 6, Watch 4 |
+| Store location, contact number, validity dates | 🟨 Location and dates entered. `[Contact number]` still a placeholder |
+| Offer conditions (A07 4G, Buds 4, Buds 4 Pro, Watch Ultra 2) | 🟨 A07 4G labelled. Buds 4, Buds 4 Pro and Watch Ultra 2 still show `[Condition]`: the brief gives two prices but not what separates them |
+| Page 9 bundle price and bundle freebie | ✅ The store confirmed there are no bundle offers, so those boxes are hidden (`"bundleOffer": false`) and the pairings show individual prices only |
 | Store logo | Optional. Text "SAMSUNG EXPERIENCE STORE" is used until `assets/brand/store-logo.png` exists |
 
 Placeholders are drawn with a blue tint and dashed underline so they can't be missed. Don't publish a page

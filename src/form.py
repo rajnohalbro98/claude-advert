@@ -35,6 +35,7 @@ STORE_FIELDS = [
     ('validity', 'Campaign validity dates', 'Footer of every page, shown as "Valid: …", e.g. "1–31 December 2026".'),
     ('disclaimer', 'Disclaimer (optional)', 'Small line under the footer, e.g. "Terms and conditions apply." Leave blank to hide it.'),
 ]
+NO_BUNDLE = re.compile(r'^(no bundle( offer)?|none|no|n/a|-|—)$', re.I)
 LABEL_HINT = {
     'variantLabel': 'The brief gives two prices. What separates them (e.g. the RAM/storage of each)?',
     'condition': 'The brief gives two prices. What condition applies to this price?',
@@ -170,7 +171,7 @@ def make(out):
     ws.column_dimensions['C'].width = 22
     ws.column_dimensions['D'].width = 40
     for bi, b in enumerate(p9['bundles']):
-        ws.append([f'bundle.{bi}', b['title'], b.get('bundlePrice'), b.get('bundleFreebie'),
+        ws.append([f'bundle.{bi}', b['title'], b.get('bundlePrice'), b.get('bundleFreebie') if b.get('bundleOffer', True) else 'no bundle',
                    ' + '.join(offer_name(data, ref) for ref in b['items'])])
         r = ws.max_row
         for c in (3, 4):
@@ -183,7 +184,7 @@ def make(out):
     ws.add_data_validation(bdv)
     bdv.add(f'C{ws.max_row - len(p9["bundles"]) + 1}:C{ws.max_row}')
     ws.append([])
-    ws.append(['', 'Only enter a bundle price or freebie that is an official offer. Leave blank otherwise.'])
+    ws.append(['', 'Only enter a bundle price or freebie that is an official offer. Type "no bundle" to hide both boxes for that pairing.'])
     ws.cell(row=ws.max_row, column=2).font = Font(italic=True, color=GREY)
 
     # --- Images
@@ -281,11 +282,14 @@ def read_form(path, data):
         if row[4] is not None and money(row[4], f'Prices {ref} promo') != o['promo']:
             warnings.append(f'{label}: promo price in the sheet ({row[4]}) differs from the brief. Ignored: promo prices only come from the brief.')
         rrp = money(row[6], f'Prices {label}, RRP')
+        if rrp is not None and rrp < o['promo']:
+            warnings.append(f'{label}: RRP RM{rrp:,} is below the promo price, so it was NOT applied. Check the figure.')
+            rrp = o.get('rrp')
         if rrp != o.get('rrp'):
             no['rrp'] = rrp
             changes.append(f"{label}: RRP {('RM%s' % format(o['rrp'], ',')) if o.get('rrp') else '[RRP]'} -> {('RM%s' % format(rrp, ',')) if rrp else '[RRP]'}")
-        if rrp is not None and rrp < o['promo']:
-            warnings.append(f'{label}: RRP RM{rrp:,} is below the promo price. Check it.')
+        if rrp is not None and rrp == o['promo']:
+            warnings.append(f'{label}: RRP equals the promo price (RM{rrp:,}), so the page shows no saving.')
         lk = label_key(o)
         lab = text(row[7]) if len(row) > 7 else None
         if lk:
@@ -308,13 +312,23 @@ def read_form(path, data):
             v = text(row[2])
             if f not in dict((k, 1) for k, _, _ in STORE_FIELDS):
                 raise FormError(f'Store & bundles: unknown key {key}')
+            where = dict((k, w) for k, _, w in STORE_FIELDS)[f]
+            if text(row[3]) != text(where):
+                warnings.append(f'Store {f}: the "Where it appears" column was edited ({text(row[3]) or "cleared"}). Only the Value column is read.')
             if v != data['store'].get(f):
                 new['store'][f] = v
                 changes.append(f'Store {f}: {data["store"].get(f) or "[placeholder]"} -> {v or "[placeholder]"}')
         elif key.startswith('bundle.'):
             bi = int(key.split('.', 1)[1])
             b = new['pages'][p9i]['bundles'][bi]
-            price, gift = money(row[2], f'Bundle "{b["title"]}" price'), text(row[3])
+            cells = [text(row[2]) if isinstance(row[2], str) else row[2], text(row[3])]
+            none = any(isinstance(c, str) and NO_BUNDLE.match(c) for c in cells)
+            offer = not none
+            if offer != b.get('bundleOffer', True):
+                changes.append(f'Bundle "{b["title"]}": {"no bundle offer (price and freebie boxes hidden)" if none else "bundle offer shown"}')
+                b['bundleOffer'] = offer
+            price = None if none else money(row[2], f'Bundle "{b["title"]}" price')
+            gift = None if none else text(row[3])
             if price != b.get('bundlePrice'):
                 changes.append(f'Bundle "{b["title"]}": price {b.get("bundlePrice") or "[Price]"} -> {price or "[Price]"}')
                 b['bundlePrice'] = price
@@ -328,7 +342,7 @@ def read_form(path, data):
 
 # Edits campaign.json in place so its hand-made layout survives; falls back to a plain rewrite
 # if a targeted edit cannot be verified.
-VALUE = r'(null|-?\d+(?:\.\d+)?|"(?:[^"\\]|\\.)*")'
+VALUE = r'(null|true|false|-?\d+(?:\.\d+)?|"(?:[^"\\]|\\.)*")'
 
 
 def _set(seg, key, value):
@@ -367,7 +381,7 @@ def write_campaign(old, new):
                 t = t[:a] + _set(t[a:b], k, v) + t[b:]
         for pg_new, pg_old in zip(new['pages'], old['pages']):
             for b_new, b_old in zip(pg_new.get('bundles', []), pg_old.get('bundles', [])):
-                for k in ('bundlePrice', 'bundleFreebie'):
+                for k in ('bundlePrice', 'bundleFreebie', 'bundleOffer'):
                     if b_new.get(k) != b_old.get(k):
                         a, b = _span(t, r'\{\s*"title":\s*%s' % re.escape(json.dumps(b_new['title'], ensure_ascii=False)), r'\}')
                         t = t[:a] + _set(t[a:b + 1], k, b_new[k]) + t[b + 1:]

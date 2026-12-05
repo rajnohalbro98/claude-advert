@@ -356,7 +356,7 @@ export function createRenderer({ root, data, outDir }) {
 
   L.ecosystem = (pg) => `
     <div class="eco">
-      ${pg.bundles.map((b, bi) => `<div class="card bundle">
+      ${pg.bundles.map((b, bi) => `<div class="card bundle${b.bundleOffer === false ? ' no-offer' : ''}">
         ${b.items.map((r, k) => {
           const { p, o, idx } = ref(r);
           return `${k ? `<div class="bd-plus">${ICON.plus}</div>` : ''}<div class="bd-item" data-product="${p.id}">
@@ -366,8 +366,8 @@ export function createRenderer({ root, data, outDir }) {
         }).join('')}
         <div class="bd-side">
           <div class="bd-title"><span class="bd-no">${bi + 1}</span><span>${esc(b.title)}</span></div>
-          <div class="bd-field"><span class="bd-lbl">BUNDLE PRICE</span><span class="bd-val" data-qc="bundle-price">RM ${b.bundlePrice == null ? ph(P.bundlePrice) : esc(money(b.bundlePrice))}</span></div>
-          <div class="bd-field"><span class="bd-lbl">BUNDLE FREEBIE</span><span class="bd-val bd-val-sm" data-qc="bundle-freebie">${val(b.bundleFreebie, P.bundleFreebie)}</span></div>
+          ${b.bundleOffer === false ? '' : `<div class="bd-field"><span class="bd-lbl">BUNDLE PRICE</span><span class="bd-val" data-qc="bundle-price">RM ${b.bundlePrice == null ? ph(P.bundlePrice) : esc(money(b.bundlePrice))}</span></div>
+          <div class="bd-field"><span class="bd-lbl">BUNDLE FREEBIE</span><span class="bd-val bd-val-sm" data-qc="bundle-freebie">${val(b.bundleFreebie, P.bundleFreebie)}</span></div>`}
         </div>
       </div>`).join('')}
       <div class="eco-tagline">${esc(pg.tagline)}</div>

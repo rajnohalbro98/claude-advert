@@ -86,6 +86,7 @@ for (const pg of data.pages.filter((p) => p.n <= 8)) {
 const p9 = data.pages.find((p) => p.layout === 'ecosystem');
 const p10 = data.pages.find((p) => p.layout === 'hero');
 for (const b of p9?.bundles ?? []) {
+  if (b.bundleOffer === false && (b.bundlePrice != null || b.bundleFreebie != null)) fail(`Page 9: bundle "${b.title}" is marked as no bundle offer but has a bundle price or freebie`);
   if (b.bundlePrice != null) warn(`Page 9: bundle "${b.title}" has bundle price ${money(b.bundlePrice)} — confirm it is the official bundle price`);
   if (b.bundleFreebie != null) warn(`Page 9: bundle "${b.title}" has bundle freebie "${b.bundleFreebie}" — confirm it is official`);
 }
@@ -166,7 +167,7 @@ ${rows.map((r) => `| ${r.page} | ${r.name} | ${extraText(r)} | ${r.rrp == null ?
 
 | Bundle | Items (individual promo prices) | Bundle price | Bundle freebie |
 |---|---|---|---|
-${(p9?.bundles ?? []).map((b) => `| ${b.title} | ${b.items.map((r) => { const [id, i] = r.split('#'); const p = data.products[id]; const o = p.offers[+i]; return `${fullName(p, o)} ${money(o.promo)}`; }).join(' + ')} | ${b.bundlePrice == null ? `RM ${data.placeholders.bundlePrice}` : money(b.bundlePrice)} | ${b.bundleFreebie ?? data.placeholders.bundleFreebie} |`).join('\n')}
+${(p9?.bundles ?? []).map((b) => `| ${b.title} | ${b.items.map((r) => { const [id, i] = r.split('#'); const p = data.products[id]; const o = p.offers[+i]; return `${fullName(p, o)} ${money(o.promo)}`; }).join(' + ')} | ${b.bundleOffer === false ? 'not shown (no bundle offer)' : b.bundlePrice == null ? `RM ${data.placeholders.bundlePrice}` : money(b.bundlePrice)} | ${b.bundleOffer === false ? 'not shown (no bundle offer)' : b.bundleFreebie ?? data.placeholders.bundleFreebie} |`).join('\n')}
 
 ## Page 10 featured products
 
