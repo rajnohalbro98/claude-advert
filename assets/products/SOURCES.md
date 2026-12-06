@@ -1,7 +1,8 @@
 # Product image sources
 
-Every product image in this folder is an official Samsung render from **Samsung Mobile Press**
-(samsungmobilepress.com). They were downloaded on 6 December 2026 and placed in the campaign after the
+Every product image in this folder except the A18 is an official Samsung render from **Samsung Mobile Press**
+(samsungmobilepress.com); the A18 image was supplied by the campaign owner (see its row). The Mobile Press images
+were downloaded on 6 December 2026 and placed in the campaign after the
 campaign owner, who works for Samsung, confirmed that Samsung has given permission to use them in these adverts.
 The site's own Terms of Use cover personal, non-commercial use only, so keep a copy of that permission with the
 campaign files.
@@ -21,6 +22,7 @@ Mobile Press or compare it with the original file name.
 | Slot file | Colour | Mobile Press title | Original file | Published | Note |
 |---|---|---|---|---|---|
 | `galaxy-a07-5g.png` | Light Violet | Galaxy A07 5G | `025-galaxy-a07-5g-lightviolet-back-r30.jpg` | 2026-02-12 |  |
+| `galaxy-a18.png` | Light Blue | Galaxy A18, supplied by the campaign owner (not from Mobile Press) | `1796537122251.jpeg` |  | Uploaded in chat on 6 December 2026 as the A18 image. Back view at an angle. Source is 1536×901 px (phone about 314×722 px): enough for its slots on pages 1 and 2, lower resolution than the Mobile Press renders. |
 | `galaxy-a26.png` | Mint | 025-galaxy-a26-5g-mint-back-r30 | `025-galaxy-a26-5g-mint-back-r30.jpg` | 2025-03-02 |  |
 | `galaxy-a27.png` | Blue | Galaxy A27 5G Blue Back Right Side 30 Degrees | `016-product-galaxy-a27-5g-blue-back-right-30.jpg` | 2026-06-25 |  |
 | `galaxy-a37.png` | Awesome Lavender | Galaxy A37 Back Right Awesome Lavender | `007-galaxy-a37-awesomelavender-back-right-30.jpg` | 2026-03-25 |  |
@@ -73,7 +75,6 @@ Supply official renders (for example from the Samsung Malaysia retail team) and 
 - `galaxy-a08.png`
 - `galaxy-a17-lte.png`
 - `galaxy-a17-5g.png`
-- `galaxy-a18.png`
 - `galaxy-buds-core.png`
 - `galaxy-fit3.png`
 - `galaxy-tab-s10-ultra.png`

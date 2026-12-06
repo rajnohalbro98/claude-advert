@@ -10,6 +10,16 @@
   "colour": "Light Violet"
  },
  {
+  "slot": "galaxy-a18",
+  "file": "galaxy-a18.png",
+  "title": "Galaxy A18, supplied by the campaign owner (not from Mobile Press)",
+  "pk": null,
+  "original": "1796537122251.jpeg",
+  "published": null,
+  "colour": "Light Blue",
+  "note": "Uploaded in chat on 6 December 2026 as the A18 image. Back view at an angle. Source is 1536\u00d7901 px (phone about 314\u00d7722 px): enough for its slots on pages 1 and 2, lower resolution than the Mobile Press renders."
+ },
+ {
   "slot": "galaxy-a26",
   "file": "galaxy-a26.png",
   "title": "025-galaxy-a26-5g-mint-back-r30",

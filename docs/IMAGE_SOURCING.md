@@ -1,6 +1,6 @@
 # Product image sourcing (Shutterstock)
 
-**Status: 34 of 44 image slots filled.** No image in this repository has been downloaded from,
+**Status: 35 of 44 image slots filled.** No image in this repository has been downloaded from,
 or licensed through, Shutterstock. Until a licensed file is placed in `assets/products/`, each slot renders as a
 dashed outline labelled with the file name it expects. Nothing is redrawn or generated in its place.
 
@@ -61,7 +61,7 @@ Samsung Galaxy Watch Ultra product photography · Samsung Galaxy ecosystem produ
 | `galaxy-a08.png` | Galaxy A08 | 1 | [Samsung Galaxy A08 product render](https://www.shutterstock.com/search/samsung-galaxy-a08-product-render) | ⬜ empty |
 | `galaxy-a17-lte.png` | Galaxy A17 LTE | 1 | [Samsung Galaxy A17 LTE product render](https://www.shutterstock.com/search/samsung-galaxy-a17-lte-product-render) | ⬜ empty |
 | `galaxy-a17-5g.png` | Galaxy A17 5G | 1 | [Samsung Galaxy A17 5G product render](https://www.shutterstock.com/search/samsung-galaxy-a17-5g-product-render) | ⬜ empty |
-| `galaxy-a18.png` | Galaxy A18 | 1, 2 | [Samsung Galaxy A18 product render](https://www.shutterstock.com/search/samsung-galaxy-a18-product-render) | ⬜ empty |
+| `galaxy-a18.png` | Galaxy A18 | 1, 2 | [Samsung Galaxy A18 product render](https://www.shutterstock.com/search/samsung-galaxy-a18-product-render) | ✅ `galaxy-a18.png` |
 | `galaxy-a26.png` | Galaxy A26 | 2 | [Samsung Galaxy A26 product render](https://www.shutterstock.com/search/samsung-galaxy-a26-product-render) | ✅ `galaxy-a26.png` |
 | `galaxy-a27.png` | Galaxy A27 | 2 | [Samsung Galaxy A27 product render](https://www.shutterstock.com/search/samsung-galaxy-a27-product-render) | ✅ `galaxy-a27.png` |
 | `galaxy-a37.png` | Galaxy A37 | 2 | [Samsung Galaxy A37 product render](https://www.shutterstock.com/search/samsung-galaxy-a37-product-render) | ✅ `galaxy-a37.png` |
