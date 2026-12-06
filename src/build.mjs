@@ -195,7 +195,12 @@ for (const pg of data.pages) {
 const sheet = await ctx1.newPage();
 const imgs = results.map((r) => `<figure><img src="${pathToFileURL(path.join(outDir, r.name + '.png')).href}"><figcaption>${String(r.n).padStart(2, '0')} · ${r.slug}</figcaption></figure>`).join('');
 await sheet.setViewportSize({ width: 2200, height: 1400 });
-await sheet.setContent(`<style>body{margin:0;background:#E9ECF1;font:600 18px sans-serif;color:#333}main{display:grid;grid-template-columns:repeat(5,400px);gap:30px;padding:40px}figure{margin:0}img{width:400px;height:500px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.15);display:block}figcaption{margin-top:10px}</style><main>${imgs}</main>`, { waitUntil: 'load' });
+// Loaded from a file:// page (not setContent on about:blank), so Chromium lets it read the local PNGs.
+const sheetFile = path.join(buildDir, 'contact-sheet.html');
+fs.writeFileSync(sheetFile, `<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#E9ECF1;font:600 18px sans-serif;color:#333}main{display:grid;grid-template-columns:repeat(5,400px);gap:30px;padding:40px}figure{margin:0}img{width:400px;height:500px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.15);display:block}figcaption{margin-top:10px}</style><main>${imgs}</main>`);
+await sheet.goto(pathToFileURL(sheetFile).href, { waitUntil: 'load' });
+const broken = await sheet.evaluate(() => [...document.images].filter((i) => !i.complete || !i.naturalWidth).length);
+if (broken) throw new Error(`contact sheet: ${broken} page image(s) failed to load`);
 await sheet.screenshot({ path: path.join(outDir, 'contact-sheet.png'), fullPage: true });
 await browser.close();
 

@@ -12,7 +12,7 @@ checked automatically against the brief (`brief/product-list.md`).
 |---|---|
 | 10 page layouts, One UI–inspired design, price hierarchy, freebies | ✅ Done. QC passes: no overflow, overlap or tiny text; promo price is the largest text on every page |
 | All products, variants, promo prices and freebies from the brief | ✅ 66 price entries, verified line by line against the brief (`npm run qc`) |
-| **Product images** | ⬜ **Not included.** 44 image slots are waiting for licensed files. Each shows a dashed outline with the file name it expects. See [`docs/IMAGE_SOURCING.md`](docs/IMAGE_SOURCING.md). Official S26-series images on Samsung Mobile Press are shortlisted in [`docs/OFFICIAL_IMAGES_S26.md`](docs/OFFICIAL_IMAGES_S26.md), but that site's terms allow personal, non-commercial use only, so they need Samsung Malaysia's written OK before use |
+| **Product images** | 🟨 **34 of 44 placed.** Official Samsung Mobile Press renders, used with Samsung's permission as confirmed by the campaign owner. Only the white background was removed; the devices are untouched. Source of every file: [`assets/products/SOURCES.md`](assets/products/SOURCES.md). **Still empty** (no render on Mobile Press): A06 5G, A07 4G, A07s, A08, A17 LTE, A17 5G, A18, Buds Core, Fit 3, Tab S10 Ultra |
 | **Samsung Sharp Sans** | ⬜ **Not included.** It is Samsung's proprietary typeface and can't be redistributed. Pages render in Montserrat (OFL), a geometric stand-in of similar width. Drop the font files in `assets/fonts/` and rebuild ([how](assets/fonts/README.md)) |
 | RRP values | 🟨 60 of 66 entered from the store's form. Still `RM [RRP]`: A06 5G, A17 5G (the RM1,299 entered is below its RM1,399 promo price, so it was not applied), Watch 8 40mm and 44mm, Watch 6, Watch 4 |
 | Store location, contact number, validity dates | 🟨 Location and dates entered. `[Contact number]` still a placeholder |
@@ -98,7 +98,10 @@ Everything you would normally change lives in `campaign.json`. Leave a value as 
 
 ## Adding images, font and logo
 
-- Product images: save licensed files as `assets/products/<slot>.png` (or .webp/.jpg). The slot names, the
+- Product images: save licensed files as `assets/products/<slot>.png` (or .webp/.jpg). A render on a white
+  background can be cut out first with `python tools/prepare_product_image.py <original.jpg> assets/products/<slot>.png`
+  (needs `pip install "rembg[cpu]" pillow`; add `--outline` for a device with a near-white screen or frame). Add
+  the source to `assets/products/SOURCES.md`. The slot names, the
   Shutterstock search for each and the licence rules are in [`docs/IMAGE_SOURCING.md`](docs/IMAGE_SOURCING.md)
   and the form's **Images** sheet. Without a command line: GitHub → `assets/products` on this branch →
   **Add file → Upload files**. Transparent PNGs at 1200 px or more on the long side work best.

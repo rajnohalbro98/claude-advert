@@ -1,0 +1,308 @@
+[
+ {
+  "slot": "galaxy-a07-5g",
+  "file": "galaxy-a07-5g.png",
+  "title": "Galaxy A07 5G",
+  "pk": 49553,
+  "original": "025-galaxy-a07-5g-lightviolet-back-r30.jpg",
+  "published": "2026-02-12",
+  "note": null
+ },
+ {
+  "slot": "galaxy-a26",
+  "file": "galaxy-a26.png",
+  "title": "025-galaxy-a26-5g-mint-back-r30",
+  "pk": 46475,
+  "original": "025-galaxy-a26-5g-mint-back-r30.jpg",
+  "published": "2025-03-02",
+  "note": null
+ },
+ {
+  "slot": "galaxy-a27",
+  "file": "galaxy-a27.png",
+  "title": "Galaxy A27 5G Blue Back Right Side 30 Degrees",
+  "pk": 51084,
+  "original": "016-product-galaxy-a27-5g-blue-back-right-30.jpg",
+  "published": "2026-06-25",
+  "note": null
+ },
+ {
+  "slot": "galaxy-a37",
+  "file": "galaxy-a37.png",
+  "title": "Galaxy A37 Back Right Awesome Lavender",
+  "pk": 50559,
+  "original": "007-galaxy-a37-awesomelavender-back-right-30.jpg",
+  "published": "2026-03-25",
+  "note": null
+ },
+ {
+  "slot": "galaxy-a57",
+  "file": "galaxy-a57.png",
+  "title": "Galaxy A57 Back Right Awesome Lilac",
+  "pk": 50496,
+  "original": "034-galaxy-a57-awesomelilac-back-right-30.jpg",
+  "published": "2026-03-25",
+  "note": null
+ },
+ {
+  "slot": "galaxy-buds2-pro",
+  "file": "galaxy-buds2-pro.png",
+  "title": "013_product_galaxy_buds2pro_graphite_case_top_combination",
+  "pk": 36461,
+  "original": "013_product_galaxy_buds2pro_graphite_case_top_combination.jpg",
+  "published": "2022-08-10",
+  "note": null
+ },
+ {
+  "slot": "galaxy-buds3",
+  "file": "galaxy-buds3.png",
+  "title": "007-galaxy-buds3-silver-case-top-open-combination",
+  "pk": 44272,
+  "original": "007-galaxy-buds3-silver-case-top-open-combination.jpg",
+  "published": "2024-07-10",
+  "note": null
+ },
+ {
+  "slot": "galaxy-buds3-fe",
+  "file": "galaxy-buds3-fe.png",
+  "title": "Galaxy Buds3 FE Black Case Top Open Combination",
+  "pk": 48388,
+  "original": "007-galaxy-buds3-FE-black-case-top-open-combination.jpg",
+  "published": "2025-08-18",
+  "note": null
+ },
+ {
+  "slot": "galaxy-buds3-pro",
+  "file": "galaxy-buds3-pro.png",
+  "title": "009-galaxy-buds3pro-silver-case-top-open-combination",
+  "pk": 44032,
+  "original": "009-galaxy-buds3pro-silver-case-top-open-combination.jpg",
+  "published": "2024-07-10",
+  "note": null
+ },
+ {
+  "slot": "galaxy-buds4",
+  "file": "galaxy-buds4.png",
+  "title": "Galaxy Buds4 White Front",
+  "pk": 50193,
+  "original": "001-galaxy-buds4-white-front.jpg",
+  "published": "2026-02-26",
+  "note": null
+ },
+ {
+  "slot": "galaxy-buds4-pro",
+  "file": "galaxy-buds4-pro.png",
+  "title": "Galaxy Buds4 Pro White Front",
+  "pk": 50156,
+  "original": "001-galaxy-buds4pro-white-front.jpg",
+  "published": "2026-02-26",
+  "note": null
+ },
+ {
+  "slot": "galaxy-flip8-folded",
+  "file": "galaxy-flip8-folded.png",
+  "title": "Galaxy Z Flip8 Mint Closed Front",
+  "pk": 51451,
+  "original": "033-galaxy-zflip8-mint-closed-front.jpg",
+  "published": "2026-07-22",
+  "note": null
+ },
+ {
+  "slot": "galaxy-flip8-unfolded",
+  "file": "galaxy-flip8-unfolded.png",
+  "title": "Galaxy Z Flip8 Mint Open Front",
+  "pk": 51456,
+  "original": "038-galaxy-zflip8-mint-open-front.jpg",
+  "published": "2026-07-22",
+  "note": null
+ },
+ {
+  "slot": "galaxy-fold8-folded",
+  "file": "galaxy-fold8-folded.png",
+  "title": "Galaxy Z Fold8 Lavender Closed Front Left 30 Degrees",
+  "pk": 51587,
+  "original": "006-galaxy-zfold8-lavender-front-Ieft-30.jpg",
+  "published": "2026-07-22",
+  "note": "Background removed with --outline (pale frame)."
+ },
+ {
+  "slot": "galaxy-fold8-ultra-folded",
+  "file": "galaxy-fold8-ultra-folded.png",
+  "title": "Galaxy Z Fold8 Ultra Cream Front Left 30 Degrees",
+  "pk": 51801,
+  "original": "017-product-galaxy-zfold8-ultra-cream-front-Ieft-30.jpg",
+  "published": "2026-07-22",
+  "note": "Background removed with --outline (pale frame)."
+ },
+ {
+  "slot": "galaxy-fold8-ultra-unfolded",
+  "file": "galaxy-fold8-ultra-unfolded.png",
+  "title": "Galaxy Z Fold8 Ultra Cream Open Front",
+  "pk": 51799,
+  "original": "015-product-galaxy-zfold8-ultra-cream-open-front.jpg",
+  "published": "2026-07-22",
+  "note": "Background removed with --outline (pale screen)."
+ },
+ {
+  "slot": "galaxy-fold8-unfolded",
+  "file": "galaxy-fold8-unfolded.png",
+  "title": "Galaxy Z Fold8 Lavender Open Front",
+  "pk": 51585,
+  "original": "004-galaxy-zfold8-lavender-open-front.jpg",
+  "published": "2026-07-22",
+  "note": "Background removed with --outline (pale screen)."
+ },
+ {
+  "slot": "galaxy-s25-fe",
+  "file": "galaxy-s25-fe.png",
+  "title": "Galaxy S25 FE Icyblue Back Right30",
+  "pk": 48625,
+  "original": "016-galaxy-s25-fe-icyblue-back-r30.jpg",
+  "published": "2025-09-04",
+  "note": null
+ },
+ {
+  "slot": "galaxy-s26",
+  "file": "galaxy-s26.png",
+  "title": "Galaxy S26 Cobalt Violet Back Right Side 30 Degrees",
+  "pk": 49945,
+  "original": "007-galaxy-s26-cobaltviolet-back-right-30.jpg",
+  "published": null,
+  "note": null
+ },
+ {
+  "slot": "galaxy-s26-fe",
+  "file": "galaxy-s26-fe.png",
+  "title": "Galaxy S26 FE Blueberry Back Right 30 Degrees",
+  "pk": 52285,
+  "original": "025-product-galaxy-s26-fe-blueberry-back-right-30.jpg",
+  "published": null,
+  "note": null
+ },
+ {
+  "slot": "galaxy-s26-plus",
+  "file": "galaxy-s26-plus.png",
+  "title": "Galaxy S26 Plus Sky Blue Back Right Side 30 Degrees",
+  "pk": 49890,
+  "original": "016-galaxy-s26plus-skyblue-back-right-30.jpg",
+  "published": null,
+  "note": null
+ },
+ {
+  "slot": "galaxy-s26-ultra",
+  "file": "galaxy-s26-ultra.png",
+  "title": "Galaxy S26 Ultra Cobalt Violet Front & Back with S Pen",
+  "pk": 49753,
+  "original": "001-galaxy-s26ultra-cobaltviolet-front-back-spen.jpg",
+  "published": null,
+  "note": null
+ },
+ {
+  "slot": "galaxy-tab-s10-fe-plus",
+  "file": "galaxy-tab-s10-fe-plus.png",
+  "title": "028-galaxy-tabs10-fe-plus-blue-front-r30",
+  "pk": 46686,
+  "original": "028-galaxy-tabs10-fe-plus-blue-front-r30.jpg",
+  "published": "2025-04-02",
+  "note": null
+ },
+ {
+  "slot": "galaxy-tab-s11-ultra",
+  "file": "galaxy-tab-s11-ultra.png",
+  "title": "Galaxy Tab S11 Ultra Gray Front Right 30",
+  "pk": 48569,
+  "original": "005-galaxy-tabs11-ultra-gray-front-r30.jpg",
+  "published": "2025-09-04",
+  "note": null
+ },
+ {
+  "slot": "galaxy-tab-s12-plus",
+  "file": "galaxy-tab-s12-plus.png",
+  "title": "Galaxy Tab S12+ Silver Front Right 30",
+  "pk": 52587,
+  "original": "013-product-galaxy-tab-s12-plus-silver-front-right-30.jpg",
+  "published": "2026-09-30",
+  "note": null
+ },
+ {
+  "slot": "galaxy-tab-s12-ultra",
+  "file": "galaxy-tab-s12-ultra.png",
+  "title": "Galaxy Tab S12 Ultra Gray Front Right 30",
+  "pk": 52531,
+  "original": "005-product-galaxy-tab-s12-ultra-gray-front-right-30.jpg",
+  "published": "2026-09-30",
+  "note": null
+ },
+ {
+  "slot": "galaxy-watch-ultra-2",
+  "file": "galaxy-watch-ultra-2.png",
+  "title": "Galaxy Watch Ultra2 Titanium Gray Front",
+  "pk": 51495,
+  "original": "007-galaxy-watch-ultra2-titanium-gray-front.jpg",
+  "published": "2026-07-22",
+  "note": null
+ },
+ {
+  "slot": "galaxy-watch-ultra-2024",
+  "file": "galaxy-watch-ultra-2024.png",
+  "title": "Galaxy Watch Ultra Titanium Gray Front",
+  "pk": 43939,
+  "original": "001-galaxy-watch-ultra-titaniumgray-front.jpg",
+  "published": "2024-07-10",
+  "note": "Mobile Press title \"Galaxy Watch Ultra Titanium Gray\" (the 2024 model)."
+ },
+ {
+  "slot": "galaxy-watch-ultra-2025-white",
+  "file": "galaxy-watch-ultra-2025-white.png",
+  "title": "Galaxy Watch Ultra Titanium White Front",
+  "pk": 43971,
+  "original": "007-galaxy-watch-ultra-titaniumwhite-front.jpg",
+  "published": "2024-07-10",
+  "note": "Mobile Press lists this colour as \"Galaxy Watch Ultra Titanium White\"; no separate 2025-edition render. Same design."
+ },
+ {
+  "slot": "galaxy-watch4",
+  "file": "galaxy-watch4.png",
+  "title": "001_galaxywatch4_silver_lte_front",
+  "pk": 21382,
+  "original": "001_galaxywatch4_silver_lte_front.jpg",
+  "published": "2021-08-11",
+  "note": "Render is the LTE model front; same design as the 40mm Bluetooth offer."
+ },
+ {
+  "slot": "galaxy-watch6",
+  "file": "galaxy-watch6.png",
+  "title": "001-galaxy-watch6-graphite-40mm-front",
+  "pk": 40312,
+  "original": "001-galaxy-watch6-graphite-40mm-front.jpg",
+  "published": "2023-07-26",
+  "note": "Watch6 40mm Graphite front; the campaign offer is the 44mm. Same design, no separate 44mm front render on the site"
+ },
+ {
+  "slot": "galaxy-watch8",
+  "file": "galaxy-watch8.png",
+  "title": "Galaxy Watch8 Graphite 44mm Front",
+  "pk": 47737,
+  "original": "019-galaxy-watch8-graphite-44mm-front.jpg",
+  "published": "2025-07-09",
+  "note": "Render is the 44mm; offers cover 40mm and 44mm (same design)."
+ },
+ {
+  "slot": "galaxy-watch8-classic",
+  "file": "galaxy-watch8-classic.png",
+  "title": "Galaxy Watch8 Classic Black Front",
+  "pk": 47668,
+  "original": "001-galaxy-watch8-classic-black-front.jpg",
+  "published": "2025-07-09",
+  "note": null
+ },
+ {
+  "slot": "galaxy-watch9",
+  "file": "galaxy-watch9.png",
+  "title": "Galaxy Watch9 44mm Silver Front",
+  "pk": 51659,
+  "original": "013-galaxy-watch9-silver-44mm-front.jpg",
+  "published": "2026-07-22",
+  "note": "Render is the 44mm; offers cover 40mm and 44mm (same design)."
+ }
+]

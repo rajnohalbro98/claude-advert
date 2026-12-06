@@ -66,9 +66,10 @@ If no licensable image of the exact model exists, you may use the closest model 
 same. Do not present a different model as the advertised product. Record any substitution in the notes column of
 your own tracker.
 
-**Samsung Mobile Press (samsungmobilepress.com):** official renders in every colour, but its Terms of Use allow
-personal, informational and non-commercial use only. Don't place those images in these adverts without written
-permission from Samsung Malaysia. A shortlist of the S26-series images is in \`docs/OFFICIAL_IMAGES_S26.md\`.
+**Samsung Mobile Press (samsungmobilepress.com):** the images already placed come from there, used with Samsung's
+permission as confirmed by the campaign owner (its Terms of Use otherwise allow personal, non-commercial use only).
+The exact source of every file is in \`assets/products/SOURCES.md\`. New files from the site go through
+\`tools/prepare_product_image.py\` (background removal and trim only).
 
 **Worth checking first:** as a Samsung Experience Store you may be able to get official product renders, cleared for
 retail advertising, through your Samsung Malaysia partner or marketing channel. Those are usually more exact than
