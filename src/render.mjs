@@ -202,7 +202,7 @@ export function createRenderer({ root, data, outDir }) {
   }
 
   // Price matrix: rows = products, columns = variants (matched by variant prefix; any suffix,
-  // e.g. "Activated", becomes a chip beside the product name).
+  // e.g. "5G" in "512GB 5G", becomes a chip beside the product name).
   function matchCol(variant, cols) {
     for (const c of cols) {
       if (variant === c) return { col: c, note: null };
@@ -263,7 +263,7 @@ export function createRenderer({ root, data, outDir }) {
   function footer() {
     const s = data.store;
     return `<div class="footer">
-        <span class="fi fi-loc">${ICON.pin}<span class="ft">${val(s.location, P.location)}</span></span>
+        ${s.location == null && P.location == null ? '' : `<span class="fi fi-loc">${ICON.pin}<span class="ft">${val(s.location, P.location)}</span></span>`}
         ${s.contact == null && P.contact == null ? '' : `<span class="fi fi-tel">${ICON.phone}<span class="ft">${val(s.contact, P.contact)}</span></span>`}
         <span class="fi fi-date">${ICON.cal}<span class="ft">Valid: ${val(s.validity, P.validity)}</span></span>
       </div>${s.disclaimer ? `<div class="disclaimer">${esc(s.disclaimer)}</div>` : ''}`;
@@ -286,6 +286,11 @@ export function createRenderer({ root, data, outDir }) {
 
   L.aBudget = (pg) => {
     const [a06, a074g, ...rest] = pg.products;
+    if (product(a074g).offers.length === 1) {
+      return `<div class="grid g-abudget g-abudget-8" data-align=".cs-head,.fb">
+      ${pg.products.map((id) => cardSingle(`${id}#0`)).join('')}
+    </div>`;
+    }
     return `<div class="grid g-abudget" data-align=".cs-head,.fb">
       ${cardSingle(`${a06}#0`)}
       ${cardMulti(a074g, { cls: 'span-2 cm-wide' })}
@@ -293,9 +298,28 @@ export function createRenderer({ root, data, outDir }) {
     </div>`;
   };
 
+  // One card for several products of the same model (e.g. A18 64GB and 128GB): image + name on top, prices side by side.
+  function cardDuo(ids, { cls = '' } = {}) {
+    const p0 = product(ids[0]);
+    const offers = ids.map((id) => { const p = product(id); return `<div class="offer cd-offer" ${offerAttr(p, 0)}>${chips(p.offers[0])}${pb(p.offers[0], 'sm')}${fb(p.offers[0].freebie)}</div>`; }).join('');
+    return `<div class="card cd ${cls}" data-product="${ids.join(' ')}">
+      <div class="cd-head">${pname(p0)}</div>
+      ${productSlot(p0, { cls: 'cd-img' })}
+      <div class="cd-offers" style="grid-template-columns:repeat(${ids.length},auto)">${offers}</div>
+    </div>`;
+  }
+  function groupByName(ids) {
+    const out = [];
+    for (const id of ids) {
+      const last = out[out.length - 1];
+      if (last && product(last[0]).name === product(id).name) last.push(id); else out.push([id]);
+    }
+    return out;
+  }
+
   L.aMid = (pg) => `<div class="split split-amid">
       ${heroColumn(pg.hero, { cls: 'hero-blue on-dark' })}
-      <div class="stack">${pg.products.map((id) => cardSingle(`${id}#0`, { cls: 'cs-h' })).join('')}</div>
+      <div class="stack">${groupByName(pg.products).map((g) => (g.length > 1 ? cardDuo(g) : cardSingle(`${g[0]}#0`, { cls: 'cs-h' }))).join('')}</div>
     </div>`;
 
   L.sSeries = (pg) => {
@@ -342,7 +366,7 @@ export function createRenderer({ root, data, outDir }) {
   L.buds = (pg) => {
     const [b4p, b4, b3p, b3, b3fe, b2p, core] = pg.products;
     return `<div class="grid g-6 g-buds" data-align=".cs-head,.fb">
-      ${cardMulti(b4p, { cls: 'span-3' })}${cardMulti(b4, { cls: 'span-3' })}
+      ${[b4p, b4].map((id) => (product(id).offers.length > 1 ? cardMulti(id, { cls: 'span-3' }) : cardSingle(`${id}#0`, { cls: 'span-3 cs-wide' }))).join('')}
       ${[b3p, b3, b3fe].map((id) => cardSingle(`${id}#0`, { cls: 'span-2' })).join('')}
       ${[b2p, core].map((id) => cardSingle(`${id}#0`, { cls: 'span-3 cs-wide' })).join('')}
     </div>`;

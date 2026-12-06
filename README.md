@@ -1,8 +1,9 @@
 # Samsung Galaxy promotional campaign — Samsung Experience Store (Malaysia)
 
 Ten 1080 × 1350 px (4:5) retail advertising pages for Instagram, Facebook, WhatsApp and in-store screens.
-All 66 promotional prices and freebies from the brief are generated from **one data file** (`campaign.json`) and
-checked automatically against the brief (`brief/product-list.md`).
+All 62 promotional prices and freebies from the brief are generated from **one data file** (`campaign.json`) and
+checked automatically against the brief (`brief/product-list.md`). Changes the store asked for after the original
+brief are recorded at the top of that file under "Amendments from the store".
 
 ![All ten pages](output/contact-sheet.png)
 
@@ -11,12 +12,12 @@ checked automatically against the brief (`brief/product-list.md`).
 | Item | Status |
 |---|---|
 | 10 page layouts, One UI–inspired design, price hierarchy, freebies | ✅ Done. QC passes: no overflow, overlap or tiny text; promo price is the largest text on every page |
-| All products, variants, promo prices and freebies from the brief | ✅ 66 price entries, verified line by line against the brief (`npm run qc`) |
+| All products, variants, promo prices and freebies from the brief | ✅ 62 prices (63 brief lines: the A18 64GB is listed on pages 1 and 2), verified line by line against the brief (`npm run qc`) |
 | **Product images** | ✅ **All 44 placed.** Official Samsung Mobile Press renders, plus the A06 5G, A07 4G, A07s, A08, A17 LTE, A17 5G, A18, Buds Core, Fit 3 and Tab S10 Ultra images supplied by the store, used with Samsung's permission as confirmed by the campaign owner. Only the background was removed (plus a cropped-out logo or title on two supplied images); the devices are untouched. One colour per model on every page (S26, S26+ and S26 Ultra all in Cobalt Violet); QC fails if a model ever appears in two colours. Source of every file: [`assets/products/SOURCES.md`](assets/products/SOURCES.md). |
 | **Samsung Sharp Sans** | ⬜ **Not included.** It is Samsung's proprietary typeface and can't be redistributed. Pages render in Montserrat (OFL), a geometric stand-in of similar width. Drop the font files in `assets/fonts/` and rebuild ([how](assets/fonts/README.md)) |
-| RRP values | 🟨 60 of 66 entered from the store's form. Still `RM [RRP]`: A06 5G, A17 5G (the RM1,299 entered is below its RM1,399 promo price, so it was not applied), Watch 8 40mm and 44mm, Watch 6, Watch 4 |
-| Store location, contact number, validity dates | ✅ Location and dates entered. The contact number is left out at the store's request (the footer shows it again if one is entered in the form or `campaign.json`) |
-| Offer conditions (A07 4G, Buds 4, Buds 4 Pro, Watch Ultra 2) | ✅ A07 4G labelled. Buds 4, Buds 4 Pro and Watch Ultra 2 show their two prices without a condition label, at the store's request (`"condition": null` placeholder in `campaign.json`; a label entered later still appears) |
+| RRP values | 🟨 56 of 62 entered from the store's form. Still `RM [RRP]`: A06 5G, A17 5G (the RM1,299 entered is below its RM1,399 promo price, so it was not applied), Watch 8 40mm and 44mm, Watch 6, Watch 4 |
+| Store location, contact number, validity dates | ✅ Dates entered. The location and contact number are left out at the store's request, so the footer shows only the validity dates (either one reappears if entered in the form or `campaign.json`) |
+| Two-price items | ✅ None left. At the store's request the A07 4G RM799 option and the cheaper Buds 4, Buds 4 Pro and Watch Ultra 2 options were removed, so each now has one price (A07 4G RM899, Buds 4 RM699, Buds 4 Pro RM899, Watch Ultra 2 RM2,699) |
 | Page 9 bundle price and bundle freebie | ✅ The store confirmed there are no bundle offers, so those boxes are hidden (`"bundleOffer": false`) and the pairings show individual prices only |
 | Total savings | ✅ `SAVE RM…` pill on every price whose RRP is known and higher than the promo price (RRP − promo, never estimated). None is shown where the RRP is missing or equals the promo price |
 | Terms and conditions | 🟨 Generic line "Terms and conditions apply." under every footer. Replace with the store's own wording if there is one |
@@ -29,13 +30,13 @@ while any are still visible.
 
 | # | File | Headline | Contents |
 |---|---|---|---|
-| 1 | `output/page-01-galaxy-a-series-budget.png` | BIG VALUE. BIGGER POSSIBILITIES. | A06 5G, A07 4G (×2), A07 5G, A07s, A08, A17 LTE, A17 5G, A18 64GB |
-| 2 | `output/page-02-galaxy-a-series-mid-range.png` | UPGRADE YOUR EVERYDAY. | Hero A57 (3 variants), A18 128GB, A26, A27, A37 |
-| 3 | `output/page-03-galaxy-s-series.png` | PREMIUM POWER. EXCEPTIONAL VALUE. | Hero S26 Ultra (256/512/1TB), S26+, S26, S26 FE Activated, S25 FE |
+| 1 | `output/page-01-galaxy-a-series-budget.png` | BIG VALUE. BIGGER POSSIBILITIES. | A06 5G, A07 4G, A07 5G, A07s, A08, A17 LTE, A17 5G, A18 64GB |
+| 2 | `output/page-02-galaxy-a-series-mid-range.png` | UPGRADE YOUR EVERYDAY. | Hero A57 (3 variants), A18 64GB and 128GB side by side, A26, A27, A37 |
+| 3 | `output/page-03-galaxy-s-series.png` | PREMIUM POWER. EXCEPTIONAL VALUE. | Hero S26 Ultra (256/512/1TB), S26+, S26, S26 FE, S25 FE |
 | 4 | `output/page-04-galaxy-z-series.png` | UNFOLD YOUR NEXT EXPERIENCE. | Flip 8, Fold 8, Fold 8 Ultra: each shown folded and unfolded |
 | 5 | `output/page-05-galaxy-tab-ultra.png` | YOUR WORLD. ON A BIGGER SCREEN. | Hero Tab S11 Ultra (4 variants), Tab S10 Ultra WiFi |
 | 6 | `output/page-06-galaxy-tab-fe-and-s.png` | PRODUCTIVITY MEETS ENTERTAINMENT. | Hero Tab S12 Ultra, Tab S12+, Tab S10 FE+ (WiFi / 5G each) |
-| 7 | `output/page-07-galaxy-buds.png` | MAKE EVERY MOMENT SOUND BETTER. | Buds 4 Pro (×2), Buds 4 (×2), Buds 3 Pro, Buds 3, Buds 3 FE, Buds 2 Pro, Buds Core |
+| 7 | `output/page-07-galaxy-buds.png` | MAKE EVERY MOMENT SOUND BETTER. | Buds 4 Pro, Buds 4, Buds 3 Pro, Buds 3, Buds 3 FE, Buds 2 Pro, Buds Core |
 | 8 | `output/page-08-galaxy-watch.png` | TIME TO LEVEL UP. | Watch Ultra column (rugged) + Watch 9, Watch 8, Watch 8 Classic, Watch 6, Watch 4, Fit 3 |
 | 9 | `output/page-09-galaxy-ecosystem.png` | BETTER TOGETHER. | 3 pairings with individual promo prices + editable bundle price and freebie |
 | 10 | `output/page-10-grand-promotion-hero.png` | YOUR NEXT GALAXY STARTS HERE. | S26 Ultra hero + Flip 8, A57, Tab S12 Ultra, Buds 3 Pro, Watch 9 + "VISIT US TODAY" |
@@ -46,9 +47,8 @@ The full QC results are in [`docs/QC_REPORT.md`](docs/QC_REPORT.md).
 ## Filling in RRPs, store details and bundles (no code needed)
 
 1. Open **[`forms/campaign-details.xlsx`](forms/campaign-details.xlsx)** in Excel, Google Sheets or Numbers.
-   - **Prices:** all 66 price entries with their promo price and freebie. Type the official RRP in the yellow
-     column, and for A07 4G, Buds 4, Buds 4 Pro and Watch Ultra 2 enter the yellow label that separates their two
-     prices. Leave a cell blank to keep its placeholder.
+   - **Prices:** all 62 prices with their promo price and freebie. Type the official RRP in the yellow
+     column. Leave a cell blank to keep its placeholder.
    - **Store & bundles:** location, contact number, validity dates, optional disclaimer, page-9 bundle price and
      freebie (official offers only).
    - **Images:** the 44 product-image slots with a Shutterstock search link each, plus tick columns for your
@@ -75,21 +75,21 @@ Everything you would normally change lives in `campaign.json`. Leave a value as 
 ```jsonc
 "store": {
   "brand": "Samsung Experience Store",      // text shown in every header and the page-10 CTA tile
-  "location": "Lot 1-23, Example Mall, KL",  // footer, every page
-  "contact": "+60 3-1234 5678",
-  "validity": "1–31 December 2026",
+  "location": null,                          // footer, every page (null = left out)
+  "contact": null,                           // footer, every page (null = left out)
+  "validity": "5–31 December 2026",
   "disclaimer": "Terms & conditions apply."  // optional line under the footer (null = hidden)
 },
 "products": {
   "a17-5g": { "name": "Galaxy A17 5G", "offers": [ { "promo": 1399, "rrp": 1499, "freebie": "25W adapter" } ] },
-  "buds4":  { "offers": [ { "condition": "With trade-in", "promo": 599, ... }, { "condition": "Standard", "promo": 699, ... } ] }
+  "a57":    { "offers": [ { "variant": "8GB/256GB", "promo": 2099, ... }, { "variant": "12GB/256GB", "promo": 2299, ... } ] }
 }
 ```
 
 - **RRP:** enter the official RRP as a number (`"rrp": 1499`). QC warns if an RRP is below its promo price.
   No discount or "save RM…" text is ever generated.
-- **Two-price items:** fill `variantLabel` (A07 4G) or `condition` (Buds 4, Buds 4 Pro, Watch Ultra 2). These
-  labels are not part of the brief's product names, so filling them never affects the brief check.
+- **Two prices for one model:** add a second entry to `offers`. If the two differ by something other than the
+  variant, give each a `condition` label (for example "With trade-in"); the label appears as a chip above the price.
 - **Page 9 bundles:** change the paired items with `"items": ["s26#0", "buds3-pro#0"]`, where `#n` is the offer index.
   Fill `bundlePrice` and `bundleFreebie` only with official values.
 - **Page 10:** pick `hero` and `featured` offers the same way. QC requires one product from each series.
@@ -134,7 +134,7 @@ fallback, and QC flags anything that no longer fits.
 ## Design system
 
 - **Canvas:** 1080 × 1350, 52 px side margins, a fixed header (store mark, series chip, page number, two-tone
-  headline) and a fixed footer (location · contact · validity) on every page.
+  headline) and a fixed footer (validity dates, plus location and contact when entered) on every page.
 - **Price hierarchy:** RRP line (with the `SAVE RM…` pill beside it, or under it in narrow columns) → `PROMO PRICE` label →
   promo amount (800 weight) → `FREEBIE:` line. The promo
   amount is 2.6–3× the RRP size and larger than every other text on the page, headline included (54 px vs 58 px

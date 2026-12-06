@@ -408,3 +408,24 @@
 /* SAVE pill on the Samsung-blue A57 card: the blue pill would vanish into the card, so invert it */
 .hero-blue { --save-bg: #FFFFFF; }
 .hero-blue .pb-save { color: var(--samsung-blue); }
+
+/* P1 with eight single-price cards: 3 / 3 / 2 on a six-column grid */
+.g-abudget-8 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.g-abudget-8 > .card { grid-column: span 2; }
+.g-abudget-8 > .card:nth-last-child(-n+2) { grid-column: span 3; }
+
+/* P2: one card for the A18 64GB + 128GB, prices side by side under the name and image */
+.cd { --img-w: 84px; display: grid; grid-template-columns: var(--img-w) minmax(0, 1fr); grid-template-rows: auto auto;
+      grid-template-areas: "img head" "img offers"; column-gap: 14px; align-content: center; padding: 16px 18px 14px 14px; }
+.cd .cd-head { grid-area: head; align-self: center; }
+.cd .cd-head .pname .pn-brand, .cd .cd-head .pname .pn-model { display: inline; }
+.cd .cd-head .pname .pn-brand { font-size: 30px; color: inherit; font-weight: 700; }
+.cd .cd-img { grid-area: img; align-self: stretch; min-height: 0; }
+.cd .cd-offers { grid-area: offers; display: grid; column-gap: 14px; margin-top: 4px; }
+.cd-offer { display: flex; flex-direction: column; padding-top: 6px; border-top: 1px solid var(--rule); }
+.cd-offer .chips { margin-bottom: 2px; }
+.cd-offer .pb-rrp { margin-top: 0; }
+.cd-offer .pb-label { margin-top: 2px; }
+.cd-offer .fb { margin-top: 4px; }
+.split-amid .stack { gap: 12px; }
+.split-amid .stack > .cd { flex: 1.5; }

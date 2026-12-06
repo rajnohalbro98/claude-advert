@@ -177,3 +177,6 @@ body { font-family: var(--ff); -webkit-font-smoothing: antialiased; text-renderi
 
 /* ---------- icons ---------- */
 svg.i { stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* footer with a single item (e.g. only the validity dates): centre it */
+.footer:has(> .fi:only-child) { justify-content: center; }

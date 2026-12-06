@@ -199,7 +199,7 @@ ${[p10.hero, ...p10.featured].map((r) => { const [id, i] = r.split('#'); const p
 | Field | Value |
 |---|---|
 | Store branding | ${data.store.brand}${fs.existsSync(path.join(root, data.store.logo)) ? ' + logo file' : ' (text; drop a logo at `' + data.store.logo + '`)'} |
-| Location | ${data.store.location ?? data.placeholders.location} |
+| Location | ${data.store.location ?? data.placeholders.location ?? '(not shown)'} |
 | Contact | ${data.store.contact ?? data.placeholders.contact ?? '(not shown)'} |
 | Validity | ${data.store.validity ?? data.placeholders.validity} |
 | CTA | ${data.store.cta} |
