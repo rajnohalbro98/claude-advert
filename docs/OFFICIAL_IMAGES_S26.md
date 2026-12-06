@@ -3,8 +3,7 @@
 Source: Samsung Mobile Press (samsungmobilepress.com), image search for "S26", read on 6 December 2026.
 The search returned 372 images. The S26, S26+ and S26 Ultra ones are listed below by model, colour and view.
 **Update, 6 December 2026:** the campaign owner confirmed Samsung's permission, so the S26 Ultra, S26+ and S26
-images were downloaded and placed (S26 Ultra Cobalt Violet front & back with S Pen, S26+ Sky Blue back 30°, S26
-Cobalt Violet back 30°), together with the other series. See `assets/products/SOURCES.md` for every file.
+images were downloaded and placed (all three in one colour, Cobalt Violet: S26 Ultra front & back with S Pen, S26+ back 30°, S26 back 30°), together with the other series. See `assets/products/SOURCES.md` for every file.
 
 ## Can these images be used in the store's adverts?
 

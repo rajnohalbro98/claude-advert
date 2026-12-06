@@ -6,7 +6,8 @@
   "pk": 49553,
   "original": "025-galaxy-a07-5g-lightviolet-back-r30.jpg",
   "published": "2026-02-12",
-  "note": null
+  "note": null,
+  "colour": "Light Violet"
  },
  {
   "slot": "galaxy-a26",
@@ -15,7 +16,8 @@
   "pk": 46475,
   "original": "025-galaxy-a26-5g-mint-back-r30.jpg",
   "published": "2025-03-02",
-  "note": null
+  "note": null,
+  "colour": "Mint"
  },
  {
   "slot": "galaxy-a27",
@@ -24,7 +26,8 @@
   "pk": 51084,
   "original": "016-product-galaxy-a27-5g-blue-back-right-30.jpg",
   "published": "2026-06-25",
-  "note": null
+  "note": null,
+  "colour": "Blue"
  },
  {
   "slot": "galaxy-a37",
@@ -33,7 +36,8 @@
   "pk": 50559,
   "original": "007-galaxy-a37-awesomelavender-back-right-30.jpg",
   "published": "2026-03-25",
-  "note": null
+  "note": null,
+  "colour": "Awesome Lavender"
  },
  {
   "slot": "galaxy-a57",
@@ -42,7 +46,8 @@
   "pk": 50496,
   "original": "034-galaxy-a57-awesomelilac-back-right-30.jpg",
   "published": "2026-03-25",
-  "note": null
+  "note": null,
+  "colour": "Awesome Lilac"
  },
  {
   "slot": "galaxy-buds2-pro",
@@ -51,7 +56,8 @@
   "pk": 36461,
   "original": "013_product_galaxy_buds2pro_graphite_case_top_combination.jpg",
   "published": "2022-08-10",
-  "note": null
+  "note": null,
+  "colour": "Graphite"
  },
  {
   "slot": "galaxy-buds3",
@@ -60,7 +66,8 @@
   "pk": 44272,
   "original": "007-galaxy-buds3-silver-case-top-open-combination.jpg",
   "published": "2024-07-10",
-  "note": null
+  "note": null,
+  "colour": "Silver"
  },
  {
   "slot": "galaxy-buds3-fe",
@@ -69,7 +76,8 @@
   "pk": 48388,
   "original": "007-galaxy-buds3-FE-black-case-top-open-combination.jpg",
   "published": "2025-08-18",
-  "note": null
+  "note": null,
+  "colour": "Black"
  },
  {
   "slot": "galaxy-buds3-pro",
@@ -78,7 +86,8 @@
   "pk": 44032,
   "original": "009-galaxy-buds3pro-silver-case-top-open-combination.jpg",
   "published": "2024-07-10",
-  "note": null
+  "note": null,
+  "colour": "Silver"
  },
  {
   "slot": "galaxy-buds4",
@@ -87,7 +96,8 @@
   "pk": 50193,
   "original": "001-galaxy-buds4-white-front.jpg",
   "published": "2026-02-26",
-  "note": null
+  "note": null,
+  "colour": "White"
  },
  {
   "slot": "galaxy-buds4-pro",
@@ -96,7 +106,8 @@
   "pk": 50156,
   "original": "001-galaxy-buds4pro-white-front.jpg",
   "published": "2026-02-26",
-  "note": null
+  "note": null,
+  "colour": "White"
  },
  {
   "slot": "galaxy-flip8-folded",
@@ -105,7 +116,8 @@
   "pk": 51451,
   "original": "033-galaxy-zflip8-mint-closed-front.jpg",
   "published": "2026-07-22",
-  "note": null
+  "note": null,
+  "colour": "Mint"
  },
  {
   "slot": "galaxy-flip8-unfolded",
@@ -114,7 +126,8 @@
   "pk": 51456,
   "original": "038-galaxy-zflip8-mint-open-front.jpg",
   "published": "2026-07-22",
-  "note": null
+  "note": null,
+  "colour": "Mint"
  },
  {
   "slot": "galaxy-fold8-folded",
@@ -123,7 +136,8 @@
   "pk": 51587,
   "original": "006-galaxy-zfold8-lavender-front-Ieft-30.jpg",
   "published": "2026-07-22",
-  "note": "Background removed with --outline (pale frame)."
+  "note": "Background removed with --outline (pale frame).",
+  "colour": "Lavender"
  },
  {
   "slot": "galaxy-fold8-ultra-folded",
@@ -132,7 +146,8 @@
   "pk": 51801,
   "original": "017-product-galaxy-zfold8-ultra-cream-front-Ieft-30.jpg",
   "published": "2026-07-22",
-  "note": "Background removed with --outline (pale frame)."
+  "note": "Background removed with --outline (pale frame).",
+  "colour": "Cream"
  },
  {
   "slot": "galaxy-fold8-ultra-unfolded",
@@ -141,7 +156,8 @@
   "pk": 51799,
   "original": "015-product-galaxy-zfold8-ultra-cream-open-front.jpg",
   "published": "2026-07-22",
-  "note": "Background removed with --outline (pale screen)."
+  "note": "Background removed with --outline (pale screen).",
+  "colour": "Cream"
  },
  {
   "slot": "galaxy-fold8-unfolded",
@@ -150,7 +166,8 @@
   "pk": 51585,
   "original": "004-galaxy-zfold8-lavender-open-front.jpg",
   "published": "2026-07-22",
-  "note": "Background removed with --outline (pale screen)."
+  "note": "Background removed with --outline (pale screen).",
+  "colour": "Lavender"
  },
  {
   "slot": "galaxy-s25-fe",
@@ -159,7 +176,8 @@
   "pk": 48625,
   "original": "016-galaxy-s25-fe-icyblue-back-r30.jpg",
   "published": "2025-09-04",
-  "note": null
+  "note": null,
+  "colour": "Icy Blue"
  },
  {
   "slot": "galaxy-s26",
@@ -168,7 +186,8 @@
   "pk": 49945,
   "original": "007-galaxy-s26-cobaltviolet-back-right-30.jpg",
   "published": null,
-  "note": null
+  "note": null,
+  "colour": "Cobalt Violet"
  },
  {
   "slot": "galaxy-s26-fe",
@@ -177,16 +196,18 @@
   "pk": 52285,
   "original": "025-product-galaxy-s26-fe-blueberry-back-right-30.jpg",
   "published": null,
-  "note": null
+  "note": null,
+  "colour": "Blueberry"
  },
  {
   "slot": "galaxy-s26-plus",
   "file": "galaxy-s26-plus.png",
-  "title": "Galaxy S26 Plus Sky Blue Back Right Side 30 Degrees",
-  "pk": 49890,
-  "original": "016-galaxy-s26plus-skyblue-back-right-30.jpg",
+  "title": "Galaxy S26 Plus Cobalt Violet Back Right Side 30 Degrees",
+  "pk": 49881,
+  "original": "007-galaxy-s26plus-cobaltviolet-back-right-30.jpg",
   "published": null,
-  "note": null
+  "note": null,
+  "colour": "Cobalt Violet"
  },
  {
   "slot": "galaxy-s26-ultra",
@@ -195,7 +216,8 @@
   "pk": 49753,
   "original": "001-galaxy-s26ultra-cobaltviolet-front-back-spen.jpg",
   "published": null,
-  "note": null
+  "note": null,
+  "colour": "Cobalt Violet"
  },
  {
   "slot": "galaxy-tab-s10-fe-plus",
@@ -204,7 +226,8 @@
   "pk": 46686,
   "original": "028-galaxy-tabs10-fe-plus-blue-front-r30.jpg",
   "published": "2025-04-02",
-  "note": null
+  "note": null,
+  "colour": "Blue"
  },
  {
   "slot": "galaxy-tab-s11-ultra",
@@ -213,7 +236,8 @@
   "pk": 48569,
   "original": "005-galaxy-tabs11-ultra-gray-front-r30.jpg",
   "published": "2025-09-04",
-  "note": null
+  "note": null,
+  "colour": "Gray"
  },
  {
   "slot": "galaxy-tab-s12-plus",
@@ -222,7 +246,8 @@
   "pk": 52587,
   "original": "013-product-galaxy-tab-s12-plus-silver-front-right-30.jpg",
   "published": "2026-09-30",
-  "note": null
+  "note": null,
+  "colour": "Silver"
  },
  {
   "slot": "galaxy-tab-s12-ultra",
@@ -231,7 +256,8 @@
   "pk": 52531,
   "original": "005-product-galaxy-tab-s12-ultra-gray-front-right-30.jpg",
   "published": "2026-09-30",
-  "note": null
+  "note": null,
+  "colour": "Gray"
  },
  {
   "slot": "galaxy-watch-ultra-2",
@@ -240,7 +266,8 @@
   "pk": 51495,
   "original": "007-galaxy-watch-ultra2-titanium-gray-front.jpg",
   "published": "2026-07-22",
-  "note": null
+  "note": null,
+  "colour": "Titanium Gray"
  },
  {
   "slot": "galaxy-watch-ultra-2024",
@@ -249,7 +276,8 @@
   "pk": 43939,
   "original": "001-galaxy-watch-ultra-titaniumgray-front.jpg",
   "published": "2024-07-10",
-  "note": "Mobile Press title \"Galaxy Watch Ultra Titanium Gray\" (the 2024 model)."
+  "note": "Mobile Press title \"Galaxy Watch Ultra Titanium Gray\" (the 2024 model).",
+  "colour": "Titanium Gray"
  },
  {
   "slot": "galaxy-watch-ultra-2025-white",
@@ -258,7 +286,8 @@
   "pk": 43971,
   "original": "007-galaxy-watch-ultra-titaniumwhite-front.jpg",
   "published": "2024-07-10",
-  "note": "Mobile Press lists this colour as \"Galaxy Watch Ultra Titanium White\"; no separate 2025-edition render. Same design."
+  "note": "Mobile Press lists this colour as \"Galaxy Watch Ultra Titanium White\"; no separate 2025-edition render. Same design.",
+  "colour": "Titanium White"
  },
  {
   "slot": "galaxy-watch4",
@@ -267,7 +296,8 @@
   "pk": 21382,
   "original": "001_galaxywatch4_silver_lte_front.jpg",
   "published": "2021-08-11",
-  "note": "Render is the LTE model front; same design as the 40mm Bluetooth offer."
+  "note": "Render is the LTE model front; same design as the 40mm Bluetooth offer.",
+  "colour": "Silver"
  },
  {
   "slot": "galaxy-watch6",
@@ -276,7 +306,8 @@
   "pk": 40312,
   "original": "001-galaxy-watch6-graphite-40mm-front.jpg",
   "published": "2023-07-26",
-  "note": "Watch6 40mm Graphite front; the campaign offer is the 44mm. Same design, no separate 44mm front render on the site"
+  "note": "Watch6 40mm Graphite front; the campaign offer is the 44mm. Same design, no separate 44mm front render on the site",
+  "colour": "Graphite"
  },
  {
   "slot": "galaxy-watch8",
@@ -285,7 +316,8 @@
   "pk": 47737,
   "original": "019-galaxy-watch8-graphite-44mm-front.jpg",
   "published": "2025-07-09",
-  "note": "Render is the 44mm; offers cover 40mm and 44mm (same design)."
+  "note": "Render is the 44mm; offers cover 40mm and 44mm (same design).",
+  "colour": "Graphite"
  },
  {
   "slot": "galaxy-watch8-classic",
@@ -294,7 +326,8 @@
   "pk": 47668,
   "original": "001-galaxy-watch8-classic-black-front.jpg",
   "published": "2025-07-09",
-  "note": null
+  "note": null,
+  "colour": "Black"
  },
  {
   "slot": "galaxy-watch9",
@@ -303,6 +336,7 @@
   "pk": 51659,
   "original": "013-galaxy-watch9-silver-44mm-front.jpg",
   "published": "2026-07-22",
-  "note": "Render is the 44mm; offers cover 40mm and 44mm (same design)."
+  "note": "Render is the 44mm; offers cover 40mm and 44mm (same design).",
+  "colour": "Silver"
  }
 ]
