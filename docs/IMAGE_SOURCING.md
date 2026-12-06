@@ -1,6 +1,6 @@
 # Product image sourcing (Shutterstock)
 
-**Status: 38 of 44 image slots filled.** No image in this repository has been downloaded from,
+**Status: 39 of 44 image slots filled.** No image in this repository has been downloaded from,
 or licensed through, Shutterstock. Until a licensed file is placed in `assets/products/`, each slot renders as a
 dashed outline labelled with the file name it expects. Nothing is redrawn or generated in its place.
 
@@ -54,7 +54,7 @@ Samsung Galaxy Watch Ultra product photography · Samsung Galaxy ecosystem produ
 
 | File name | Product | Used on page(s) | Shutterstock search | Status |
 |---|---|---|---|---|
-| `galaxy-a06-5g.png` | Galaxy A06 5G | 1 | [Samsung Galaxy A06 5G product render](https://www.shutterstock.com/search/samsung-galaxy-a06-5g-product-render) | ⬜ empty |
+| `galaxy-a06-5g.png` | Galaxy A06 5G | 1 | [Samsung Galaxy A06 5G product render](https://www.shutterstock.com/search/samsung-galaxy-a06-5g-product-render) | ✅ `galaxy-a06-5g.png` |
 | `galaxy-a07-4g.png` | Galaxy A07 4G | 1 | [Samsung Galaxy A07 4G product render](https://www.shutterstock.com/search/samsung-galaxy-a07-4g-product-render) | ⬜ empty |
 | `galaxy-a07-5g.png` | Galaxy A07 5G | 1 | [Samsung Galaxy A07 5G product render](https://www.shutterstock.com/search/samsung-galaxy-a07-5g-product-render) | ✅ `galaxy-a07-5g.png` |
 | `galaxy-a07s.png` | Galaxy A07s | 1 | [Samsung Galaxy A07s product render](https://www.shutterstock.com/search/samsung-galaxy-a07s-product-render) | ⬜ empty |
