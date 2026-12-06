@@ -1,6 +1,6 @@
 # Product image sourcing (Shutterstock)
 
-**Status: 36 of 44 image slots filled.** No image in this repository has been downloaded from,
+**Status: 37 of 44 image slots filled.** No image in this repository has been downloaded from,
 or licensed through, Shutterstock. Until a licensed file is placed in `assets/products/`, each slot renders as a
 dashed outline labelled with the file name it expects. Nothing is redrawn or generated in its place.
 
@@ -89,7 +89,7 @@ Samsung Galaxy Watch Ultra product photography · Samsung Galaxy ecosystem produ
 | `galaxy-buds3-fe.png` | Galaxy Buds 3 FE | 7 | [Samsung Galaxy Buds 3 FE product photography](https://www.shutterstock.com/search/samsung-galaxy-buds-3-fe-product-photography) | ✅ `galaxy-buds3-fe.png` |
 | `galaxy-buds3-pro.png` | Galaxy Buds 3 Pro | 7, 9, 10 | [Samsung Galaxy Buds 3 Pro product photography](https://www.shutterstock.com/search/samsung-galaxy-buds-3-pro-product-photography) | ✅ `galaxy-buds3-pro.png` |
 | `galaxy-buds3.png` | Galaxy Buds 3 | 7, 9 | [Samsung Galaxy Buds 3 product photography](https://www.shutterstock.com/search/samsung-galaxy-buds-3-product-photography) | ✅ `galaxy-buds3.png` |
-| `galaxy-fit3.png` | Galaxy Fit 3 | 8 | [Samsung Galaxy Fit 3 product photography](https://www.shutterstock.com/search/samsung-galaxy-fit-3-product-photography) | ⬜ empty |
+| `galaxy-fit3.png` | Galaxy Fit 3 | 8 | [Samsung Galaxy Fit 3 product photography](https://www.shutterstock.com/search/samsung-galaxy-fit-3-product-photography) | ✅ `galaxy-fit3.png` |
 | `galaxy-watch-ultra-2024.png` | Galaxy Watch Ultra 2024 | 8 | [Samsung Galaxy Watch Ultra 2024 product photography](https://www.shutterstock.com/search/samsung-galaxy-watch-ultra-2024-product-photography) | ✅ `galaxy-watch-ultra-2024.png` |
 | `galaxy-watch-ultra-2025-white.png` | Galaxy Watch Ultra 2025 White | 8 | [Samsung Galaxy Watch Ultra 2025 White product photography](https://www.shutterstock.com/search/samsung-galaxy-watch-ultra-2025-white-product-photography) | ✅ `galaxy-watch-ultra-2025-white.png` |
 | `galaxy-watch-ultra-2.png` | Galaxy Watch Ultra 2 | 8 | [Samsung Galaxy Watch Ultra 2 product photography](https://www.shutterstock.com/search/samsung-galaxy-watch-ultra-2-product-photography) | ✅ `galaxy-watch-ultra-2.png` |

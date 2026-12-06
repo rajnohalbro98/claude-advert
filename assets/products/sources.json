@@ -130,6 +130,16 @@
   "colour": "White"
  },
  {
+  "slot": "galaxy-fit3",
+  "file": "galaxy-fit3.png",
+  "title": "Galaxy Fit3, supplied by the campaign owner (not from Mobile Press)",
+  "pk": null,
+  "original": "1796537961325.jpeg",
+  "published": null,
+  "colour": "Gray",
+  "note": "Uploaded in chat on 6 December 2026 as the Fit3 image. Front three-quarter view on black; background removed with --keep-holes so the strap loop stays see-through. Source is 624\u00d7468 px (product about 276\u00d7340 px): enough for its small slot on page 8."
+ },
+ {
   "slot": "galaxy-flip8-folded",
   "file": "galaxy-flip8-folded.png",
   "title": "Galaxy Z Flip8 Mint Closed Front",

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Turn an official product render (usually a JPG on a white background) into a campaign image slot file.
 
-  prepare_product_image.py <source image> <assets/products/slot.png> [--max 1600] [--outline]
+  prepare_product_image.py <source image> <assets/products/slot.png> [--max 1600] [--outline] [--keep-holes]
 
 Steps, and nothing else: remove the plain background (rembg, isnet-general-use model), trim to the
 product with a small margin, scale down so the long side is at most --max px, save as PNG with alpha.
@@ -10,6 +10,9 @@ The device itself is not retouched, recoloured, reshaped or regenerated.
 --outline is for devices whose screen or frame is nearly white, where the background model can cut into
 the device. It also keeps everything that is not plain white background reachable from the image edge (the
 device outline), so a pale screen stays whole. Use it only on shadow-free renders on pure white.
+
+--keep-holes skips the step that makes enclosed see-through areas opaque. Use it for products with real
+openings, such as a watch strap loop, where the background shows through inside the product.
 
 Needs: pip install "rembg[cpu]" pillow   (the model downloads on first use).
 """
@@ -49,7 +52,7 @@ def outline_mask(im, white=246):
     return device.filter(ImageFilter.GaussianBlur(0.8))
 
 
-def prepare(src, dest, max_side=1600, outline=False):
+def prepare(src, dest, max_side=1600, outline=False, keep_holes=False):
     global _session
     _session = _session or new_session('isnet-general-use')
     im = Image.open(src).convert('RGB')
@@ -58,7 +61,8 @@ def prepare(src, dest, max_side=1600, outline=False):
     if outline:
         from PIL import ImageChops
         alpha = ImageChops.lighter(alpha, outline_mask(im))
-    alpha = fill_enclosed_holes(alpha)
+    if not keep_holes:
+        alpha = fill_enclosed_holes(alpha)
     cut = im.copy()          # the original pixels, untouched
     cut.putalpha(alpha)
     bbox = alpha.point(lambda a: 255 if a > 10 else 0).getbbox()
@@ -75,4 +79,4 @@ def prepare(src, dest, max_side=1600, outline=False):
 if __name__ == '__main__':
     args = sys.argv[1:]
     mx = int(args[args.index('--max') + 1]) if '--max' in args else 1600
-    print(prepare(args[0], args[1], mx, outline='--outline' in args))
+    print(prepare(args[0], args[1], mx, outline='--outline' in args, keep_holes='--keep-holes' in args))

@@ -1,7 +1,7 @@
 # Product image sources
 
-Every product image in this folder except the A18 and Buds Core is an official Samsung render from **Samsung Mobile
-Press** (samsungmobilepress.com); those two were supplied by the campaign owner (see their rows). The Mobile Press images
+Every product image in this folder except the A18, Buds Core and Fit3 is an official Samsung render from **Samsung
+Mobile Press** (samsungmobilepress.com); those three were supplied by the campaign owner (see their rows). The Mobile Press images
 were downloaded on 6 December 2026 and placed in the campaign after the
 campaign owner, who works for Samsung, confirmed that Samsung has given permission to use them in these adverts.
 The site's own Terms of Use cover personal, non-commercial use only, so keep a copy of that permission with the
@@ -34,6 +34,7 @@ Mobile Press or compare it with the original file name.
 | `galaxy-buds3-pro.png` | Silver | 009-galaxy-buds3pro-silver-case-top-open-combination | `009-galaxy-buds3pro-silver-case-top-open-combination.jpg` | 2024-07-10 |  |
 | `galaxy-buds4.png` | White | Galaxy Buds4 White Front | `001-galaxy-buds4-white-front.jpg` | 2026-02-26 |  |
 | `galaxy-buds4-pro.png` | White | Galaxy Buds4 Pro White Front | `001-galaxy-buds4pro-white-front.jpg` | 2026-02-26 |  |
+| `galaxy-fit3.png` | Gray | Galaxy Fit3, supplied by the campaign owner (not from Mobile Press) | `1796537961325.jpeg` |  | Uploaded in chat on 6 December 2026 as the Fit3 image. Front three-quarter view on black; background removed with --keep-holes so the strap loop stays see-through. Source is 624×468 px (product about 276×340 px): enough for its small slot on page 8. |
 | `galaxy-flip8-folded.png` | Mint | Galaxy Z Flip8 Mint Closed Front | `033-galaxy-zflip8-mint-closed-front.jpg` | 2026-07-22 |  |
 | `galaxy-flip8-unfolded.png` | Mint | Galaxy Z Flip8 Mint Open Front | `038-galaxy-zflip8-mint-open-front.jpg` | 2026-07-22 |  |
 | `galaxy-fold8-folded.png` | Lavender | Galaxy Z Fold8 Lavender Closed Front Left 30 Degrees | `006-galaxy-zfold8-lavender-front-Ieft-30.jpg` | 2026-07-22 | Background removed with --outline (pale frame). |
@@ -76,7 +77,6 @@ Supply official renders (for example from the Samsung Malaysia retail team) and 
 - `galaxy-a08.png`
 - `galaxy-a17-lte.png`
 - `galaxy-a17-5g.png`
-- `galaxy-fit3.png`
 - `galaxy-tab-s10-ultra.png`
 
 A07 5G, A26 and the other A-series renders were not reused for these models: they are different phones.
