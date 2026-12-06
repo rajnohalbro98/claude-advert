@@ -142,7 +142,8 @@ function measurePage() {
     return {
       ref: o.dataset.offer,
       promo: +o.querySelector('[data-qc=promo]')?.dataset.promo || null,
-      rrp: o.querySelector('[data-qc=rrp]')?.textContent.trim() || null,
+      rrp: o.querySelector('[data-qc=rrp] .rrp-t')?.textContent.trim() || null,
+      save: o.querySelector('[data-qc=save]') ? +o.querySelector('[data-qc=save]').dataset.save : null,
       freebie: (o.querySelector('[data-qc=freebie]') || scope.querySelector('[data-qc=freebie]'))?.textContent.trim() || null,
     };
   });

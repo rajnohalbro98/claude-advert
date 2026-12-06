@@ -109,9 +109,15 @@ export function createRenderer({ root, data, outDir }) {
     return out ? `<div class="chips ${cls}">${out}</div>` : '';
   }
 
+  // Total saving = RRP - promo, shown only when both are known and the RRP is higher. Never estimated.
+  function savePill(o) {
+    if (o.rrp == null || !(o.rrp > o.promo)) return '';
+    return `<span class="pb-save" data-qc="save" data-save="${o.rrp - o.promo}">SAVE RM${money(o.rrp - o.promo)}</span>`;
+  }
+
   function pb(o, size = 'sm') {
     return `<div class="pb pb-${size}">
-      <div class="pb-rrp" data-qc="rrp">RRP: RM ${o.rrp == null ? ph(P.rrp) : esc(money(o.rrp))}</div>
+      <div class="pb-rrp" data-qc="rrp"><span class="rrp-t">RRP: RM ${o.rrp == null ? ph(P.rrp) : esc(money(o.rrp))}</span>${savePill(o)}</div>
       <div class="pb-label">PROMO PRICE</div>
       <div class="pb-promo" data-qc="promo" data-promo="${o.promo}"><span class="pb-cur">RM</span><span class="pb-amt">${money(o.promo)}</span></div>
     </div>`;

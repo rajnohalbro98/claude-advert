@@ -353,3 +353,54 @@
 .L-watch .col-card > * { padding: 12px 0 10px; }
 .L-watch .grp-offer { padding: 8px 0 6px; }
 .L-watch .fb { margin-top: 6px; }
+
+/* ===== Space for the SAVE pill (it wraps under the RRP where a column is narrow) ===== */
+/* P1: tighter card rhythm */
+.L-aBudget .card { padding: 16px 20px 14px; }
+.L-aBudget .cs .pb-rrp { margin-top: 4px; }
+.L-aBudget .cs .pb-label { margin-top: 6px; }
+.L-aBudget .cs .fb { margin-top: 6px; }
+.L-aBudget .content, .L-hero .content { margin-top: 20px; }
+.L-aBudget .grid { gap: 12px; }
+/* P3: the S26 Ultra's three prices sit side by side instead of stacked */
+.s-hero .hr-rows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 14px; }
+.s-hero .hr-row { grid-template-columns: minmax(0, 1fr); grid-template-areas: "chips" "rrp" "lbl" "amt"; padding: 12px 0 0; }
+.s-hero .hr-row .chips { margin-bottom: 8px; }
+.s-hero .hr-row .pb-rrp { align-self: start; }
+.s-hero .hr-row .pb-label { justify-self: start; margin-top: 8px; }
+.s-hero .hr-row .pb-promo { justify-self: start; }
+/* P4: storage chip and RRP share a line */
+.z-offer { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; grid-template-areas: "chips rrp" "lbl lbl" "amt amt"; padding: 10px 0; }
+.z-offer .pb { display: contents; }
+.z-offer .chips { grid-area: chips; margin: 0; align-self: start; }
+.z-offer .pb-rrp { grid-area: rrp; align-self: center; }
+.z-offer .pb-label { grid-area: lbl; margin-top: 6px; }
+.z-offer .pb-promo { grid-area: amt; }
+/* P7 */
+.g-buds { grid-template-rows: 1.36fr 1fr 1fr; }
+.L-buds .cm-offer .chips { margin-bottom: 6px; }
+.L-buds .cm-offer { padding-top: 10px; }
+/* P8 */
+.L-watch .grp-offer { padding: 6px 0 4px; }
+.L-watch .grp-offer .chips { margin-bottom: 4px; }
+/* P9 */
+.eco { gap: 10px; }
+.bd-text .chips { margin-top: 4px; }
+.bd-text .pb-rrp { margin-top: 4px; }
+.bd-text .fb { margin-top: 4px; }
+.bundle.no-offer { padding: 10px 26px 12px; row-gap: 4px; }
+.bundle.no-offer .bd-side { padding-bottom: 6px; }
+/* P10 */
+.p10-hero { height: 236px; padding-top: 18px; padding-bottom: 18px; }
+.g-p10 { gap: 12px; }
+.g-p10 .card { padding: 16px 20px 14px; }
+.g-p10 .cs .pb-rrp { margin-top: 4px; }
+.g-p10 .cs .pb-label { margin-top: 6px; }
+.g-p10 .cs .fb { margin-top: 6px; }
+.s-hero { --hr-img: 170px; padding: 16px 26px 12px 20px; }
+.s-hero .hr-row { padding-top: 8px; }
+.s-hero .hr-row .chips { margin-bottom: 6px; }
+.s-matrix { gap: 3px; padding: 8px 20px 10px; }
+.mx-row + .mx-row:not(.mx-headrow) { padding-top: 3px; }
+.L-sSeries .mx-cell { padding: 4px 18px; }
+.L-sSeries .mx-cell .pb-label { margin-top: 4px; }

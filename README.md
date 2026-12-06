@@ -12,12 +12,14 @@ checked automatically against the brief (`brief/product-list.md`).
 |---|---|
 | 10 page layouts, One UI–inspired design, price hierarchy, freebies | ✅ Done. QC passes: no overflow, overlap or tiny text; promo price is the largest text on every page |
 | All products, variants, promo prices and freebies from the brief | ✅ 66 price entries, verified line by line against the brief (`npm run qc`) |
-| **Product images** | ⬜ **Not included.** 44 image slots are waiting for licensed Shutterstock files. Each shows a dashed outline with the file name it expects. See [`docs/IMAGE_SOURCING.md`](docs/IMAGE_SOURCING.md) |
+| **Product images** | ⬜ **Not included.** 44 image slots are waiting for licensed files. Each shows a dashed outline with the file name it expects. See [`docs/IMAGE_SOURCING.md`](docs/IMAGE_SOURCING.md). Official S26-series images on Samsung Mobile Press are shortlisted in [`docs/OFFICIAL_IMAGES_S26.md`](docs/OFFICIAL_IMAGES_S26.md), but that site's terms allow personal, non-commercial use only, so they need Samsung Malaysia's written OK before use |
 | **Samsung Sharp Sans** | ⬜ **Not included.** It is Samsung's proprietary typeface and can't be redistributed. Pages render in Montserrat (OFL), a geometric stand-in of similar width. Drop the font files in `assets/fonts/` and rebuild ([how](assets/fonts/README.md)) |
 | RRP values | 🟨 60 of 66 entered from the store's form. Still `RM [RRP]`: A06 5G, A17 5G (the RM1,299 entered is below its RM1,399 promo price, so it was not applied), Watch 8 40mm and 44mm, Watch 6, Watch 4 |
 | Store location, contact number, validity dates | 🟨 Location and dates entered. `[Contact number]` still a placeholder |
 | Offer conditions (A07 4G, Buds 4, Buds 4 Pro, Watch Ultra 2) | 🟨 A07 4G labelled. Buds 4, Buds 4 Pro and Watch Ultra 2 still show `[Condition]`: the brief gives two prices but not what separates them |
 | Page 9 bundle price and bundle freebie | ✅ The store confirmed there are no bundle offers, so those boxes are hidden (`"bundleOffer": false`) and the pairings show individual prices only |
+| Total savings | ✅ `SAVE RM…` pill on every price whose RRP is known and higher than the promo price (RRP − promo, never estimated). None is shown where the RRP is missing or equals the promo price |
+| Terms and conditions | 🟨 Generic line "Terms and conditions apply." under every footer. Replace with the store's own wording if there is one |
 | Store logo | Optional. Text "SAMSUNG EXPERIENCE STORE" is used until `assets/brand/store-logo.png` exists |
 
 Placeholders are drawn with a blue tint and dashed underline so they can't be missed. Don't publish a page
@@ -130,7 +132,8 @@ fallback, and QC flags anything that no longer fits.
 
 - **Canvas:** 1080 × 1350, 52 px side margins, a fixed header (store mark, series chip, page number, two-tone
   headline) and a fixed footer (location · contact · validity) on every page.
-- **Price hierarchy:** RRP line → `PROMO PRICE` label → promo amount (800 weight) → `FREEBIE:` line. The promo
+- **Price hierarchy:** RRP line (with the `SAVE RM…` pill beside it, or under it in narrow columns) → `PROMO PRICE` label →
+  promo amount (800 weight) → `FREEBIE:` line. The promo
   amount is 2.6–3× the RRP size and larger than every other text on the page, headline included (54 px vs 58 px
   or more). No customer-facing text is under 20 px.
 - **Colour:** Samsung Blue `#1428A0`, One UI accent `#2F7BFF`, black, white, silver `#C9CED6`, cool grey `#8A93A3`.

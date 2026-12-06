@@ -114,6 +114,8 @@ else {
       if (o.promo !== offer.promo) fail(`Page ${pg.n}: ${o.ref} rendered ${o.promo}, data says ${offer.promo}`);
       if (!o.rrp || !/^RRP: RM/.test(o.rrp)) fail(`Page ${pg.n}: ${o.ref} has no RRP line`);
       if (!o.freebie || !/^FREEBIE:/.test(o.freebie)) fail(`Page ${pg.n}: ${o.ref} has no FREEBIE line`);
+      const expSave = offer.rrp != null && offer.rrp > offer.promo ? offer.rrp - offer.promo : null;
+      if ((o.save ?? null) !== expSave) fail(`Page ${pg.n}: ${o.ref} shows saving ${o.save ?? 'none'}, expected ${expSave ?? 'none'} (RRP − promo)`);
     }
     if (pg.brokenImages.length) fail(`Page ${pg.n}: images failed to load: ${pg.brokenImages.join(', ')}`);
     domRows.push({ n: pg.n, file: `output/${pg.name}.png`, title: src?.headline.join(' '), offers: pg.offers.length, minPromo: pg.minPromo, maxOther: pg.maxOther, ratio: `${Math.min(...pg.ratios)}–${Math.max(...pg.ratios)}×`, minFont: pg.minFont, missing: pg.missingSlots.length, filled: pg.filledSlots.length });
@@ -159,9 +161,9 @@ ${domRows.map((r) => `| ${r.n} | \`${r.file}\` | ${r.title} | ${r.offers} | ${r.
 
 ## Price list as rendered (pages 1–8)
 
-| Page | Product | Variant / condition | RRP | Promo price | Freebie |
-|---|---|---|---|---|---|
-${rows.map((r) => `| ${r.page} | ${r.name} | ${extraText(r)} | ${r.rrp == null ? `RM ${data.placeholders.rrp}` : money(r.rrp)} | **${money(r.promo)}** | ${fbText(r.freebie)} |`).join('\n')}
+| Page | Product | Variant / condition | RRP | Promo price | Saving shown | Freebie |
+|---|---|---|---|---|---|---|
+${rows.map((r) => `| ${r.page} | ${r.name} | ${extraText(r)} | ${r.rrp == null ? `RM ${data.placeholders.rrp}` : money(r.rrp)} | **${money(r.promo)}** | ${r.rrp == null ? 'none (no RRP yet)' : r.rrp > r.promo ? `SAVE ${money(r.rrp - r.promo)}` : 'none (RRP = promo)'} | ${fbText(r.freebie)} |`).join('\n')}
 
 ## Page 9 bundles
 
