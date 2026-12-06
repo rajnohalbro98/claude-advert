@@ -105,7 +105,7 @@ export function createRenderer({ root, data, outDir }) {
     let out = '';
     if ('variant' in o) out += `<span class="chip">${val(o.variant, P.variant)}</span>`;
     if ('variantLabel' in o) out += `<span class="chip">${val(o.variantLabel, P.variant)}</span>`; // store-supplied label, not part of the brief name
-    if ('condition' in o) out += `<span class="chip">${val(o.condition, P.condition)}</span>`;
+    if ('condition' in o && (o.condition != null || P.condition != null)) out += `<span class="chip">${val(o.condition, P.condition)}</span>`; // null placeholder = hidden when empty
     return out ? `<div class="chips ${cls}">${out}</div>` : '';
   }
 
@@ -264,7 +264,7 @@ export function createRenderer({ root, data, outDir }) {
     const s = data.store;
     return `<div class="footer">
         <span class="fi fi-loc">${ICON.pin}<span class="ft">${val(s.location, P.location)}</span></span>
-        <span class="fi fi-tel">${ICON.phone}<span class="ft">${val(s.contact, P.contact)}</span></span>
+        ${s.contact == null && P.contact == null ? '' : `<span class="fi fi-tel">${ICON.phone}<span class="ft">${val(s.contact, P.contact)}</span></span>`}
         <span class="fi fi-date">${ICON.cal}<span class="ft">Valid: ${val(s.validity, P.validity)}</span></span>
       </div>${s.disclaimer ? `<div class="disclaimer">${esc(s.disclaimer)}</div>` : ''}`;
   }

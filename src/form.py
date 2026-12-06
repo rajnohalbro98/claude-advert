@@ -31,7 +31,7 @@ RO = PatternFill('solid', fgColor='F3F5F8')     # read-only
 WRAP = Alignment(wrap_text=True, vertical='top')
 STORE_FIELDS = [
     ('location', 'Store location', 'Footer of every page, next to the pin icon. Keep it short, e.g. "Lot G-23, Sunway Pyramid, Petaling Jaya".'),
-    ('contact', 'Contact number', 'Footer of every page, e.g. "+60 3-1234 5678".'),
+    ('contact', 'Contact number', 'Footer of every page, e.g. "+60 3-1234 5678". Leave blank to leave it out.'),
     ('validity', 'Campaign validity dates', 'Footer of every page, shown as "Valid: …", e.g. "1–31 December 2026".'),
     ('disclaimer', 'Disclaimer (optional)', 'Small line under the footer, e.g. "Terms and conditions apply." Leave blank to hide it.'),
 ]
@@ -101,8 +101,8 @@ def make(out):
     title(ws, 'Samsung Galaxy campaign: details to fill in', 'Only the yellow cells are read back. Everything else is for reference.')
     steps = [
         ('Prices', 'Type the official RRP in the yellow "RRP (RM)" column, as a number (e.g. 1299). Leave a cell blank if you do not have the official RRP: the page keeps showing "RM [RRP]". Never estimate an RRP.'),
-        ('Prices', 'Four products have two promo prices in the brief but nothing that says which is which (A07 4G, Buds 4, Buds 4 Pro, Watch Ultra 2). Their "Label" cells are yellow: enter what separates the two prices. That text appears as a chip next to the price.'),
-        ('Store & bundles', 'Store location, contact number and campaign validity dates appear in the footer of every page. Bundle price and bundle freebie (page 9) only if they are official offers: leave them blank otherwise.'),
+        ('Prices', 'Four products have two promo prices in the brief but nothing that says which is which (A07 4G, Buds 4, Buds 4 Pro, Watch Ultra 2). Their "Label" cells are yellow. A07 4G is labelled; Buds 4, Buds 4 Pro and Watch Ultra 2 show no label unless you enter one here, and then it appears as a chip next to the price.'),
+        ('Store & bundles', 'Store location and campaign validity dates appear in the footer of every page, and the contact number too if you enter one (it is left out while blank). Bundle price and bundle freebie (page 9) only if they are official offers: leave them blank otherwise.'),
         ('Images', 'Checklist of the 44 product photos the pages need, with a Shutterstock search link for each. The two tick columns are for your own licence tracking; they are not read back.'),
         ('Grey cells', 'Promo prices and freebies come from your brief. They are not read back, so editing them here changes nothing. To change one, say so in the chat (the brief file and the QC check are updated together).'),
         ('Send it back', 'Upload the filled file to the forms/ folder of the GitHub branch (Add file > Upload files), or copy the filled rows and paste them into the Claude chat. The pages are then rebuilt and re-checked.'),

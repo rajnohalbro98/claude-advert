@@ -15,9 +15,9 @@
     "rrp": "[RRP]",
     "variant": "[Variant]",
     "location": "[Store location]",
-    "contact": "[Contact number]",
+    "contact": null,
     "validity": "[Campaign validity dates]",
-    "condition": "[Condition]",
+    "condition": null,
     "bundlePrice": "[Price]",
     "bundleFreebie": "[Freebie]",
     "noFreebie": "—"

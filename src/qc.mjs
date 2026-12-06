@@ -143,7 +143,7 @@ for (const p of Object.values(data.products)) {
 // ---------- report ----------
 const rrpNull = rows.filter((r) => r.rrp == null).length;
 const fbText = (f) => (f == null ? `${data.placeholders.noFreebie} (none specified)` : f);
-const extraText = (r) => (r.extra === 'condition' ? (r.offer.condition ?? data.placeholders.condition) : r.extra === 'variant' ? (r.offer.variantLabel ?? data.placeholders.variant) : '');
+const extraText = (r) => (r.extra === 'condition' ? (r.offer.condition ?? data.placeholders.condition ?? '(not shown)') : r.extra === 'variant' ? (r.offer.variantLabel ?? data.placeholders.variant) : '');
 const font = dom?.pages[0]?.sharpAvailable ? 'Samsung Sharp Sans (from assets/fonts/)' : 'Montserrat fallback — Samsung Sharp Sans files not supplied (see assets/fonts/README.md)';
 const ok = (b) => (b ? '✅' : '❌');
 
@@ -200,7 +200,7 @@ ${[p10.hero, ...p10.featured].map((r) => { const [id, i] = r.split('#'); const p
 |---|---|
 | Store branding | ${data.store.brand}${fs.existsSync(path.join(root, data.store.logo)) ? ' + logo file' : ' (text; drop a logo at `' + data.store.logo + '`)'} |
 | Location | ${data.store.location ?? data.placeholders.location} |
-| Contact | ${data.store.contact ?? data.placeholders.contact} |
+| Contact | ${data.store.contact ?? data.placeholders.contact ?? '(not shown)'} |
 | Validity | ${data.store.validity ?? data.placeholders.validity} |
 | CTA | ${data.store.cta} |
 
