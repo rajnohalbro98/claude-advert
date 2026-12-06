@@ -1,8 +1,8 @@
 # Product image sources
 
-Every product image in this folder except the A06 5G, A07 4G, A07s, A18, Buds Core, Fit3 and Tab S10 Ultra is an
-official Samsung render from **Samsung Mobile Press** (samsungmobilepress.com); those seven were supplied by the
-campaign owner (see their rows). The Mobile Press images
+Every product image in this folder except the A06 5G, A07 4G, A07s, A08, A17 LTE, A17 5G, A18, Buds Core, Fit3 and
+Tab S10 Ultra is an official Samsung render from **Samsung Mobile Press** (samsungmobilepress.com); those ten were
+supplied by the campaign owner (see their rows). The Mobile Press images
 were downloaded on 6 December 2026 and placed in the campaign after the
 campaign owner, who works for Samsung, confirmed that Samsung has given permission to use them in these adverts.
 The site's own Terms of Use cover personal, non-commercial use only, so keep a copy of that permission with the
@@ -26,6 +26,9 @@ Mobile Press or compare it with the original file name.
 | `galaxy-a07-4g.png` | Green | Galaxy A07 4G, supplied by the campaign owner (not from Mobile Press) | `1796541998380.jpeg` |  | Uploaded in chat on 6 December 2026 (first of two images sent for "A07 4G and A07s"). Back and front on black; background removed. Source is 624×468 px (phones about 318×389 px). |
 | `galaxy-a07s.png` | Black | Galaxy A07s, supplied by the campaign owner (not from Mobile Press) | `1796542000544.jpeg` |  | Uploaded in chat on 6 December 2026 (second of two images sent for "A07 4G and A07s"). Back and front on white; background removed. Source is 1000×1000 px. |
 | `galaxy-a07-5g.png` | Light Violet | Galaxy A07 5G | `025-galaxy-a07-5g-lightviolet-back-r30.jpg` | 2026-02-12 |  |
+| `galaxy-a08.png` | Green | Galaxy A08, supplied by the campaign owner (not from Mobile Press) | `1796542411536.jpeg` |  | Uploaded in chat on 6 December 2026 (first of three images sent for "A08, A17 LTE and A17 5G"). Back view at an angle on white; background removed. Source is 785×460 px. |
+| `galaxy-a17-lte.png` | Light Blue | Galaxy A17 LTE, supplied by the campaign owner (not from Mobile Press) | `1796542615723.jpeg` |  | Uploaded in chat on 6 December 2026 (second of three images sent for "A08, A17 LTE and A17 5G"). Back view at an angle on black; background removed. Source is 624×468 px. |
+| `galaxy-a17-5g.png` | Blue | Galaxy A17 5G, supplied by the campaign owner (not from Mobile Press) | `1796542769075.jpeg` |  | Uploaded in chat on 6 December 2026 (third of three images sent for "A08, A17 LTE and A17 5G"). Back view at an angle on white; background removed. Source is 785×460 px. |
 | `galaxy-a18.png` | Light Blue | Galaxy A18, supplied by the campaign owner (not from Mobile Press) | `1796537122251.jpeg` |  | Uploaded in chat on 6 December 2026 as the A18 image. Back view at an angle. Source is 1536×901 px (phone about 314×722 px): enough for its slots on pages 1 and 2, lower resolution than the Mobile Press renders. |
 | `galaxy-a26.png` | Mint | 025-galaxy-a26-5g-mint-back-r30 | `025-galaxy-a26-5g-mint-back-r30.jpg` | 2025-03-02 |  |
 | `galaxy-a27.png` | Blue | Galaxy A27 5G Blue Back Right Side 30 Degrees | `016-product-galaxy-a27-5g-blue-back-right-30.jpg` | 2026-06-25 |  |
@@ -71,14 +74,8 @@ Lifestyle", "Galaxy S26 Ultra Cobalt Violet Lifestyle"). They are not placed on 
 set lighting the Cobalt Violet reads as a pale lilac, while the studio renders show it as a deep violet. Next to each
 other they would look like two different colours. If they are used, use them on their own post, not beside the renders.
 
-## Slots with no official image on Mobile Press
+## Slots still empty
 
-These products have no render on Samsung Mobile Press, so their slots still show the dashed placeholder.
-Supply official renders (for example from the Samsung Malaysia retail team) and save them under these names:
-
-- `galaxy-a08.png`
-- `galaxy-a17-lte.png`
-- `galaxy-a17-5g.png`
-
-A07 5G, A26 and the other A-series renders were not reused for these models: they are different phones.
-Add each new file to `sources.json` (with its colour) as well, or QC will fail.
+None: all 44 slots have an image. A07 5G, A26 and the other A-series renders were not reused for other models;
+every A-series model has its own image. Add any new or replacement file to `sources.json` (with its colour) as well,
+or QC will fail.

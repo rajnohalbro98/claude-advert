@@ -1,6 +1,6 @@
 # Product image sourcing (Shutterstock)
 
-**Status: 41 of 44 image slots filled.** No image in this repository has been downloaded from,
+**Status: 44 of 44 image slots filled.** No image in this repository has been downloaded from,
 or licensed through, Shutterstock. Until a licensed file is placed in `assets/products/`, each slot renders as a
 dashed outline labelled with the file name it expects. Nothing is redrawn or generated in its place.
 
@@ -58,9 +58,9 @@ Samsung Galaxy Watch Ultra product photography · Samsung Galaxy ecosystem produ
 | `galaxy-a07-4g.png` | Galaxy A07 4G | 1 | [Samsung Galaxy A07 4G product render](https://www.shutterstock.com/search/samsung-galaxy-a07-4g-product-render) | ✅ `galaxy-a07-4g.png` |
 | `galaxy-a07-5g.png` | Galaxy A07 5G | 1 | [Samsung Galaxy A07 5G product render](https://www.shutterstock.com/search/samsung-galaxy-a07-5g-product-render) | ✅ `galaxy-a07-5g.png` |
 | `galaxy-a07s.png` | Galaxy A07s | 1 | [Samsung Galaxy A07s product render](https://www.shutterstock.com/search/samsung-galaxy-a07s-product-render) | ✅ `galaxy-a07s.png` |
-| `galaxy-a08.png` | Galaxy A08 | 1 | [Samsung Galaxy A08 product render](https://www.shutterstock.com/search/samsung-galaxy-a08-product-render) | ⬜ empty |
-| `galaxy-a17-lte.png` | Galaxy A17 LTE | 1 | [Samsung Galaxy A17 LTE product render](https://www.shutterstock.com/search/samsung-galaxy-a17-lte-product-render) | ⬜ empty |
-| `galaxy-a17-5g.png` | Galaxy A17 5G | 1 | [Samsung Galaxy A17 5G product render](https://www.shutterstock.com/search/samsung-galaxy-a17-5g-product-render) | ⬜ empty |
+| `galaxy-a08.png` | Galaxy A08 | 1 | [Samsung Galaxy A08 product render](https://www.shutterstock.com/search/samsung-galaxy-a08-product-render) | ✅ `galaxy-a08.png` |
+| `galaxy-a17-lte.png` | Galaxy A17 LTE | 1 | [Samsung Galaxy A17 LTE product render](https://www.shutterstock.com/search/samsung-galaxy-a17-lte-product-render) | ✅ `galaxy-a17-lte.png` |
+| `galaxy-a17-5g.png` | Galaxy A17 5G | 1 | [Samsung Galaxy A17 5G product render](https://www.shutterstock.com/search/samsung-galaxy-a17-5g-product-render) | ✅ `galaxy-a17-5g.png` |
 | `galaxy-a18.png` | Galaxy A18 | 1, 2 | [Samsung Galaxy A18 product render](https://www.shutterstock.com/search/samsung-galaxy-a18-product-render) | ✅ `galaxy-a18.png` |
 | `galaxy-a26.png` | Galaxy A26 | 2 | [Samsung Galaxy A26 product render](https://www.shutterstock.com/search/samsung-galaxy-a26-product-render) | ✅ `galaxy-a26.png` |
 | `galaxy-a27.png` | Galaxy A27 | 2 | [Samsung Galaxy A27 product render](https://www.shutterstock.com/search/samsung-galaxy-a27-product-render) | ✅ `galaxy-a27.png` |

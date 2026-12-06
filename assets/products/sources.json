@@ -40,6 +40,36 @@
   "note": "Uploaded in chat on 6 December 2026 (second of two images sent for \"A07 4G and A07s\"). Back and front on white; background removed. Source is 1000\u00d71000 px."
  },
  {
+  "slot": "galaxy-a08",
+  "file": "galaxy-a08.png",
+  "title": "Galaxy A08, supplied by the campaign owner (not from Mobile Press)",
+  "pk": null,
+  "original": "1796542411536.jpeg",
+  "published": null,
+  "colour": "Green",
+  "note": "Uploaded in chat on 6 December 2026 (first of three images sent for \"A08, A17 LTE and A17 5G\"). Back view at an angle on white; background removed. Source is 785\u00d7460 px."
+ },
+ {
+  "slot": "galaxy-a17-5g",
+  "file": "galaxy-a17-5g.png",
+  "title": "Galaxy A17 5G, supplied by the campaign owner (not from Mobile Press)",
+  "pk": null,
+  "original": "1796542769075.jpeg",
+  "published": null,
+  "colour": "Blue",
+  "note": "Uploaded in chat on 6 December 2026 (third of three images sent for \"A08, A17 LTE and A17 5G\"). Back view at an angle on white; background removed. Source is 785\u00d7460 px."
+ },
+ {
+  "slot": "galaxy-a17-lte",
+  "file": "galaxy-a17-lte.png",
+  "title": "Galaxy A17 LTE, supplied by the campaign owner (not from Mobile Press)",
+  "pk": null,
+  "original": "1796542615723.jpeg",
+  "published": null,
+  "colour": "Light Blue",
+  "note": "Uploaded in chat on 6 December 2026 (second of three images sent for \"A08, A17 LTE and A17 5G\"). Back view at an angle on black; background removed. Source is 624\u00d7468 px."
+ },
+ {
   "slot": "galaxy-a18",
   "file": "galaxy-a18.png",
   "title": "Galaxy A18, supplied by the campaign owner (not from Mobile Press)",
