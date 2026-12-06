@@ -1,6 +1,6 @@
 # Product image sourcing (Shutterstock)
 
-**Status: 35 of 44 image slots filled.** No image in this repository has been downloaded from,
+**Status: 36 of 44 image slots filled.** No image in this repository has been downloaded from,
 or licensed through, Shutterstock. Until a licensed file is placed in `assets/products/`, each slot renders as a
 dashed outline labelled with the file name it expects. Nothing is redrawn or generated in its place.
 
@@ -85,7 +85,7 @@ Samsung Galaxy Watch Ultra product photography · Samsung Galaxy ecosystem produ
 | `galaxy-buds2-pro.png` | Galaxy Buds 2 Pro | 7 | [Samsung Galaxy Buds 2 Pro product photography](https://www.shutterstock.com/search/samsung-galaxy-buds-2-pro-product-photography) | ✅ `galaxy-buds2-pro.png` |
 | `galaxy-buds4.png` | Galaxy Buds 4 | 7 | [Samsung Galaxy Buds 4 product photography](https://www.shutterstock.com/search/samsung-galaxy-buds-4-product-photography) | ✅ `galaxy-buds4.png` |
 | `galaxy-buds4-pro.png` | Galaxy Buds 4 Pro | 7 | [Samsung Galaxy Buds 4 Pro product photography](https://www.shutterstock.com/search/samsung-galaxy-buds-4-pro-product-photography) | ✅ `galaxy-buds4-pro.png` |
-| `galaxy-buds-core.png` | Galaxy Buds Core | 7 | [Samsung Galaxy Buds Core product photography](https://www.shutterstock.com/search/samsung-galaxy-buds-core-product-photography) | ⬜ empty |
+| `galaxy-buds-core.png` | Galaxy Buds Core | 7 | [Samsung Galaxy Buds Core product photography](https://www.shutterstock.com/search/samsung-galaxy-buds-core-product-photography) | ✅ `galaxy-buds-core.png` |
 | `galaxy-buds3-fe.png` | Galaxy Buds 3 FE | 7 | [Samsung Galaxy Buds 3 FE product photography](https://www.shutterstock.com/search/samsung-galaxy-buds-3-fe-product-photography) | ✅ `galaxy-buds3-fe.png` |
 | `galaxy-buds3-pro.png` | Galaxy Buds 3 Pro | 7, 9, 10 | [Samsung Galaxy Buds 3 Pro product photography](https://www.shutterstock.com/search/samsung-galaxy-buds-3-pro-product-photography) | ✅ `galaxy-buds3-pro.png` |
 | `galaxy-buds3.png` | Galaxy Buds 3 | 7, 9 | [Samsung Galaxy Buds 3 product photography](https://www.shutterstock.com/search/samsung-galaxy-buds-3-product-photography) | ✅ `galaxy-buds3.png` |

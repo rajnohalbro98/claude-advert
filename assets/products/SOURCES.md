@@ -1,7 +1,7 @@
 # Product image sources
 
-Every product image in this folder except the A18 is an official Samsung render from **Samsung Mobile Press**
-(samsungmobilepress.com); the A18 image was supplied by the campaign owner (see its row). The Mobile Press images
+Every product image in this folder except the A18 and Buds Core is an official Samsung render from **Samsung Mobile
+Press** (samsungmobilepress.com); those two were supplied by the campaign owner (see their rows). The Mobile Press images
 were downloaded on 6 December 2026 and placed in the campaign after the
 campaign owner, who works for Samsung, confirmed that Samsung has given permission to use them in these adverts.
 The site's own Terms of Use cover personal, non-commercial use only, so keep a copy of that permission with the
@@ -27,6 +27,7 @@ Mobile Press or compare it with the original file name.
 | `galaxy-a27.png` | Blue | Galaxy A27 5G Blue Back Right Side 30 Degrees | `016-product-galaxy-a27-5g-blue-back-right-30.jpg` | 2026-06-25 |  |
 | `galaxy-a37.png` | Awesome Lavender | Galaxy A37 Back Right Awesome Lavender | `007-galaxy-a37-awesomelavender-back-right-30.jpg` | 2026-03-25 |  |
 | `galaxy-a57.png` | Awesome Icyblue | Galaxy A57 Back Right Awesome Icyblue | `025-galaxy-a57-awesomeicyblue-back-right-30.jpg` | 2026-03-25 |  |
+| `galaxy-buds-core.png` | White | Galaxy Buds Core, supplied by the campaign owner (not from Mobile Press) | `1796537866366.jpeg` |  | Uploaded in chat on 6 December 2026 as the Buds Core image. Case open from the top, buds inside. Source is 1000×1000 px greyscale (product about 391×462 px): enough for its slot on page 7. |
 | `galaxy-buds2-pro.png` | Graphite | 013_product_galaxy_buds2pro_graphite_case_top_combination | `013_product_galaxy_buds2pro_graphite_case_top_combination.jpg` | 2022-08-10 |  |
 | `galaxy-buds3.png` | Silver | 007-galaxy-buds3-silver-case-top-open-combination | `007-galaxy-buds3-silver-case-top-open-combination.jpg` | 2024-07-10 |  |
 | `galaxy-buds3-fe.png` | Black | Galaxy Buds3 FE Black Case Top Open Combination | `007-galaxy-buds3-FE-black-case-top-open-combination.jpg` | 2025-08-18 |  |
@@ -75,7 +76,6 @@ Supply official renders (for example from the Samsung Malaysia retail team) and 
 - `galaxy-a08.png`
 - `galaxy-a17-lte.png`
 - `galaxy-a17-5g.png`
-- `galaxy-buds-core.png`
 - `galaxy-fit3.png`
 - `galaxy-tab-s10-ultra.png`
 
