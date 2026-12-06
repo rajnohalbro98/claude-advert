@@ -429,3 +429,13 @@
 .cd-offer .fb { margin-top: 4px; }
 .split-amid .stack { gap: 12px; }
 .split-amid .stack > .cd { flex: 1.5; }
+
+/* P8: a MARKDOWN PRICE label is too wide to sit beside the image, so those cards put the size chip under the
+   name, beside the image, and run the label across the full width */
+.cs-row:has(.pb-markdown) {
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto auto;
+  grid-template-areas: "head img" "chips img" "rrp img" "lbl lbl" "amt amt" "fb fb";
+}
+.cs-row:has(.pb-markdown) .cs-chips { grid-area: chips; justify-self: start; align-self: start; }
+.cs-row:has(.pb-markdown) .cs-img { margin-top: 0; }
+.cs-row:has(.pb-markdown) .pb-label { margin-top: 8px; }

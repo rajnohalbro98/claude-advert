@@ -129,7 +129,7 @@ function measurePage() {
     const s = px(t.el);
     if (s > maxOther) { maxOther = s; maxOtherText = t.text; }
   }
-  const ratios = [...page.querySelectorAll('.pb')].map((pbEl) => {
+  const ratios = [...page.querySelectorAll('.pb')].filter((pbEl) => pbEl.querySelector('.pb-rrp')).map((pbEl) => {
     const amt = pbEl.querySelector('.pb-amt'), rrp = pbEl.querySelector('.pb-rrp');
     return +(px(amt) / px(rrp)).toFixed(2);
   });
@@ -143,6 +143,7 @@ function measurePage() {
       ref: o.dataset.offer,
       promo: +o.querySelector('[data-qc=promo]')?.dataset.promo || null,
       rrp: o.querySelector('[data-qc=rrp] .rrp-t')?.textContent.trim() || null,
+      label: o.querySelector('[data-qc=label]')?.textContent.trim() || null,
       save: o.querySelector('[data-qc=save]') ? +o.querySelector('[data-qc=save]').dataset.save : null,
       freebie: (o.querySelector('[data-qc=freebie]') || scope.querySelector('[data-qc=freebie]'))?.textContent.trim() || null,
     };

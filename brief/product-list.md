@@ -15,6 +15,8 @@ Changes the store made after the original brief. The lists below already include
 3. 6 December 2026: the word "Activated" is removed from the Galaxy S26 FE. It is now listed as S26 FE 256GB.
 4. 6 December 2026: the cheaper option is removed from the Galaxy Buds 4 (RM599), Buds 4 Pro (RM799) and Watch Ultra 2
    (RM2,599). They are now RM699, RM899 and RM2,699.
+5. 6 December 2026: no RRP is shown for the Galaxy A06 5G, A17 5G, Watch 4 and Watch 6. The Watch 4 and Watch 6 prices
+   are labelled MARKDOWN PRICE instead of PROMO PRICE. Their prices are unchanged.
 
 ## PAGE 1 – GALAXY A SERIES: BUDGET SMARTPHONES
 

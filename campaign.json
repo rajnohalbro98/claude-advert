@@ -25,7 +25,7 @@
 
   "products": {
     "a06-5g":   { "name": "Galaxy A06 5G",  "image": "galaxy-a06-5g",  "device": "phone",
-                  "offers": [ { "promo": 799,  "rrp": null, "freebie": "25W adapter" } ] },
+                  "offers": [ { "promo": 799,  "rrp": null, "noRrp": true, "freebie": "25W adapter" } ] },
     "a07-4g":   { "name": "Galaxy A07 4G",  "image": "galaxy-a07-4g",  "device": "phone",
                   "offers": [ { "promo": 899, "rrp": 1299, "freebie": "25W adapter" } ] },
     "a07-5g":   { "name": "Galaxy A07 5G",  "image": "galaxy-a07-5g",  "device": "phone",
@@ -37,7 +37,7 @@
     "a17-lte":  { "name": "Galaxy A17 LTE", "image": "galaxy-a17-lte", "device": "phone",
                   "offers": [ { "promo": 1099, "rrp": 1149, "freebie": "25W adapter" } ] },
     "a17-5g":   { "name": "Galaxy A17 5G",  "image": "galaxy-a17-5g",  "device": "phone",
-                  "offers": [ { "promo": 1399, "rrp": null, "freebie": "25W adapter" } ] },
+                  "offers": [ { "promo": 1399, "rrp": null, "noRrp": true, "freebie": "25W adapter" } ] },
     "a18-64":   { "name": "Galaxy A18",     "image": "galaxy-a18",     "device": "phone",
                   "offers": [ { "variant": "64GB",  "promo": 799,  "rrp": 899, "freebie": "15W adapter" } ] },
 
@@ -124,9 +124,9 @@
     "watch-ultra-2": { "name": "Galaxy Watch Ultra 2", "image": "galaxy-watch-ultra-2", "device": "watch-ultra",
                   "offers": [ { "promo": 2699, "rrp": 3399, "freebie": null } ] },
     "watch4":    { "name": "Galaxy Watch 4", "image": "galaxy-watch4", "device": "watch",
-                  "offers": [ { "variant": "40mm", "promo": 299, "rrp": null, "freebie": null } ] },
+                  "offers": [ { "variant": "40mm", "promo": 299, "rrp": null, "markdown": true, "freebie": null } ] },
     "watch6":    { "name": "Galaxy Watch 6", "image": "galaxy-watch6", "device": "watch",
-                  "offers": [ { "variant": "44mm", "promo": 599, "rrp": null, "freebie": null } ] },
+                  "offers": [ { "variant": "44mm", "promo": 599, "rrp": null, "markdown": true, "freebie": null } ] },
     "watch8-classic": { "name": "Galaxy Watch 8 Classic", "image": "galaxy-watch8-classic", "device": "watch",
                   "offers": [ { "promo": 1199, "rrp": 1899, "freebie": null } ] },
     "watch8":    { "name": "Galaxy Watch 8", "image": "galaxy-watch8", "device": "watch",

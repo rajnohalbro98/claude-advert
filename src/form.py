@@ -130,14 +130,17 @@ def make(out):
         lk = label_key(o)
         ws.append([f'{pid}#{i}', page, p['name'], o.get('variant') or '', o['promo'],
                    o['freebie'] if o['freebie'] is not None else '(none specified)',
-                   o.get('rrp'), (o.get(lk) or '') if lk else 'n/a', ''])
+                   'Markdown price: no RRP shown' if o.get('markdown') else 'No RRP shown (store request)' if o.get('noRrp') else o.get('rrp'), (o.get(lk) or '') if lk else 'n/a', ''])
         r = ws.max_row
         for c in range(1, 7):
             ws.cell(row=r, column=c).fill = RO
         ws.cell(row=r, column=1).font = Font(color=GREY, size=9)
         ws.cell(row=r, column=5).number_format = '#,##0'
         g = ws.cell(row=r, column=7)
-        g.fill, g.protection, g.number_format = FILL, Protection(locked=False), '#,##0'
+        if o.get('markdown') or o.get('noRrp'):
+            g.fill = RO  # the store asked for no RRP on this price, so there is nothing to fill in
+        else:
+            g.fill, g.protection, g.number_format = FILL, Protection(locked=False), '#,##0'
         dv.add(g.coordinate)
         h = ws.cell(row=r, column=8)
         if lk:
@@ -281,6 +284,10 @@ def read_form(path, data):
         label = f"{p['name']}{' ' + o['variant'] if o.get('variant') else ''} (RM{o['promo']:,})"
         if row[4] is not None and money(row[4], f'Prices {ref} promo') != o['promo']:
             warnings.append(f'{label}: promo price in the sheet ({row[4]}) differs from the brief. Ignored: promo prices only come from the brief.')
+        if o.get('markdown') or o.get('noRrp'):
+            if row[6] is not None and not str(row[6]).startswith(('Markdown price', 'No RRP shown')):
+                warnings.append(f'{label}: has no RRP at the store\'s request, so the RRP entered was NOT applied.')
+            continue
         rrp = money(row[6], f'Prices {label}, RRP')
         if rrp is not None and rrp < o['promo']:
             warnings.append(f'{label}: RRP RM{rrp:,} is below the promo price, so it was NOT applied. Check the figure.')
@@ -405,6 +412,7 @@ def apply(path, dry):
     for w in warnings:
         print('  warning: ' + w)
     rows = catalogue(new)
+    rows = [r for r in rows if not (r[-1].get('markdown') or r[-1].get('noRrp'))]  # no RRP at the store's request
     filled = sum(1 for *_, o in rows if o.get('rrp') is not None)
     print(f'{len(changes)} change(s). RRP filled for {filled} of {len(rows)} price entries.')
     if dry or not changes:

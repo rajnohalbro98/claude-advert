@@ -111,14 +111,17 @@ export function createRenderer({ root, data, outDir }) {
 
   // Total saving = RRP - promo, shown only when both are known and the RRP is higher. Never estimated.
   function savePill(o) {
-    if (o.rrp == null || !(o.rrp > o.promo)) return '';
+    if (o.markdown || o.noRrp || o.rrp == null || !(o.rrp > o.promo)) return '';
     return `<span class="pb-save" data-qc="save" data-save="${o.rrp - o.promo}">SAVE RM${money(o.rrp - o.promo)}</span>`;
   }
 
+  // At the store's request some prices have no RRP line and no saving: "noRrp": true keeps the
+  // PROMO PRICE label; "markdown": true also changes the label to MARKDOWN PRICE.
   function pb(o, size = 'sm') {
-    return `<div class="pb pb-${size}">
-      <div class="pb-rrp" data-qc="rrp"><span class="rrp-t">RRP: RM ${o.rrp == null ? ph(P.rrp) : esc(money(o.rrp))}</span>${savePill(o)}</div>
-      <div class="pb-label">PROMO PRICE</div>
+    const rrpLine = o.markdown || o.noRrp ? '' : `<div class="pb-rrp" data-qc="rrp"><span class="rrp-t">RRP: RM ${o.rrp == null ? ph(P.rrp) : esc(money(o.rrp))}</span>${savePill(o)}</div>`;
+    return `<div class="pb pb-${size}${o.markdown ? ' pb-markdown' : ''}">
+      ${rrpLine}
+      <div class="pb-label" data-qc="label">${o.markdown ? 'MARKDOWN PRICE' : 'PROMO PRICE'}</div>
       <div class="pb-promo" data-qc="promo" data-promo="${o.promo}"><span class="pb-cur">RM</span><span class="pb-amt">${money(o.promo)}</span></div>
     </div>`;
   }
