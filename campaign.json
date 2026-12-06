@@ -130,8 +130,8 @@
     "watch8-classic": { "name": "Galaxy Watch 8 Classic", "image": "galaxy-watch8-classic", "device": "watch",
                   "offers": [ { "promo": 1199, "rrp": 1899, "freebie": null } ] },
     "watch8":    { "name": "Galaxy Watch 8", "image": "galaxy-watch8", "device": "watch",
-                  "offers": [ { "variant": "40mm", "promo": 1099, "rrp": null, "freebie": null },
-                              { "variant": "44mm", "promo": 1299, "rrp": null, "freebie": null } ] },
+                  "offers": [ { "variant": "40mm", "promo": 1099, "rrp": null, "markdown": true, "freebie": null },
+                              { "variant": "44mm", "promo": 1299, "rrp": null, "markdown": true, "freebie": null } ] },
     "watch9":    { "name": "Galaxy Watch 9", "image": "galaxy-watch9", "device": "watch",
                   "offers": [ { "variant": "40mm", "promo": 1399, "rrp": 1499, "freebie": null },
                               { "variant": "44mm", "promo": 1499, "rrp": 1599, "freebie": null } ] }
