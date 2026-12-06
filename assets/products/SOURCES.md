@@ -1,7 +1,7 @@
 # Product image sources
 
-Every product image in this folder except the A18, Buds Core and Fit3 is an official Samsung render from **Samsung
-Mobile Press** (samsungmobilepress.com); those three were supplied by the campaign owner (see their rows). The Mobile Press images
+Every product image in this folder except the A18, Buds Core, Fit3 and Tab S10 Ultra is an official Samsung render
+from **Samsung Mobile Press** (samsungmobilepress.com); those four were supplied by the campaign owner (see their rows). The Mobile Press images
 were downloaded on 6 December 2026 and placed in the campaign after the
 campaign owner, who works for Samsung, confirmed that Samsung has given permission to use them in these adverts.
 The site's own Terms of Use cover personal, non-commercial use only, so keep a copy of that permission with the
@@ -47,6 +47,7 @@ Mobile Press or compare it with the original file name.
 | `galaxy-s26-plus.png` | Cobalt Violet | Galaxy S26 Plus Cobalt Violet Back Right Side 30 Degrees | `007-galaxy-s26plus-cobaltviolet-back-right-30.jpg` |  |  |
 | `galaxy-s26-ultra.png` | Cobalt Violet | Galaxy S26 Ultra Cobalt Violet Front & Back with S Pen | `001-galaxy-s26ultra-cobaltviolet-front-back-spen.jpg` |  |  |
 | `galaxy-tab-s10-fe-plus.png` | Blue | 028-galaxy-tabs10-fe-plus-blue-front-r30 | `028-galaxy-tabs10-fe-plus-blue-front-r30.jpg` | 2025-04-02 |  |
+| `galaxy-tab-s10-ultra.png` | Gray | Galaxy Tab S10 Ultra, supplied by the campaign owner (not from Mobile Press) | `324820.jpg` |  | Uploaded in chat on 6 December 2026. The source is a 7441×5261 Samsung key visual; only the tablet with its S Pen was cropped out (the SAMSUNG logo, title and "Galaxy AI is here" line are not used), then the background removed. |
 | `galaxy-tab-s11-ultra.png` | Gray | Galaxy Tab S11 Ultra Gray Front Right 30 | `005-galaxy-tabs11-ultra-gray-front-r30.jpg` | 2025-09-04 |  |
 | `galaxy-tab-s12-plus.png` | Silver | Galaxy Tab S12+ Silver Front Right 30 | `013-product-galaxy-tab-s12-plus-silver-front-right-30.jpg` | 2026-09-30 |  |
 | `galaxy-tab-s12-ultra.png` | Gray | Galaxy Tab S12 Ultra Gray Front Right 30 | `005-product-galaxy-tab-s12-ultra-gray-front-right-30.jpg` | 2026-09-30 |  |
@@ -77,7 +78,6 @@ Supply official renders (for example from the Samsung Malaysia retail team) and 
 - `galaxy-a08.png`
 - `galaxy-a17-lte.png`
 - `galaxy-a17-5g.png`
-- `galaxy-tab-s10-ultra.png`
 
 A07 5G, A26 and the other A-series renders were not reused for these models: they are different phones.
 Add each new file to `sources.json` (with its colour) as well, or QC will fail.

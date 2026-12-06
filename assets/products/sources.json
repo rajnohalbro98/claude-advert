@@ -260,6 +260,16 @@
   "colour": "Blue"
  },
  {
+  "slot": "galaxy-tab-s10-ultra",
+  "file": "galaxy-tab-s10-ultra.png",
+  "title": "Galaxy Tab S10 Ultra, supplied by the campaign owner (not from Mobile Press)",
+  "pk": null,
+  "original": "324820.jpg",
+  "published": null,
+  "colour": "Gray",
+  "note": "Uploaded in chat on 6 December 2026. The source is a 7441\u00d75261 Samsung key visual; only the tablet with its S Pen was cropped out (the SAMSUNG logo, title and \"Galaxy AI is here\" line are not used), then the background removed."
+ },
+ {
   "slot": "galaxy-tab-s11-ultra",
   "file": "galaxy-tab-s11-ultra.png",
   "title": "Galaxy Tab S11 Ultra Gray Front Right 30",

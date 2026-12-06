@@ -1,6 +1,6 @@
 # Product image sourcing (Shutterstock)
 
-**Status: 37 of 44 image slots filled.** No image in this repository has been downloaded from,
+**Status: 38 of 44 image slots filled.** No image in this repository has been downloaded from,
 or licensed through, Shutterstock. Until a licensed file is placed in `assets/products/`, each slot renders as a
 dashed outline labelled with the file name it expects. Nothing is redrawn or generated in its place.
 
@@ -77,7 +77,7 @@ Samsung Galaxy Watch Ultra product photography · Samsung Galaxy ecosystem produ
 | `galaxy-fold8-unfolded.png` | Galaxy Fold 8 (unfolded) | 4 | [Samsung Galaxy Fold 8 unfolded product render](https://www.shutterstock.com/search/samsung-galaxy-fold-8-unfolded-product-render) | ✅ `galaxy-fold8-unfolded.png` |
 | `galaxy-fold8-ultra-folded.png` | Galaxy Fold 8 Ultra (folded) | 4 | [Samsung Galaxy Fold 8 Ultra folded product render](https://www.shutterstock.com/search/samsung-galaxy-fold-8-ultra-folded-product-render) | ✅ `galaxy-fold8-ultra-folded.png` |
 | `galaxy-fold8-ultra-unfolded.png` | Galaxy Fold 8 Ultra (unfolded) | 4 | [Samsung Galaxy Fold 8 Ultra unfolded product render](https://www.shutterstock.com/search/samsung-galaxy-fold-8-ultra-unfolded-product-render) | ✅ `galaxy-fold8-ultra-unfolded.png` |
-| `galaxy-tab-s10-ultra.png` | Galaxy Tab S10 Ultra | 5 | [Samsung Galaxy Tab S10 Ultra product render](https://www.shutterstock.com/search/samsung-galaxy-tab-s10-ultra-product-render) | ⬜ empty |
+| `galaxy-tab-s10-ultra.png` | Galaxy Tab S10 Ultra | 5 | [Samsung Galaxy Tab S10 Ultra product render](https://www.shutterstock.com/search/samsung-galaxy-tab-s10-ultra-product-render) | ✅ `galaxy-tab-s10-ultra.png` |
 | `galaxy-tab-s11-ultra.png` | Galaxy Tab S11 Ultra | 5 | [Samsung Galaxy Tab S11 Ultra product render](https://www.shutterstock.com/search/samsung-galaxy-tab-s11-ultra-product-render) | ✅ `galaxy-tab-s11-ultra.png` |
 | `galaxy-tab-s10-fe-plus.png` | Galaxy Tab S10 FE+ | 6 | [Samsung Galaxy Tab S10 FE+ product render](https://www.shutterstock.com/search/samsung-galaxy-tab-s10-fe-plus-product-render) | ✅ `galaxy-tab-s10-fe-plus.png` |
 | `galaxy-tab-s12-plus.png` | Galaxy Tab S12+ | 6 | [Samsung Galaxy Tab S12+ product render](https://www.shutterstock.com/search/samsung-galaxy-tab-s12-plus-product-render) | ✅ `galaxy-tab-s12-plus.png` |
