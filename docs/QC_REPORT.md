@@ -148,7 +148,7 @@ Every image is an official Samsung Mobile Press render; the full source record i
 | Galaxy A26 | Mint | 025-galaxy-a26-5g-mint-back-r30 |
 | Galaxy A27 | Blue | Galaxy A27 5G Blue Back Right Side 30 Degrees |
 | Galaxy A37 | Awesome Lavender | Galaxy A37 Back Right Awesome Lavender |
-| Galaxy A57 | Awesome Lilac | Galaxy A57 Back Right Awesome Lilac |
+| Galaxy A57 | Awesome Icyblue | Galaxy A57 Back Right Awesome Icyblue |
 | Galaxy S25 FE | Icy Blue | Galaxy S25 FE Icyblue Back Right30 |
 | Galaxy S26 FE | Blueberry | Galaxy S26 FE Blueberry Back Right 30 Degrees |
 | Galaxy S26 | Cobalt Violet | Galaxy S26 Cobalt Violet Back Right Side 30 Degrees |

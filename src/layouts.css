@@ -404,3 +404,7 @@
 .mx-row + .mx-row:not(.mx-headrow) { padding-top: 3px; }
 .L-sSeries .mx-cell { padding: 4px 18px; }
 .L-sSeries .mx-cell .pb-label { margin-top: 4px; }
+
+/* SAVE pill on the Samsung-blue A57 card: the blue pill would vanish into the card, so invert it */
+.hero-blue { --save-bg: #FFFFFF; }
+.hero-blue .pb-save { color: var(--samsung-blue); }

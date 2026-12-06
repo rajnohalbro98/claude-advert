@@ -26,7 +26,7 @@ Mobile Press or compare it with the original file name.
 | `galaxy-a26.png` | Mint | 025-galaxy-a26-5g-mint-back-r30 | `025-galaxy-a26-5g-mint-back-r30.jpg` | 2025-03-02 |  |
 | `galaxy-a27.png` | Blue | Galaxy A27 5G Blue Back Right Side 30 Degrees | `016-product-galaxy-a27-5g-blue-back-right-30.jpg` | 2026-06-25 |  |
 | `galaxy-a37.png` | Awesome Lavender | Galaxy A37 Back Right Awesome Lavender | `007-galaxy-a37-awesomelavender-back-right-30.jpg` | 2026-03-25 |  |
-| `galaxy-a57.png` | Awesome Lilac | Galaxy A57 Back Right Awesome Lilac | `034-galaxy-a57-awesomelilac-back-right-30.jpg` | 2026-03-25 |  |
+| `galaxy-a57.png` | Awesome Icyblue | Galaxy A57 Back Right Awesome Icyblue | `025-galaxy-a57-awesomeicyblue-back-right-30.jpg` | 2026-03-25 |  |
 | `galaxy-buds2-pro.png` | Graphite | 013_product_galaxy_buds2pro_graphite_case_top_combination | `013_product_galaxy_buds2pro_graphite_case_top_combination.jpg` | 2022-08-10 |  |
 | `galaxy-buds3.png` | Silver | 007-galaxy-buds3-silver-case-top-open-combination | `007-galaxy-buds3-silver-case-top-open-combination.jpg` | 2024-07-10 |  |
 | `galaxy-buds3-fe.png` | Black | Galaxy Buds3 FE Black Case Top Open Combination | `007-galaxy-buds3-FE-black-case-top-open-combination.jpg` | 2025-08-18 |  |
