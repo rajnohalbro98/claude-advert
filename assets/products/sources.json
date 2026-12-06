@@ -10,6 +10,16 @@
   "note": "Uploaded in chat on 6 December 2026. Back and front of the phone; the SAMSUNG logo in the corner of the source was cropped out, then the background removed (--outline keeps the light frame and side buttons). Source is 550\u00d7550 px (phones about 298\u00d7390 px): enough for its slot on page 1."
  },
  {
+  "slot": "galaxy-a07-4g",
+  "file": "galaxy-a07-4g.png",
+  "title": "Galaxy A07 4G, supplied by the campaign owner (not from Mobile Press)",
+  "pk": null,
+  "original": "1796541998380.jpeg",
+  "published": null,
+  "colour": "Green",
+  "note": "Uploaded in chat on 6 December 2026 (first of two images sent for \"A07 4G and A07s\"). Back and front on black; background removed. Source is 624\u00d7468 px (phones about 318\u00d7389 px)."
+ },
+ {
   "slot": "galaxy-a07-5g",
   "file": "galaxy-a07-5g.png",
   "title": "Galaxy A07 5G",
@@ -18,6 +28,16 @@
   "published": "2026-02-12",
   "note": null,
   "colour": "Light Violet"
+ },
+ {
+  "slot": "galaxy-a07s",
+  "file": "galaxy-a07s.png",
+  "title": "Galaxy A07s, supplied by the campaign owner (not from Mobile Press)",
+  "pk": null,
+  "original": "1796542000544.jpeg",
+  "published": null,
+  "colour": "Black",
+  "note": "Uploaded in chat on 6 December 2026 (second of two images sent for \"A07 4G and A07s\"). Back and front on white; background removed. Source is 1000\u00d71000 px."
  },
  {
   "slot": "galaxy-a18",

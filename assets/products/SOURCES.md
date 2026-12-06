@@ -1,8 +1,8 @@
 # Product image sources
 
-Every product image in this folder except the A06 5G, A18, Buds Core, Fit3 and Tab S10 Ultra is an official Samsung
-render from **Samsung Mobile Press** (samsungmobilepress.com); those five were supplied by the campaign owner (see
-their rows). The Mobile Press images
+Every product image in this folder except the A06 5G, A07 4G, A07s, A18, Buds Core, Fit3 and Tab S10 Ultra is an
+official Samsung render from **Samsung Mobile Press** (samsungmobilepress.com); those seven were supplied by the
+campaign owner (see their rows). The Mobile Press images
 were downloaded on 6 December 2026 and placed in the campaign after the
 campaign owner, who works for Samsung, confirmed that Samsung has given permission to use them in these adverts.
 The site's own Terms of Use cover personal, non-commercial use only, so keep a copy of that permission with the
@@ -23,6 +23,8 @@ Mobile Press or compare it with the original file name.
 | Slot file | Colour | Mobile Press title | Original file | Published | Note |
 |---|---|---|---|---|---|
 | `galaxy-a06-5g.png` | Light Green | Galaxy A06 5G, supplied by the campaign owner (not from Mobile Press) | `1796539564868.jpeg` |  | Uploaded in chat on 6 December 2026. Back and front of the phone; the SAMSUNG logo in the corner of the source was cropped out, then the background removed (--outline keeps the light frame and side buttons). Source is 550×550 px (phones about 298×390 px): enough for its slot on page 1. |
+| `galaxy-a07-4g.png` | Green | Galaxy A07 4G, supplied by the campaign owner (not from Mobile Press) | `1796541998380.jpeg` |  | Uploaded in chat on 6 December 2026 (first of two images sent for "A07 4G and A07s"). Back and front on black; background removed. Source is 624×468 px (phones about 318×389 px). |
+| `galaxy-a07s.png` | Black | Galaxy A07s, supplied by the campaign owner (not from Mobile Press) | `1796542000544.jpeg` |  | Uploaded in chat on 6 December 2026 (second of two images sent for "A07 4G and A07s"). Back and front on white; background removed. Source is 1000×1000 px. |
 | `galaxy-a07-5g.png` | Light Violet | Galaxy A07 5G | `025-galaxy-a07-5g-lightviolet-back-r30.jpg` | 2026-02-12 |  |
 | `galaxy-a18.png` | Light Blue | Galaxy A18, supplied by the campaign owner (not from Mobile Press) | `1796537122251.jpeg` |  | Uploaded in chat on 6 December 2026 as the A18 image. Back view at an angle. Source is 1536×901 px (phone about 314×722 px): enough for its slots on pages 1 and 2, lower resolution than the Mobile Press renders. |
 | `galaxy-a26.png` | Mint | 025-galaxy-a26-5g-mint-back-r30 | `025-galaxy-a26-5g-mint-back-r30.jpg` | 2025-03-02 |  |
@@ -74,8 +76,6 @@ other they would look like two different colours. If they are used, use them on 
 These products have no render on Samsung Mobile Press, so their slots still show the dashed placeholder.
 Supply official renders (for example from the Samsung Malaysia retail team) and save them under these names:
 
-- `galaxy-a07-4g.png`
-- `galaxy-a07s.png`
 - `galaxy-a08.png`
 - `galaxy-a17-lte.png`
 - `galaxy-a17-5g.png`
