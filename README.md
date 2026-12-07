@@ -90,8 +90,8 @@ Everything you would normally change lives in `campaign.json`. Leave a value as 
   No discount or "save RM…" text is ever generated.
 - **No RRP:** `"noRrp": true` hides the RRP line and the saving and keeps the PROMO PRICE label (A06 5G, A17 5G).
   `"markdown": true` does the same and labels the price MARKDOWN PRICE instead (Watch 4, Watch 6, Watch 8).
-- **No FREEBIE line:** `"hideFreebie": true` on a product leaves out its `FREEBIE: —` line (S series, tablets,
-  Buds, watches). It only works for products without a freebie; QC fails if one with a real freebie is hidden.
+- **No FREEBIE line:** `"hideFreebie": true` on a product leaves out its `FREEBIE: —` line (S and Z series,
+  tablets, Buds, watches). It only works for products without a freebie; QC fails if one with a real freebie is hidden.
 - **Two prices for one model:** add a second entry to `offers`. If the two differ by something other than the
   variant, give each a `condition` label (for example "With trade-in"); the label appears as a chip above the price.
 - **Page 9 bundles:** change the paired items with `"items": ["s26#0", "buds3-pro#0"]`, where `#n` is the offer index.
@@ -141,7 +141,7 @@ fallback, and QC flags anything that no longer fits.
   headline) and a fixed footer (validity dates, plus location and contact when entered) on every page.
 - **Price hierarchy:** RRP line (with the `SAVE RM…` pill beside it, or under it in narrow columns) → `PROMO PRICE` label →
   promo amount (800 weight) → `FREEBIE:` line. Prices with no RRP at the store's request start at the label, which
-  reads `MARKDOWN PRICE` on Watch 4, Watch 6 and Watch 8. The S series, tablets, Buds and watches have no freebie,
+  reads `MARKDOWN PRICE` on Watch 4, Watch 6 and Watch 8. The S and Z series, tablets, Buds and watches have no freebie,
   and at the store's request their `FREEBIE:` line is left out. The promo
   amount is 2.6–3× the RRP size and larger than every other text on the page, headline included (54 px vs 58 px
   or more). No customer-facing text is under 20 px.

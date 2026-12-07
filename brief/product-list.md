@@ -20,8 +20,8 @@ Changes the store made after the original brief. The lists below already include
    unchanged.
 6. 7 December 2026: new promo prices for the Galaxy S26 Ultra 256GB (RM4,999 → RM4,699) and 512GB (RM5,699 → RM5,299).
    RRPs and the 1TB price are unchanged.
-7. 7 December 2026: the FREEBIE line is left out for every Galaxy S series phone, tablet, Buds and watch (Fit 3
-   included). None of them has a freebie in this brief, so no offer changes.
+7. 7 December 2026: the FREEBIE line is left out for every Galaxy S series and Z series phone, tablet, Buds and watch
+   (Fit 3 included). None of them has a freebie in this brief, so no offer changes.
 
 ## PAGE 1 – GALAXY A SERIES: BUDGET SMARTPHONES
 
