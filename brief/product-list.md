@@ -23,6 +23,8 @@ Changes the store made after the original brief. The lists below already include
 7. 7 December 2026: the FREEBIE line is left out for every Galaxy S series and Z series phone, tablet, Buds and watch
    (Fit 3 included). None of them has a freebie in this brief, so no offer changes.
 8. 7 December 2026: the Galaxy S26 FE 512GB is added to page 3 at RM3,399 (RRP RM4,099), with no freebie.
+9. 7 December 2026: the Z series is named in full: Galaxy Z Flip 8, Galaxy Z Fold 8 and Galaxy Z Fold 8 Ultra (the
+   lists below use these names). The Galaxy A37 FREEBIE line is left out; it has no freebie, so no offer changes.
 
 ## PAGE 1 – GALAXY A SERIES: BUDGET SMARTPHONES
 
@@ -85,14 +87,14 @@ No freebie specified for these models.
 
 ## PAGE 4 – GALAXY Z SERIES
 
-- Galaxy Flip 8 256GB – RM4,699
-- Galaxy Flip 8 512GB – RM5,599
-- Galaxy Fold 8 256GB – RM6,299
-- Galaxy Fold 8 512GB – RM6,999
-- Galaxy Fold 8 1TB – RM8,899
-- Galaxy Fold 8 Ultra 256GB – RM7,599
-- Galaxy Fold 8 Ultra 512GB – RM7,999
-- Galaxy Fold 8 Ultra 1TB – RM9,899
+- Galaxy Z Flip 8 256GB – RM4,699
+- Galaxy Z Flip 8 512GB – RM5,599
+- Galaxy Z Fold 8 256GB – RM6,299
+- Galaxy Z Fold 8 512GB – RM6,999
+- Galaxy Z Fold 8 1TB – RM8,899
+- Galaxy Z Fold 8 Ultra 256GB – RM7,599
+- Galaxy Z Fold 8 Ultra 512GB – RM7,999
+- Galaxy Z Fold 8 Ultra 1TB – RM9,899
 
 Freebies:
 No freebie specified for these models.

@@ -33,13 +33,13 @@ while any are still visible.
 | 1 | `output/page-01-galaxy-a-series-budget.png` | BIG VALUE. BIGGER POSSIBILITIES. | A06 5G, A07 4G, A07 5G, A07s, A08, A17 LTE, A17 5G, A18 64GB |
 | 2 | `output/page-02-galaxy-a-series-mid-range.png` | UPGRADE YOUR EVERYDAY. | Hero A57 (3 variants), A18 64GB and 128GB side by side, A26, A27, A37 |
 | 3 | `output/page-03-galaxy-s-series.png` | PREMIUM POWER. EXCEPTIONAL VALUE. | Hero S26 Ultra (256/512/1TB), S26+, S26, S26 FE (256/512GB), S25 FE |
-| 4 | `output/page-04-galaxy-z-series.png` | UNFOLD YOUR NEXT EXPERIENCE. | Flip 8, Fold 8, Fold 8 Ultra: each shown folded and unfolded |
+| 4 | `output/page-04-galaxy-z-series.png` | UNFOLD YOUR NEXT EXPERIENCE. | Z Flip 8, Z Fold 8, Z Fold 8 Ultra: each shown folded and unfolded |
 | 5 | `output/page-05-galaxy-tab-ultra.png` | YOUR WORLD. ON A BIGGER SCREEN. | Hero Tab S11 Ultra (4 variants), Tab S10 Ultra WiFi |
 | 6 | `output/page-06-galaxy-tab-fe-and-s.png` | PRODUCTIVITY MEETS ENTERTAINMENT. | Hero Tab S12 Ultra, Tab S12+, Tab S10 FE+ (WiFi / 5G each) |
 | 7 | `output/page-07-galaxy-buds.png` | MAKE EVERY MOMENT SOUND BETTER. | Buds 4 Pro, Buds 4, Buds 3 Pro, Buds 3, Buds 3 FE, Buds 2 Pro, Buds Core |
 | 8 | `output/page-08-galaxy-watch.png` | TIME TO LEVEL UP. | Watch Ultra column (rugged) + Watch 9, Watch 8, Watch 8 Classic, Watch 6, Watch 4, Fit 3 |
 | 9 | `output/page-09-galaxy-ecosystem.png` | BETTER TOGETHER. | 3 pairings with individual promo prices + editable bundle price and freebie |
-| 10 | `output/page-10-grand-promotion-hero.png` | YOUR NEXT GALAXY STARTS HERE. | S26 Ultra hero + Flip 8, A57, Tab S12 Ultra, Buds 3 Pro, Watch 9 + "VISIT US TODAY" |
+| 10 | `output/page-10-grand-promotion-hero.png` | YOUR NEXT GALAXY STARTS HERE. | S26 Ultra hero + Z Flip 8, A57, Tab S12 Ultra, Buds 3 Pro, Watch 9 + "VISIT US TODAY" |
 
 Hi-res copies at 2160 × 2700 are in `output/hires/`. The contact sheet is `output/contact-sheet.png`.
 The full QC results are in [`docs/QC_REPORT.md`](docs/QC_REPORT.md).
@@ -141,7 +141,7 @@ fallback, and QC flags anything that no longer fits.
   headline) and a fixed footer (validity dates, plus location and contact when entered) on every page.
 - **Price hierarchy:** RRP line (with the `SAVE RM…` pill beside it, or under it in narrow columns) → `PROMO PRICE` label →
   promo amount (800 weight) → `FREEBIE:` line. Prices with no RRP at the store's request start at the label, which
-  reads `MARKDOWN PRICE` on Watch 4, Watch 6 and Watch 8. The S and Z series, tablets, Buds and watches have no freebie,
+  reads `MARKDOWN PRICE` on Watch 4, Watch 6 and Watch 8. The S and Z series, tablets, Buds, watches and A37 have no freebie,
   and at the store's request their `FREEBIE:` line is left out. The promo
   amount is 2.6–3× the RRP size and larger than every other text on the page, headline included (54 px vs 58 px
   or more). No customer-facing text is under 20 px.
