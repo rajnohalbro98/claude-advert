@@ -18,6 +18,8 @@ Changes the store made after the original brief. The lists below already include
 5. 6 December 2026: no RRP is shown for the Galaxy A06 5G, A17 5G, Watch 4, Watch 6 and Watch 8 (40mm and 44mm).
    The Watch 4, Watch 6 and Watch 8 prices are labelled MARKDOWN PRICE instead of PROMO PRICE. Their prices are
    unchanged.
+6. 7 December 2026: new promo prices for the Galaxy S26 Ultra 256GB (RM4,999 → RM4,699) and 512GB (RM5,699 → RM5,299).
+   RRPs and the 1TB price are unchanged.
 
 ## PAGE 1 – GALAXY A SERIES: BUDGET SMARTPHONES
 
@@ -70,8 +72,8 @@ Freebies:
 - Galaxy S26 512GB – RM4,399
 - Galaxy S26+ 256GB – RM4,399
 - Galaxy S26+ 512GB – RM4,899
-- Galaxy S26 Ultra 256GB – RM4,999
-- Galaxy S26 Ultra 512GB – RM5,699
+- Galaxy S26 Ultra 256GB – RM4,699
+- Galaxy S26 Ultra 512GB – RM5,299
 - Galaxy S26 Ultra 1TB – RM7,499
 
 Freebies:

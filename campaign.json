@@ -66,8 +66,8 @@
                   "offers": [ { "variant": "256GB", "promo": 4399, "rrp": 5399, "freebie": null },
                               { "variant": "512GB", "promo": 4899, "rrp": 6199, "freebie": null } ] },
     "s26-ultra": { "name": "Galaxy S26 Ultra", "image": "galaxy-s26-ultra", "device": "phone",
-                  "offers": [ { "variant": "256GB", "promo": 4999, "rrp": 5999, "freebie": null },
-                              { "variant": "512GB", "promo": 5699, "rrp": 6799, "freebie": null },
+                  "offers": [ { "variant": "256GB", "promo": 4699, "rrp": 5999, "freebie": null },
+                              { "variant": "512GB", "promo": 5299, "rrp": 6799, "freebie": null },
                               { "variant": "1TB",   "promo": 7499, "rrp": 8399, "freebie": null } ] },
 
     "flip8":    { "name": "Galaxy Flip 8",  "image": "galaxy-flip8",   "device": "flip",
