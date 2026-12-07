@@ -22,6 +22,7 @@ Changes the store made after the original brief. The lists below already include
    RRPs and the 1TB price are unchanged.
 7. 7 December 2026: the FREEBIE line is left out for every Galaxy S series and Z series phone, tablet, Buds and watch
    (Fit 3 included). None of them has a freebie in this brief, so no offer changes.
+8. 7 December 2026: the Galaxy S26 FE 512GB is added to page 3 at RM3,399 (RRP RM4,099), with no freebie.
 
 ## PAGE 1 – GALAXY A SERIES: BUDGET SMARTPHONES
 
@@ -70,6 +71,7 @@ Freebies:
 - Galaxy S25 FE 256GB – RM2,599
 - Galaxy S25 FE 512GB – RM2,899
 - Galaxy S26 FE 256GB – RM2,499
+- Galaxy S26 FE 512GB – RM3,399
 - Galaxy S26 256GB – RM3,999
 - Galaxy S26 512GB – RM4,399
 - Galaxy S26+ 256GB – RM4,399

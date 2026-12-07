@@ -1,7 +1,7 @@
 # Samsung Galaxy promotional campaign — Samsung Experience Store (Malaysia)
 
 Ten 1080 × 1350 px (4:5) retail advertising pages for Instagram, Facebook, WhatsApp and in-store screens.
-All 62 promotional prices and freebies from the brief are generated from **one data file** (`campaign.json`) and
+All 63 promotional prices and freebies from the brief are generated from **one data file** (`campaign.json`) and
 checked automatically against the brief (`brief/product-list.md`). Changes the store asked for after the original
 brief are recorded at the top of that file under "Amendments from the store".
 
@@ -12,10 +12,10 @@ brief are recorded at the top of that file under "Amendments from the store".
 | Item | Status |
 |---|---|
 | 10 page layouts, One UI–inspired design, price hierarchy, freebies | ✅ Done. QC passes: no overflow, overlap or tiny text; promo price is the largest text on every page |
-| All products, variants, promo prices and freebies from the brief | ✅ 62 prices (63 brief lines: the A18 64GB is listed on pages 1 and 2), verified line by line against the brief (`npm run qc`) |
+| All products, variants, promo prices and freebies from the brief | ✅ 63 prices (64 brief lines: the A18 64GB is listed on pages 1 and 2), verified line by line against the brief (`npm run qc`) |
 | **Product images** | ✅ **All 44 placed.** Official Samsung Mobile Press renders, plus the A06 5G, A07 4G, A07s, A08, A17 LTE, A17 5G, A18, Buds Core, Fit 3 and Tab S10 Ultra images supplied by the store, used with Samsung's permission as confirmed by the campaign owner. Only the background was removed (plus a cropped-out logo or title on two supplied images); the devices are untouched. One colour per model on every page (S26, S26+ and S26 Ultra all in Cobalt Violet); QC fails if a model ever appears in two colours. Source of every file: [`assets/products/SOURCES.md`](assets/products/SOURCES.md). |
 | **Samsung Sharp Sans** | ⬜ **Not included.** It is Samsung's proprietary typeface and can't be redistributed. Pages render in Montserrat (OFL), a geometric stand-in of similar width. Drop the font files in `assets/fonts/` and rebuild ([how](assets/fonts/README.md)) |
-| RRP values | ✅ All 56 entered. At the store's request no RRP is shown for the A06 5G, A17 5G, Watch 4, Watch 6 and Watch 8 (40mm and 44mm), and the three watches are labelled MARKDOWN PRICE |
+| RRP values | ✅ All 57 entered. At the store's request no RRP is shown for the A06 5G, A17 5G, Watch 4, Watch 6 and Watch 8 (40mm and 44mm), and the three watches are labelled MARKDOWN PRICE |
 | Store location, contact number, validity dates | ✅ Dates entered. The location and contact number are left out at the store's request, so the footer shows only the validity dates (either one reappears if entered in the form or `campaign.json`) |
 | Two-price items | ✅ None left. At the store's request the A07 4G RM799 option and the cheaper Buds 4, Buds 4 Pro and Watch Ultra 2 options were removed, so each now has one price (A07 4G RM899, Buds 4 RM699, Buds 4 Pro RM899, Watch Ultra 2 RM2,699) |
 | Page 9 bundle price and bundle freebie | ✅ The store confirmed there are no bundle offers, so those boxes are hidden (`"bundleOffer": false`) and the pairings show individual prices only |
@@ -32,7 +32,7 @@ while any are still visible.
 |---|---|---|---|
 | 1 | `output/page-01-galaxy-a-series-budget.png` | BIG VALUE. BIGGER POSSIBILITIES. | A06 5G, A07 4G, A07 5G, A07s, A08, A17 LTE, A17 5G, A18 64GB |
 | 2 | `output/page-02-galaxy-a-series-mid-range.png` | UPGRADE YOUR EVERYDAY. | Hero A57 (3 variants), A18 64GB and 128GB side by side, A26, A27, A37 |
-| 3 | `output/page-03-galaxy-s-series.png` | PREMIUM POWER. EXCEPTIONAL VALUE. | Hero S26 Ultra (256/512/1TB), S26+, S26, S26 FE, S25 FE |
+| 3 | `output/page-03-galaxy-s-series.png` | PREMIUM POWER. EXCEPTIONAL VALUE. | Hero S26 Ultra (256/512/1TB), S26+, S26, S26 FE (256/512GB), S25 FE |
 | 4 | `output/page-04-galaxy-z-series.png` | UNFOLD YOUR NEXT EXPERIENCE. | Flip 8, Fold 8, Fold 8 Ultra: each shown folded and unfolded |
 | 5 | `output/page-05-galaxy-tab-ultra.png` | YOUR WORLD. ON A BIGGER SCREEN. | Hero Tab S11 Ultra (4 variants), Tab S10 Ultra WiFi |
 | 6 | `output/page-06-galaxy-tab-fe-and-s.png` | PRODUCTIVITY MEETS ENTERTAINMENT. | Hero Tab S12 Ultra, Tab S12+, Tab S10 FE+ (WiFi / 5G each) |
@@ -47,7 +47,7 @@ The full QC results are in [`docs/QC_REPORT.md`](docs/QC_REPORT.md).
 ## Filling in RRPs, store details and bundles (no code needed)
 
 1. Open **[`forms/campaign-details.xlsx`](forms/campaign-details.xlsx)** in Excel, Google Sheets or Numbers.
-   - **Prices:** all 62 prices with their promo price and freebie. Type the official RRP in the yellow
+   - **Prices:** all 63 prices with their promo price and freebie. Type the official RRP in the yellow
      column. Leave a cell blank to keep its placeholder.
    - **Store & bundles:** location, contact number, validity dates, optional disclaimer, page-9 bundle price and
      freebie (official offers only).
