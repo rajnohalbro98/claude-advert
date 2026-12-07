@@ -203,7 +203,7 @@
 .mx-row { display: grid; grid-template-columns: minmax(0, 1fr) 290px 290px; column-gap: 12px; flex: 1 1 auto; }
 .mx-row + .mx-row:not(.mx-headrow) { border-top: 1px solid var(--rule); padding-top: 5px; }
 .mx-headrow { flex: none; }
-.mx-head { font-size: 22px; font-weight: 700; color: var(--fg-muted); letter-spacing: 0.06em; text-transform: uppercase; padding: 0 0 2px 18px; align-self: end; }
+.mx-head { font-size: 22px; font-weight: 700; color: var(--fg-muted); letter-spacing: 0.06em; padding: 0 0 2px 18px; align-self: end; }
 .mx-label { display: grid; grid-template-columns: 70px minmax(0, 1fr); column-gap: 14px; align-items: center; min-width: 0; }
 .mx-name { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .mx-name .pn-model { font-size: 30px; }

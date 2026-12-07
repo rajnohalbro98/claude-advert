@@ -118,7 +118,7 @@ export function createRenderer({ root, data, outDir }) {
   // At the store's request some prices have no RRP line and no saving: "noRrp": true keeps the
   // PROMO PRICE label; "markdown": true also changes the label to MARKDOWN PRICE.
   function pb(o, size = 'sm') {
-    const rrpLine = o.markdown || o.noRrp ? '' : `<div class="pb-rrp" data-qc="rrp"><span class="rrp-t">RRP: RM ${o.rrp == null ? ph(P.rrp) : esc(money(o.rrp))}</span>${savePill(o)}</div>`;
+    const rrpLine = o.markdown || o.noRrp ? '' : `<div class="pb-rrp" data-qc="rrp"><span class="rrp-t">RRP: RM${o.rrp == null ? ' ' + ph(P.rrp) : esc(money(o.rrp))}</span>${savePill(o)}</div>`;
     return `<div class="pb pb-${size}${o.markdown ? ' pb-markdown' : ''}">
       ${rrpLine}
       <div class="pb-label" data-qc="label">${o.markdown ? 'MARKDOWN PRICE' : 'PROMO PRICE'}</div>
@@ -134,7 +134,8 @@ export function createRenderer({ root, data, outDir }) {
 
   function fb(freebie, cls = '') {
     const none = freebie == null;
-    return `<div class="fb ${none ? 'none' : ''} ${cls}" data-qc="freebie">${ICON.gift}<span><b>FREEBIE:</b> <span class="fb-val">${none ? esc(P.noFreebie) : esc(freebie)}</span></span></div>`;
+    const keep = (t) => t.split(' + ').map((part) => `<span class="nw">${esc(part)}</span>`).join(' + ');
+    return `<div class="fb ${none ? 'none' : ''} ${cls}" data-qc="freebie">${ICON.gift}<span><b>FREEBIE:</b> <span class="fb-val">${none ? esc(P.noFreebie) : keep(freebie)}</span></span></div>`;
   }
   const sharedFreebie = (offers) => offers.every((o) => o.freebie === offers[0].freebie);
   const offerAttr = (p, i) => `data-offer="${p.id}#${i}"`;

@@ -171,7 +171,7 @@ body { font-family: var(--ff); -webkit-font-smoothing: antialiased; text-renderi
 
 /* ---------- price matrix (rows = models, cols = variants) ---------- */
 .matrix { display: grid; gap: 12px; }
-.mx-head { font-size: 22px; font-weight: 700; color: var(--fg-muted); letter-spacing: 0.06em; text-transform: uppercase; padding-left: 4px; align-self: end; }
+.mx-head { font-size: 22px; font-weight: 700; color: var(--fg-muted); letter-spacing: 0.06em; padding-left: 4px; align-self: end; }
 .mx-cell { border-radius: var(--radius-inner); background: var(--cell-bg, rgba(127,140,160,0.08)); padding: 14px 16px; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
 .mx-cell.empty { background: transparent; border: none; }
 
@@ -180,3 +180,6 @@ svg.i { stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round
 
 /* footer with a single item (e.g. only the validity dates): centre it */
 .footer:has(> .fi:only-child) { justify-content: center; }
+
+/* a freebie item never splits across lines ("25W adapter" stays whole); lines break between items */
+.fb .nw { white-space: nowrap; }
