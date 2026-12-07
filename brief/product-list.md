@@ -27,6 +27,7 @@ Changes the store made after the original brief. The lists below already include
    lists below use these names). The Galaxy A37 FREEBIE line is left out; it has no freebie, so no offer changes.
 10. 7 December 2026: no RRP is shown for the Galaxy A07s, A08, A18 128GB and Buds Core. Their RRP equalled the promo
     price, so there was no saving to show. Prices and freebies are unchanged.
+11. 7 December 2026: "White" is removed from the Galaxy Watch Ultra 2025 name. The photo still shows the white model.
 
 ## PAGE 1 – GALAXY A SERIES: BUDGET SMARTPHONES
 
@@ -141,7 +142,7 @@ No additional freebie specified.
 
 - Galaxy Fit 3 – RM199
 - Galaxy Watch Ultra 2024 – RM1,999
-- Galaxy Watch Ultra 2025 White – RM2,099
+- Galaxy Watch Ultra 2025 – RM2,099
 - Galaxy Watch Ultra 2 – RM2,699
 - Galaxy Watch 4 40mm – RM299
 - Galaxy Watch 6 44mm – RM599

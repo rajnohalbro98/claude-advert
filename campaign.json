@@ -120,7 +120,7 @@
                   "offers": [ { "promo": 199, "rrp": 299, "freebie": null } ] },
     "watch-ultra-2024": { "name": "Galaxy Watch Ultra 2024", "image": "galaxy-watch-ultra-2024", "device": "watch-ultra", "hideFreebie": true,
                   "offers": [ { "promo": 1999, "rrp": 3399, "freebie": null } ] },
-    "watch-ultra-2025": { "name": "Galaxy Watch Ultra 2025 White", "image": "galaxy-watch-ultra-2025-white", "device": "watch-ultra", "hideFreebie": true,
+    "watch-ultra-2025": { "name": "Galaxy Watch Ultra 2025", "image": "galaxy-watch-ultra-2025-white", "device": "watch-ultra", "hideFreebie": true,
                   "offers": [ { "promo": 2099, "rrp": 3399, "freebie": null } ] },
     "watch-ultra-2": { "name": "Galaxy Watch Ultra 2", "image": "galaxy-watch-ultra-2", "device": "watch-ultra", "hideFreebie": true,
                   "offers": [ { "promo": 2699, "rrp": 3399, "freebie": null } ] },
