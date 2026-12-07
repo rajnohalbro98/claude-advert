@@ -129,7 +129,7 @@ def make(out):
     for page, pid, i, p, o in catalogue(data):
         lk = label_key(o)
         ws.append([f'{pid}#{i}', page, p['name'], o.get('variant') or '', o['promo'],
-                   o['freebie'] if o['freebie'] is not None else '(none specified)',
+                   o['freebie'] if o['freebie'] is not None else '(none; FREEBIE line not shown)' if p.get('hideFreebie') else '(none specified)',
                    'Markdown price: no RRP shown' if o.get('markdown') else 'No RRP shown (store request)' if o.get('noRrp') else o.get('rrp'), (o.get(lk) or '') if lk else 'n/a', ''])
         r = ws.max_row
         for c in range(1, 7):

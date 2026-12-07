@@ -126,6 +126,12 @@ export function createRenderer({ root, data, outDir }) {
     </div>`;
   }
 
+  // At the store's request, products with "hideFreebie": true show no FREEBIE line. Only products with no
+  // freebie can be hidden (QC fails otherwise), so a real free gift is never dropped from a page.
+  function fbOf(p, freebie, cls = '') {
+    return p.hideFreebie && freebie == null ? '' : fb(freebie, cls);
+  }
+
   function fb(freebie, cls = '') {
     const none = freebie == null;
     return `<div class="fb ${none ? 'none' : ''} ${cls}" data-qc="freebie">${ICON.gift}<span><b>FREEBIE:</b> <span class="fb-val">${none ? esc(P.noFreebie) : esc(freebie)}</span></span></div>`;
@@ -145,7 +151,7 @@ export function createRenderer({ root, data, outDir }) {
       ${chips(o, 'cs-chips')}
       ${productSlot(p, { cls: 'cs-img' })}
       <div class="offer" ${offerAttr(p, idx)}>${pb(o, size)}</div>
-      ${fb(o.freebie)}
+      ${fbOf(p, o.freebie)}
     </div>`;
   }
 
@@ -153,12 +159,12 @@ export function createRenderer({ root, data, outDir }) {
   function cardMulti(id, { cls = '', size = 'sm' } = {}) {
     const p = product(id);
     const shared = sharedFreebie(p.offers);
-    const offers = p.offers.map((o, i) => `<div class="offer cm-offer" ${offerAttr(p, i)}>${chips(o)}${pb(o, size)}${shared ? '' : fb(o.freebie)}</div>`).join('');
+    const offers = p.offers.map((o, i) => `<div class="offer cm-offer" ${offerAttr(p, i)}>${chips(o)}${pb(o, size)}${shared ? '' : fbOf(p, o.freebie)}</div>`).join('');
     return `<div class="card cm ${cls}" data-product="${p.id}">
       <div class="cm-head">${pname(p)}</div>
       ${productSlot(p, { cls: 'cm-img' })}
       <div class="cm-offers" style="grid-template-columns:repeat(${p.offers.length},minmax(0,1fr))">${offers}</div>
-      ${shared ? fb(p.offers[0].freebie) : ''}
+      ${shared ? fbOf(p, p.offers[0].freebie) : ''}
     </div>`;
   }
 
@@ -166,12 +172,12 @@ export function createRenderer({ root, data, outDir }) {
   function cardGroup(id, { cls = '', size = 'sm' } = {}) {
     const p = product(id);
     const shared = sharedFreebie(p.offers);
-    const offers = p.offers.map((o, i) => `<div class="offer grp-offer" ${offerAttr(p, i)}>${chips(o)}${pb(o, size)}${shared ? '' : fb(o.freebie)}</div>`).join('');
+    const offers = p.offers.map((o, i) => `<div class="offer grp-offer" ${offerAttr(p, i)}>${chips(o)}${pb(o, size)}${shared ? '' : fbOf(p, o.freebie)}</div>`).join('');
     return `<div class="cs-flat grp ${cls}" data-product="${p.id}">
       <div class="grp-head">${pname(p)}</div>
       ${productSlot(p, { cls: 'grp-img' })}
       <div class="grp-offers">${offers}</div>
-      ${shared ? fb(p.offers[0].freebie) : ''}
+      ${shared ? fbOf(p, p.offers[0].freebie) : ''}
     </div>`;
   }
 
@@ -180,13 +186,13 @@ export function createRenderer({ root, data, outDir }) {
   function cardRows(id, { cls = '', size = 'lg', nameCls = 'pname-xl', fbCls = 'fb-lg' } = {}) {
     const p = product(id);
     const shared = sharedFreebie(p.offers);
-    const rows = p.offers.map((o, i) => `<div class="offer hr-row" ${offerAttr(p, i)}>${chips(o)}${pb(o, size)}${shared ? '' : fb(o.freebie)}</div>`).join('');
+    const rows = p.offers.map((o, i) => `<div class="offer hr-row" ${offerAttr(p, i)}>${chips(o)}${pb(o, size)}${shared ? '' : fbOf(p, o.freebie)}</div>`).join('');
     return `<div class="card hr ${cls}" data-product="${p.id}">
       ${productSlot(p, { cls: 'hr-img' })}
       <div class="hr-body">
         ${pname(p, nameCls)}
         <div class="hr-rows">${rows}</div>
-        ${shared ? fb(p.offers[0].freebie, fbCls) : ''}
+        ${shared ? fbOf(p, p.offers[0].freebie, fbCls) : ''}
       </div>
     </div>`;
   }
@@ -195,12 +201,12 @@ export function createRenderer({ root, data, outDir }) {
   function heroColumn(id, { cls = '', size = 'lg' } = {}) {
     const p = product(id);
     const shared = sharedFreebie(p.offers);
-    const blocks = p.offers.map((o, i) => `<div class="offer vb" ${offerAttr(p, i)}>${chips(o)}${pb(o, size)}${shared ? '' : fb(o.freebie)}</div>`).join('');
+    const blocks = p.offers.map((o, i) => `<div class="offer vb" ${offerAttr(p, i)}>${chips(o)}${pb(o, size)}${shared ? '' : fbOf(p, o.freebie)}</div>`).join('');
     return `<div class="card hc ${cls}" data-product="${p.id}">
       ${productSlot(p, { cls: 'hc-img' })}
       ${pname(p, 'pname-xl')}
       <div class="hc-blocks">${blocks}</div>
-      ${shared ? fb(p.offers[0].freebie, 'fb-lg') : ''}
+      ${shared ? fbOf(p, p.offers[0].freebie, 'fb-lg') : ''}
     </div>`;
   }
 
@@ -226,7 +232,7 @@ export function createRenderer({ root, data, outDir }) {
     });
     const note = [...notes].map((n) => `<span class="chip">${esc(n)}</span>`).join('');
     return `<div class="mx-row" data-product="${p.id}">
-      <div class="mx-label">${productSlot(p, { cls: 'mx-thumb' })}<div class="mx-name">${pname(p)}${note ? `<div class="chips">${note}</div>` : ''}${fb(p.offers[0].freebie)}</div></div>
+      <div class="mx-label">${productSlot(p, { cls: 'mx-thumb' })}<div class="mx-name">${pname(p)}${note ? `<div class="chips">${note}</div>` : ''}${fbOf(p, p.offers[0].freebie)}</div></div>
       ${cells.join('')}
     </div>`;
   }
@@ -248,7 +254,7 @@ export function createRenderer({ root, data, outDir }) {
     return `<div class="card m2 ${cls}" data-product="${p.id}">
       ${pname(p, 'pname-inline')}
       <div class="m2-grid" style="grid-template-columns:repeat(${cols.length},minmax(0,1fr))">${cells}</div>
-      ${fb(p.offers[0].freebie)}
+      ${fbOf(p, p.offers[0].freebie)}
     </div>`;
   }
 
@@ -304,7 +310,7 @@ export function createRenderer({ root, data, outDir }) {
   // One card for several products of the same model (e.g. A18 64GB and 128GB): image + name on top, prices side by side.
   function cardDuo(ids, { cls = '' } = {}) {
     const p0 = product(ids[0]);
-    const offers = ids.map((id) => { const p = product(id); return `<div class="offer cd-offer" ${offerAttr(p, 0)}>${chips(p.offers[0])}${pb(p.offers[0], 'sm')}${fb(p.offers[0].freebie)}</div>`; }).join('');
+    const offers = ids.map((id) => { const p = product(id); return `<div class="offer cd-offer" ${offerAttr(p, 0)}>${chips(p.offers[0])}${pb(p.offers[0], 'sm')}${fbOf(p, p.offers[0].freebie)}</div>`; }).join('');
     return `<div class="card cd ${cls}" data-product="${ids.join(' ')}">
       <div class="cd-head">${pname(p0)}</div>
       ${productSlot(p0, { cls: 'cd-img' })}
@@ -345,7 +351,7 @@ export function createRenderer({ root, data, outDir }) {
       <div class="z-imgs">${imgs}</div>
       ${pname(p, 'pname-lg')}
       <div class="z-offers">${offers}</div>
-      ${fb(p.offers[0].freebie)}
+      ${fbOf(p, p.offers[0].freebie)}
     </div>`;
   }).join('')}</div>`;
 
@@ -394,7 +400,7 @@ export function createRenderer({ root, data, outDir }) {
           const { p, o, idx } = ref(r);
           return `${k ? `<div class="bd-plus">${ICON.plus}</div>` : ''}<div class="bd-item" data-product="${p.id}">
             ${productSlot(p, { cls: 'bd-img' })}
-            <div class="bd-text">${pname(p)}${chips(o)}<div class="offer" ${offerAttr(p, idx)}>${pb(o, 'sm')}</div>${fb(o.freebie)}</div>
+            <div class="bd-text">${pname(p)}${chips(o)}<div class="offer" ${offerAttr(p, idx)}>${pb(o, 'sm')}</div>${fbOf(p, o.freebie)}</div>
           </div>`;
         }).join('')}
         <div class="bd-side">
@@ -410,7 +416,7 @@ export function createRenderer({ root, data, outDir }) {
     const { p, o, idx } = ref(pg.hero);
     return `
     <div class="card p10-hero on-dark" data-product="${p.id}">
-      <div class="p10-name">${pname(p, 'pname-xxl')}${chips(o)}${fb(o.freebie, 'fb-lg')}</div>
+      <div class="p10-name">${pname(p, 'pname-xxl')}${chips(o)}${fbOf(p, o.freebie, 'fb-lg')}</div>
       <div class="offer p10-price" ${offerAttr(p, idx)}>${pb(o, 'xl')}</div>
       ${productSlot(p, { cls: 'p10-img' })}
     </div>
