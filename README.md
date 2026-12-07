@@ -15,7 +15,7 @@ brief are recorded at the top of that file under "Amendments from the store".
 | All products, variants, promo prices and freebies from the brief | ✅ 63 prices (64 brief lines: the A18 64GB is listed on pages 1 and 2), verified line by line against the brief (`npm run qc`) |
 | **Product images** | ✅ **All 44 placed.** Official Samsung Mobile Press renders, plus the A06 5G, A07 4G, A07s, A08, A17 LTE, A17 5G, A18, Buds Core, Fit 3 and Tab S10 Ultra images supplied by the store, used with Samsung's permission as confirmed by the campaign owner. Only the background was removed (plus a cropped-out logo or title on two supplied images); the devices are untouched. One colour per model on every page (S26, S26+ and S26 Ultra all in Cobalt Violet); QC fails if a model ever appears in two colours. Source of every file: [`assets/products/SOURCES.md`](assets/products/SOURCES.md). |
 | **Samsung Sharp Sans** | ⬜ **Not included.** It is Samsung's proprietary typeface and can't be redistributed. Pages render in Montserrat (OFL), a geometric stand-in of similar width. Drop the font files in `assets/fonts/` and rebuild ([how](assets/fonts/README.md)) |
-| RRP values | ✅ All 57 entered. At the store's request no RRP is shown for the A06 5G, A17 5G, Watch 4, Watch 6 and Watch 8 (40mm and 44mm), and the three watches are labelled MARKDOWN PRICE |
+| RRP values | ✅ All entered. At the store's request no RRP is shown for the A06 5G, A07s, A08, A17 5G, A18 128GB, Buds Core, Watch 4, Watch 6 and Watch 8 (40mm and 44mm); the three watches are labelled MARKDOWN PRICE |
 | Store location, contact number, validity dates | ✅ Dates entered. The location and contact number are left out at the store's request, so the footer shows only the validity dates (either one reappears if entered in the form or `campaign.json`) |
 | Two-price items | ✅ None left. At the store's request the A07 4G RM799 option and the cheaper Buds 4, Buds 4 Pro and Watch Ultra 2 options were removed, so each now has one price (A07 4G RM899, Buds 4 RM699, Buds 4 Pro RM899, Watch Ultra 2 RM2,699) |
 | Page 9 bundle price and bundle freebie | ✅ The store confirmed there are no bundle offers, so those boxes are hidden (`"bundleOffer": false`) and the pairings show individual prices only |
@@ -88,7 +88,8 @@ Everything you would normally change lives in `campaign.json`. Leave a value as 
 
 - **RRP:** enter the official RRP as a number (`"rrp": 1499`). QC warns if an RRP is below its promo price.
   No discount or "save RM…" text is ever generated.
-- **No RRP:** `"noRrp": true` hides the RRP line and the saving and keeps the PROMO PRICE label (A06 5G, A17 5G).
+- **No RRP:** `"noRrp": true` hides the RRP line and the saving and keeps the PROMO PRICE label (A06 5G, A07s,
+  A08, A17 5G, A18 128GB, Buds Core).
   `"markdown": true` does the same and labels the price MARKDOWN PRICE instead (Watch 4, Watch 6, Watch 8).
 - **No FREEBIE line:** `"hideFreebie": true` on a product leaves out its `FREEBIE: —` line (S and Z series,
   tablets, Buds, watches). It only works for products without a freebie; QC fails if one with a real freebie is hidden.

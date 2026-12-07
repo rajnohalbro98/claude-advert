@@ -444,3 +444,6 @@
 /* P4: without a FREEBIE line the cards have spare height; give it to the images, the same in every card so the
    256GB / 512GB / 1TB rows stay aligned across Flip and Fold */
 .zc:not(:has(> .fb)) .z-imgs { height: 350px; }
+/* P2 A18 card: price blocks sit at the bottom of each column, so PROMO PRICE, the amount and the freebie line up
+   across 64GB and 128GB even when only one of them has an RRP line */
+.cd-offer > .pb { margin-top: auto; }
