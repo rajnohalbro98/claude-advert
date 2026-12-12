@@ -185,5 +185,10 @@
       "eyebrow": "Galaxy Grand Promotion", "headline": ["YOUR NEXT GALAXY", "STARTS HERE."],
       "hero": "s26-ultra#0",
       "featured": ["flip8#0", "a57#0", "tab-s12-ultra#0", "buds3-pro#0", "watch9#1"] }
+  ],
+
+  "extras": [
+    { "n": "xmas", "slug": "christmas-cover", "layout": "xmas", "offersFrom": 10,
+      "eyebrow": "Christmas Promotion", "headline": ["MERRY CHRISTMAS.", "UNWRAP A NEW GALAXY."] }
   ]
 }

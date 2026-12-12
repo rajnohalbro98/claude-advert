@@ -447,3 +447,57 @@
 /* P2 A18 card: price blocks sit at the bottom of each column, so PROMO PRICE, the amount and the freebie line up
    across 64GB and 128GB even when only one of them has an RRP line */
 .cd-offer > .pb { margin-top: auto; }
+
+/* ===== Christmas cover (layout "xmas"): page 10's offers, dressed for Christmas ===== */
+.L-xmas { --accent: #F5C451; --save-bg: #D62839; --chip-bg: rgba(255, 255, 255, 0.14); --chip-fg: #FFFFFF; --fg-muted: #C3CBE0; }
+.L-xmas .bg {
+  background:
+    radial-gradient(55% 35% at 92% 8%, rgba(47, 123, 255, 0.28), rgba(47, 123, 255, 0) 70%),
+    radial-gradient(60% 40% at 8% 96%, rgba(214, 40, 57, 0.20), rgba(214, 40, 57, 0) 70%),
+    linear-gradient(180deg, #050C26 0%, #0A1A4A 52%, #0D2160 100%);
+}
+.L-xmas .xa-snow { position: absolute; inset: 0; width: 100%; height: 100%; }
+.L-xmas .xa-lights { position: absolute; left: 0; top: 0; width: 1080px; height: 80px; }
+.L-xmas .xa-flake { position: absolute; opacity: 0.22; }
+.L-xmas .xa-flake.f1 { width: 34px; left: 700px; top: 96px; }
+.L-xmas .xa-flake.f2 { width: 22px; left: 860px; top: 118px; opacity: 0.16; }
+.L-xmas .xa-flake.f3 { width: 26px; left: 1032px; top: 600px; opacity: 0.18; }
+.L-xmas .series-chip i { background: #FF5A6E; box-shadow: 0 0 12px #FF5A6E; }
+.L-xmas .headline .hl-2 { color: #F5C451; }
+.L-xmas .card { border-color: rgba(245, 196, 81, 0.22); }
+/* solid cards and footer, so the snow never shows through behind prices */
+.L-xmas .g-xm .card:not(.xm-tile), .L-xmas .footer { background: linear-gradient(165deg, #1B2D72 0%, #111F58 100%); }
+
+.xm-hero {
+  flex: none; height: 288px; display: grid; grid-template-columns: minmax(0, 1fr) 190px 236px; column-gap: 12px; align-items: center;
+  padding: 20px 6px 18px 34px;
+  background:
+    radial-gradient(70% 110% at 72% 18%, rgba(47, 123, 255, 0.55), rgba(47, 123, 255, 0) 62%),
+    linear-gradient(150deg, #15308E 0%, #0B1B5C 58%, #081341 100%);
+  border: 1.5px solid rgba(245, 196, 81, 0.6) !important; box-shadow: 0 40px 90px -40px rgba(245, 196, 81, 0.5);
+}
+.xm-text { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.xm-name { display: flex; align-items: flex-end; gap: 14px; }
+.xm-name .pname-xxl { white-space: nowrap; }
+.xm-name .pname-xxl .pn-brand, .xm-name .pname-xxl .pn-model { display: inline; }
+.xm-name .pname-xxl .pn-brand { font-size: 32px; margin-right: 10px; }
+.xm-name .chips { margin-bottom: 8px; }
+.xm-price .pb-label { margin-top: 8px; }
+.xm-phone { height: 100%; }
+.xm-santa { align-self: end; height: calc(100% + 96px); margin: -96px 0 -10px; display: flex; align-items: flex-end; justify-content: center; }
+.xm-santa svg { height: 100%; width: auto; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.35)); }
+
+.g-xm { grid-template-rows: minmax(0, 1.15fr) minmax(0, 1fr); gap: 12px; }
+.g-xm .card { padding: 16px 20px 14px; }
+.g-xm .cs { --img-w: 84px; }
+.g-xm .cs .pb-rrp { margin-top: 4px; }
+.g-xm .cs .pb-label { margin-top: 6px; }
+.g-xm .cs .fb { margin-top: 6px; }
+.xm-tile {
+  display: grid; grid-template-rows: minmax(0, 1fr) auto; row-gap: 6px; padding: 16px 16px 18px; overflow: hidden;
+  background: radial-gradient(110% 80% at 85% 8%, rgba(255, 140, 140, 0.32), rgba(255, 140, 140, 0) 60%), linear-gradient(155deg, #C81E36 0%, #8E1529 100%);
+  border: 1.5px solid rgba(245, 196, 81, 0.6) !important;
+}
+.xm-tile .cta-main { font-size: 30px; text-align: center; white-space: nowrap; }
+.xm-tree { min-height: 0; display: flex; justify-content: center; align-items: flex-end; }
+.xm-tree svg { height: 100%; width: auto; max-width: 100%; }

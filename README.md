@@ -41,6 +41,17 @@ while any are still visible.
 | 9 | `output/page-09-galaxy-ecosystem.png` | BETTER TOGETHER. | 3 pairings with individual promo prices + editable bundle price and freebie |
 | 10 | `output/page-10-grand-promotion-hero.png` | YOUR NEXT GALAXY STARTS HERE. | S26 Ultra hero + Z Flip 8, A57, Tab S12 Ultra, Buds 3 Pro, Watch 9 + "VISIT US TODAY" |
 
+### Christmas cover (extra artwork)
+
+![Christmas cover](output/extras/christmas-cover.png)
+
+`output/extras/christmas-cover.png` (1080 × 1350), `christmas-cover@2x.png` (2160 × 2700) and
+`christmas-cover-print@4x.jpg` (4320 × 5400, for print or large screens). It carries exactly the page 10 cover offers
+(`"offersFrom": 10` in `campaign.json` → `extras`), so changing page 10 changes it too, and QC fails if the two ever
+differ. Santa, the tree, the lights and the snow are vector illustrations drawn for this campaign (`src/xmas-art.mjs`);
+the product photos are the same untouched official images. It runs through the same layout and price checks as the
+10 pages but sits outside the 01/10–10/10 series.
+
 Hi-res copies at 2160 × 2700 are in `output/hires/`. The contact sheet is `output/contact-sheet.png`.
 The full QC results are in [`docs/QC_REPORT.md`](docs/QC_REPORT.md).
 

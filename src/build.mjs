@@ -192,6 +192,34 @@ for (const pg of data.pages) {
   console.log(`✓ ${name}.png  (${m.offers.length} price entries, ${m.missingSlots.length} image slot(s) awaiting licensed images)${flag}`);
 }
 
+// extra artwork (e.g. the Christmas cover): same render and checks, kept out of the 10-page series.
+// Each gets the 1080×1350 feed image, a 2× copy and a 4× print-size JPEG.
+const extrasDir = path.join(outDir, 'extras');
+const extras = [];
+if ((data.extras ?? []).length) {
+  fs.mkdirSync(extrasDir, { recursive: true });
+  const ctx4 = args.has('--no-hires') ? null : await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 4 });
+  for (const pg of data.extras) {
+    const htmlFile = path.join(buildDir, `extra-${pg.slug}.html`);
+    fs.writeFileSync(htmlFile, renderer.page(pg, { fontCss: css }));
+    const url = pathToFileURL(htmlFile).href;
+    const shots = [[ctx1, `${pg.slug}.png`, {}], [ctx2, `${pg.slug}@2x.png`, {}], [ctx4, `${pg.slug}-print@4x.jpg`, { type: 'jpeg', quality: 92 }]];
+    let m;
+    for (const [ctx, file, opt] of shots) {
+      if (!ctx) continue;
+      const p = await ctx.newPage();
+      await p.goto(url, { waitUntil: 'load' });
+      await p.evaluate(() => document.fonts.ready);
+      await p.screenshot({ path: path.join(extrasDir, file), clip: { x: 0, y: 0, width: W, height: H }, ...opt });
+      if (!m) m = await p.evaluate(measurePage);
+      await p.close();
+    }
+    extras.push({ n: pg.n, name: `extras/${pg.slug}`, slug: pg.slug, offersFrom: pg.offersFrom, ...m });
+    console.log(`✓ extras/${pg.slug}.png  (${m.offers.length} price entries)${m.issues.length ? `  ⚠ ${m.issues.length} layout issue(s)` : ''}`);
+  }
+  if (ctx4) await ctx4.close();
+}
+
 // contact sheet
 const sheet = await ctx1.newPage();
 const imgs = results.map((r) => `<figure><img src="${pathToFileURL(path.join(outDir, r.name + '.png')).href}"><figcaption>${String(r.n).padStart(2, '0')} · ${r.slug}</figcaption></figure>`).join('');
@@ -206,11 +234,11 @@ await sheet.screenshot({ path: path.join(outDir, 'contact-sheet.png'), fullPage:
 await browser.close();
 
 fs.writeFileSync(path.join(buildDir, 'qc-dom.json'), JSON.stringify({
-  generatedAt: new Date().toISOString(), sharpFiles, pages: results,
+  generatedAt: new Date().toISOString(), sharpFiles, pages: results, extras,
   assetsUsed: [...renderer.assetsUsed].sort(), assetsMissing: [...renderer.assetsMissing].sort(),
 }, null, 2));
 
-const totalIssues = results.reduce((a, r) => a + r.issues.length, 0);
+const totalIssues = [...results, ...extras].reduce((a, r) => a + r.issues.length, 0);
 console.log(`\nTypeface: ${results[0]?.sharpAvailable ? 'Samsung Sharp Sans' : 'Montserrat fallback (Samsung Sharp Sans files not found in assets/fonts/)'}`);
 console.log(`Licensed images placed: ${renderer.assetsUsed.size}; slots still empty: ${renderer.assetsMissing.size}`);
 console.log(`Layout issues: ${totalIssues}`);

@@ -1,6 +1,7 @@
 // HTML generation for the 10 campaign pages. Pure functions of campaign.json + the files
 // present in assets/. No product data lives here: every name, price and freebie comes from JSON.
 import fs from 'node:fs';
+import * as xmasArt from './xmas-art.mjs';
 import path from 'node:path';
 
 const IMG_EXT = ['png', 'webp', 'jpg', 'jpeg', 'avif'];
@@ -266,7 +267,7 @@ export function createRenderer({ root, data, outDir }) {
     const [l1, l2 = ''] = pg.headline;
     return `<div class="topbar">
         <div class="store-mark">${mark}</div>
-        <div class="top-right"><span class="series-chip"><i></i>${esc(pg.eyebrow)}</span><span class="page-no">${String(pg.n).padStart(2, '0')}/${total}</span></div>
+        <div class="top-right"><span class="series-chip"><i></i>${esc(pg.eyebrow)}</span>${typeof pg.n === 'number' ? `<span class="page-no">${String(pg.n).padStart(2, '0')}/${total}</span>` : ''}</div>
       </div>
       <h1 class="headline ${pg.headlineOneLine ? 'one-line' : ''}"><span>${esc(l1)}</span> <span class="hl-2">${esc(l2)}</span></h1>`;
   }
@@ -431,6 +432,31 @@ export function createRenderer({ root, data, outDir }) {
     </div>`;
   };
 
+  // Christmas cover: the same offers as another page (normally the page 10 cover), dressed for Christmas.
+  // Santa and the tree are drawn decorations; the product photos are the same untouched official images.
+  L.xmas = (pg) => {
+    const src = data.pages.find((p) => p.n === pg.offersFrom);
+    if (!src?.hero || !src?.featured) throw new Error(`Christmas cover: page ${pg.offersFrom} has no hero/featured offers to reuse`);
+    const { p, o, idx } = ref(src.hero);
+    return `
+    <div class="card xm-hero" data-product="${p.id}">
+      <div class="xm-text">
+        <div class="xm-name">${pname(p, 'pname-xxl')}${chips(o)}</div>
+        <div class="offer xm-price" ${offerAttr(p, idx)}>${pb(o, 'xl')}</div>
+        ${fbOf(p, o.freebie, 'fb-lg')}
+      </div>
+      ${productSlot(p, { cls: 'xm-phone' })}
+      <div class="xm-santa">${xmasArt.santa()}</div>
+    </div>
+    <div class="grid g-3 g-xm" data-align=".cs-head,.fb">
+      ${src.featured.map((r) => cardSingle(r)).join('')}
+      <div class="card xm-tile">
+        <div class="xm-tree">${xmasArt.tree()}</div>
+        <div class="cta-main">${esc(data.store.cta)}</div>
+      </div>
+    </div>`;
+  };
+
   const DECOR = {
     aBudget: '<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>',
     aMid: '<div class="blob b1"></div><div class="blob b4"></div>',
@@ -442,8 +468,10 @@ export function createRenderer({ root, data, outDir }) {
     watch: '<div class="blob b5"></div><div class="blob b4"></div>',
     ecosystem: '<div class="blob b1"></div><div class="blob b3"></div><div class="blob b2"></div>',
     hero: '<div class="glow g5"></div><div class="beams"></div>',
+    // snow stays clear of the header line, the headline and the T&C line
+    xmas: xmasArt.snow(2026, [[52, 48, 440, 32], [52, 100, 740, 120], [52, 1246, 976, 104]]) + xmasArt.lights() + xmasArt.snowflake('f1') + xmasArt.snowflake('f2') + xmasArt.snowflake('f3'),
   };
-  const THEME = { aBudget: 'light', aMid: 'light', sSeries: 'dark', zSeries: 'dark', tabUltra: 'dark', tabFeS: 'light', buds: 'dark', watch: 'light', ecosystem: 'light', hero: 'dark' };
+  const THEME = { aBudget: 'light', aMid: 'light', sSeries: 'dark', zSeries: 'dark', tabUltra: 'dark', tabFeS: 'light', buds: 'dark', watch: 'light', ecosystem: 'light', hero: 'dark', xmas: 'dark' };
 
   function page(pg, { fontCss }) {
     if (!L[pg.layout]) throw new Error(`Unknown layout "${pg.layout}" on page ${pg.n}`);

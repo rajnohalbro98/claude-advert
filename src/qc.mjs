@@ -95,38 +95,46 @@ const cats = { 'A Series': /^Galaxy A/, 'S Series': /^Galaxy S/, 'Z Series': /^G
 for (const [cat, re] of Object.entries(cats)) if (!used.some((id) => re.test(data.products[id].name))) fail(`Page 10 features no ${cat} product`);
 
 // ---------- rendered-page checks ----------
+function checkRendered(pg, src, where) {
+    pg.issues.forEach((i) => fail(`${where}: ${i.type} — ${i.text}`));
+    if (!(pg.minPromo > pg.maxOther)) fail(`${where}: promo price (${pg.minPromo}px) is not the largest text (found ${pg.maxOther}px "${pg.maxOtherText}")`);
+    if (pg.promoWeight < 800) fail(`${where}: promo price weight ${pg.promoWeight} < 800`);
+    const badRatio = pg.ratios.filter((r) => r < 2 || r > 3);
+    if (badRatio.length) fail(`${where}: promo/RRP size ratio outside 2–3×: ${badRatio.join(', ')}`);
+    if (pg.minFont < 20) fail(`${where}: text smaller than 20px: ${pg.smallText.join('; ')}`);
+    for (const o of pg.offers) {
+      const [id, i] = o.ref.split('#');
+      const offer = data.products[id]?.offers[+i];
+      if (!offer) { fail(`${where}: rendered unknown offer ${o.ref}`); continue; }
+      if (o.promo !== offer.promo) fail(`${where}: ${o.ref} rendered ${o.promo}, data says ${offer.promo}`);
+      if (offer.markdown || offer.noRrp) {
+        const want = offer.markdown ? 'MARKDOWN PRICE' : 'PROMO PRICE';
+        if (o.rrp) fail(`${where}: ${o.ref} has no RRP at the store's request but shows an RRP line`);
+        if (o.label !== want) fail(`${where}: ${o.ref} is labelled "${o.label}", expected ${want}`);
+      } else {
+        if (!o.rrp || !/^RRP: RM/.test(o.rrp)) fail(`${where}: ${o.ref} has no RRP line`);
+        if (o.label !== 'PROMO PRICE') fail(`${where}: ${o.ref} is labelled "${o.label}", expected PROMO PRICE`);
+      }
+      if (data.products[id].hideFreebie) { if (o.freebie) fail(`${where}: ${o.ref} should have no FREEBIE line (hideFreebie) but shows one`); }
+      else if (!o.freebie || !/^FREEBIE:/.test(o.freebie)) fail(`${where}: ${o.ref} has no FREEBIE line`);
+      const expSave = offer.rrp != null && offer.rrp > offer.promo ? offer.rrp - offer.promo : null;
+      if ((o.save ?? null) !== expSave) fail(`${where}: ${o.ref} shows saving ${o.save ?? 'none'}, expected ${expSave ?? 'none'} (RRP − promo)`);
+    }
+    if (pg.brokenImages.length) fail(`${where}: images failed to load: ${pg.brokenImages.join(', ')}`);
+    domRows.push({ n: pg.n, file: `output/${pg.name}.png`, title: src?.headline.join(' '), offers: pg.offers.length, minPromo: pg.minPromo, maxOther: pg.maxOther, ratio: `${Math.min(...pg.ratios)}–${Math.max(...pg.ratios)}×`, minFont: pg.minFont, missing: pg.missingSlots.length, filled: pg.filledSlots.length });
+}
 const domRows = [];
 if (!dom) fail('build/qc-dom.json not found — run `npm run build` first');
 else {
   if (dom.pages.length !== 10) fail(`Expected exactly 10 pages, built ${dom.pages.length}`);
-  for (const pg of dom.pages) {
-    const src = data.pages.find((p) => p.n === pg.n);
-    pg.issues.forEach((i) => fail(`Page ${pg.n}: ${i.type} — ${i.text}`));
-    if (!(pg.minPromo > pg.maxOther)) fail(`Page ${pg.n}: promo price (${pg.minPromo}px) is not the largest text (found ${pg.maxOther}px "${pg.maxOtherText}")`);
-    if (pg.promoWeight < 800) fail(`Page ${pg.n}: promo price weight ${pg.promoWeight} < 800`);
-    const badRatio = pg.ratios.filter((r) => r < 2 || r > 3);
-    if (badRatio.length) fail(`Page ${pg.n}: promo/RRP size ratio outside 2–3×: ${badRatio.join(', ')}`);
-    if (pg.minFont < 20) fail(`Page ${pg.n}: text smaller than 20px: ${pg.smallText.join('; ')}`);
-    for (const o of pg.offers) {
-      const [id, i] = o.ref.split('#');
-      const offer = data.products[id]?.offers[+i];
-      if (!offer) { fail(`Page ${pg.n}: rendered unknown offer ${o.ref}`); continue; }
-      if (o.promo !== offer.promo) fail(`Page ${pg.n}: ${o.ref} rendered ${o.promo}, data says ${offer.promo}`);
-      if (offer.markdown || offer.noRrp) {
-        const want = offer.markdown ? 'MARKDOWN PRICE' : 'PROMO PRICE';
-        if (o.rrp) fail(`Page ${pg.n}: ${o.ref} has no RRP at the store's request but shows an RRP line`);
-        if (o.label !== want) fail(`Page ${pg.n}: ${o.ref} is labelled "${o.label}", expected ${want}`);
-      } else {
-        if (!o.rrp || !/^RRP: RM/.test(o.rrp)) fail(`Page ${pg.n}: ${o.ref} has no RRP line`);
-        if (o.label !== 'PROMO PRICE') fail(`Page ${pg.n}: ${o.ref} is labelled "${o.label}", expected PROMO PRICE`);
-      }
-      if (data.products[id].hideFreebie) { if (o.freebie) fail(`Page ${pg.n}: ${o.ref} should have no FREEBIE line (hideFreebie) but shows one`); }
-      else if (!o.freebie || !/^FREEBIE:/.test(o.freebie)) fail(`Page ${pg.n}: ${o.ref} has no FREEBIE line`);
-      const expSave = offer.rrp != null && offer.rrp > offer.promo ? offer.rrp - offer.promo : null;
-      if ((o.save ?? null) !== expSave) fail(`Page ${pg.n}: ${o.ref} shows saving ${o.save ?? 'none'}, expected ${expSave ?? 'none'} (RRP − promo)`);
-    }
-    if (pg.brokenImages.length) fail(`Page ${pg.n}: images failed to load: ${pg.brokenImages.join(', ')}`);
-    domRows.push({ n: pg.n, file: `output/${pg.name}.png`, title: src?.headline.join(' '), offers: pg.offers.length, minPromo: pg.minPromo, maxOther: pg.maxOther, ratio: `${Math.min(...pg.ratios)}–${Math.max(...pg.ratios)}×`, minFont: pg.minFont, missing: pg.missingSlots.length, filled: pg.filledSlots.length });
+  dom.pages.forEach((pg) => checkRendered(pg, data.pages.find((p) => p.n === pg.n), `Page ${pg.n}`));
+  // extra artwork: same checks, and it must show exactly the offers of the page it copies
+  for (const pg of dom.extras ?? []) {
+    const src = data.extras.find((e) => e.slug === pg.slug);
+    const from = data.pages.find((p) => p.n === src.offersFrom);
+    checkRendered(pg, src, `${src.eyebrow} artwork`);
+    const want = [from.hero, ...from.featured].sort().join(','), got = pg.offers.map((o) => o.ref).sort().join(',');
+    if (want !== got) fail(`${src.eyebrow} artwork: offers ${got} differ from page ${src.offersFrom}'s ${want}`);
   }
 }
 
