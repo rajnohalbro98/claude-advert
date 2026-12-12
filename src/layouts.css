@@ -501,3 +501,14 @@
 .xm-tile .cta-main { font-size: 30px; text-align: center; white-space: nowrap; }
 .xm-tree { min-height: 0; display: flex; justify-content: center; align-items: flex-end; }
 .xm-tree svg { height: 100%; width: auto; max-width: 100%; }
+
+/* Christmas story (1080×1920): text and prices stay in the centre safe zone, 250px clear top and bottom, where
+   Instagram, Facebook and WhatsApp draw their own controls. Those bands carry only decoration. */
+.page.fmt-story, .page.fmt-story.has-disclaimer { height: 1920px; padding: 250px var(--pad-x) 250px; }
+.fmt-story .xa-baubles { position: absolute; left: 0; top: 0; width: 1080px; height: 240px; }
+.fmt-story .xa-hills { position: absolute; left: 0; bottom: 0; width: 1080px; height: 260px; }
+.fmt-story .xa-flake.f1 { top: 300px; }
+.fmt-story .xa-flake.f2 { top: 322px; }
+.fmt-story .xa-flake.f3 { top: 1000px; }
+.fmt-story .xm-hero { height: 336px; }
+.fmt-story .g-xm { gap: 14px; }

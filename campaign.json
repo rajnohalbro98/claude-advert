@@ -189,6 +189,8 @@
 
   "extras": [
     { "n": "xmas", "slug": "christmas-cover", "layout": "xmas", "offersFrom": 10,
+      "eyebrow": "Christmas Promotion", "headline": ["MERRY CHRISTMAS.", "UNWRAP A NEW GALAXY."] },
+    { "n": "xmas-story", "slug": "christmas-story", "layout": "xmas", "offersFrom": 10, "format": "story",
       "eyebrow": "Christmas Promotion", "headline": ["MERRY CHRISTMAS.", "UNWRAP A NEW GALAXY."] }
   ]
 }

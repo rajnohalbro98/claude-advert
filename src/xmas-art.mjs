@@ -135,18 +135,18 @@ export function lights() {
   return `<svg class="xa xa-lights" viewBox="0 0 1080 80" aria-hidden="true"><defs><filter id="lBlur" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="5"/></filter></defs>${wire}${bulbs}</svg>`;
 }
 
-/** Falling snow over the whole page background. 1080 × 1350. No flakes inside `avoid` boxes
+/** Falling snow over the whole page background (1080 × h). No flakes inside `avoid` boxes
  *  ([x, y, w, h]), so nothing sits behind text that has no card of its own. */
-export function snow(seed = 2026, avoid = []) {
+export function snow(seed = 2026, avoid = [], h = 1350) {
   const r = rng(seed);
   const clear = (x, y, pad) => !avoid.some(([ax, ay, aw, ah]) => x > ax - pad && x < ax + aw + pad && y > ay - pad && y < ay + ah + pad);
   let dots = '';
-  for (let i = 0; i < 190; i++) {
-    const x = r() * 1080, y = r() * 1350, s = 1.2 + r() * r() * 4.2, o = 0.25 + r() * 0.6;
+  for (let i = 0; i < Math.round(190 * h / 1350); i++) {
+    const x = r() * 1080, y = r() * h, s = 1.2 + r() * r() * 4.2, o = 0.25 + r() * 0.6;
     if (!clear(x, y, 6)) continue;
     dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${s.toFixed(2)}" fill="#fff" opacity="${o.toFixed(2)}"/>`;
   }
-  return `<svg class="xa xa-snow" viewBox="0 0 1080 1350" aria-hidden="true">${dots}</svg>`;
+  return `<svg class="xa xa-snow" viewBox="0 0 1080 ${h}" aria-hidden="true">${dots}</svg>`;
 }
 
 /** A six-armed snowflake, for scattering. */
@@ -154,4 +154,38 @@ export function snowflake(cls = '') {
   const arm = '<path d="M0 0V-40M0 -14l-9-9M0 -14l9-9M0 -27l-7-7M0 -27l7-7"/>';
   const arms = [0, 60, 120, 180, 240, 300].map((a) => `<g transform="rotate(${a})">${arm}</g>`).join('');
   return `<svg class="xa xa-flake ${cls}" viewBox="-46 -46 92 92" aria-hidden="true"><g stroke="#fff" stroke-width="4.5" stroke-linecap="round" fill="none">${arms}</g></svg>`;
+}
+
+/** Baubles hanging from the top edge, for the tall story format. 1080 × 240. */
+export function baubles() {
+  // [x, string length, radius, colour]
+  const items = [[64, 96, 26, C.red], [168, 150, 34, C.gold], [286, 78, 22, C.blue], [394, 176, 30, C.red],
+    [690, 170, 30, C.gold], [800, 84, 24, C.red], [912, 140, 34, C.blue], [1020, 92, 26, C.gold]];
+  const one = ([x, len, r, c]) => `<line x1="${x}" y1="0" x2="${x}" y2="${len}" stroke="#C9A24A" stroke-width="2" opacity="0.8"/>
+    <rect x="${x - r * 0.28}" y="${len - 4}" width="${r * 0.56}" height="${r * 0.42}" rx="3" fill="#D9B45A"/>
+    <circle cx="${x}" cy="${len + r}" r="${r}" fill="${c}"/>
+    <path d="M${x - r} ${len + r}a${r} ${r * 0.34} 0 0 0 ${2 * r} 0" stroke="#fff" stroke-width="${Math.max(2, r * 0.12)}" fill="none" opacity="0.35"/>
+    <ellipse cx="${x - r * 0.36}" cy="${len + r * 0.6}" rx="${r * 0.22}" ry="${r * 0.32}" fill="#fff" opacity="0.55" transform="rotate(-30 ${x - r * 0.36} ${len + r * 0.6})"/>`;
+  return `<svg class="xa xa-baubles" viewBox="0 0 1080 240" aria-hidden="true">${items.map(one).join('')}</svg>`;
+}
+
+/** Snowy hills with small pines and gifts, for the bottom of the story format. 1080 × 260. */
+export function snowHills() {
+  const pine = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})">
+    <rect x="-5" y="-4" width="10" height="16" fill="${C.brown}"/>
+    <path d="M0 -92L-30 -40h12L-38 -6h76L18 -40h12z" fill="${C.greenDark}"/>
+    <path d="M0 -92l-12 22 12-6 12 6zM-24 -40l10-2 6 6 8-6 8 6 6-6 10 2" stroke="#fff" stroke-width="5" fill="none" stroke-linejoin="round" opacity="0.9"/></g>`;
+  return `<svg class="xa xa-hills" viewBox="0 0 1080 260" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 120C180 60 320 110 470 92s330-80 610-20V260H0z" fill="#CFE0FF" opacity="0.55"/>
+  ${pine(150, 112, 0.9)}${pine(236, 128, 0.62)}${pine(880, 98, 1)}${pine(980, 114, 0.7)}
+  <path d="M0 170C220 110 420 170 600 150s300-70 480-30V260H0z" fill="#EEF4FF"/>
+  <path d="M0 214C260 176 520 222 760 204s240-20 320-12V260H0z" fill="#FFFFFF"/>
+  <!-- gifts sitting on the front hill -->
+  <ellipse cx="524" cy="210" rx="70" ry="6" fill="#B9CBEA" opacity="0.7"/>
+  <rect x="466" y="160" width="60" height="48" rx="6" fill="${C.red}"/><rect x="490" y="160" width="12" height="48" fill="${C.gold}"/>
+  <rect x="466" y="178" width="60" height="10" fill="${C.gold}"/>
+  <path d="M496 160c-12-13-26-10-22-2 3 6 14 5 22 2zm0 0c12-13 26-10 22-2-3 6-14 5-22 2z" fill="${C.goldDark}"/>
+  <rect x="532" y="176" width="48" height="32" rx="5" fill="${C.blue}"/><rect x="551" y="176" width="10" height="32" fill="#fff"/>
+  <path d="M556 176c-9-10-20-8-17-2 2 5 11 4 17 2zm0 0c9-10 20-8 17-2-2 5-11 4-17 2z" fill="#DCE8FF"/>
+</svg>`;
 }

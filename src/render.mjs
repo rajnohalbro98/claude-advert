@@ -468,8 +468,11 @@ export function createRenderer({ root, data, outDir }) {
     watch: '<div class="blob b5"></div><div class="blob b4"></div>',
     ecosystem: '<div class="blob b1"></div><div class="blob b3"></div><div class="blob b2"></div>',
     hero: '<div class="glow g5"></div><div class="beams"></div>',
-    // snow stays clear of the header line, the headline and the T&C line
-    xmas: xmasArt.snow(2026, [[52, 48, 440, 32], [52, 100, 740, 120], [52, 1246, 976, 104]]) + xmasArt.lights() + xmasArt.snowflake('f1') + xmasArt.snowflake('f2') + xmasArt.snowflake('f3'),
+    // snow stays clear of the header line, the headline and the T&C line. The story format (1080×1920) keeps all
+    // text in the centre safe zone and fills the 250px bands top and bottom with baubles and snowy hills.
+    xmas: (pg) => pg.format === 'story'
+      ? xmasArt.snow(2026, [[52, 254, 440, 32], [720, 246, 320, 48], [52, 306, 740, 120], [52, 1560, 976, 120]], 1920) + xmasArt.lights() + xmasArt.baubles() + xmasArt.snowHills() + xmasArt.snowflake('f1') + xmasArt.snowflake('f2') + xmasArt.snowflake('f3')
+      : xmasArt.snow(2026, [[52, 48, 440, 32], [720, 40, 320, 48], [52, 100, 740, 120], [52, 1246, 976, 104]]) + xmasArt.lights() + xmasArt.snowflake('f1') + xmasArt.snowflake('f2') + xmasArt.snowflake('f3'),
   };
   const THEME = { aBudget: 'light', aMid: 'light', sSeries: 'dark', zSeries: 'dark', tabUltra: 'dark', tabFeS: 'light', buds: 'dark', watch: 'light', ecosystem: 'light', hero: 'dark', xmas: 'dark' };
 
@@ -482,9 +485,10 @@ export function createRenderer({ root, data, outDir }) {
 <style>${fontCss}</style>
 <link rel="stylesheet" href="${rel(path.join(root, 'src/styles.css'))}">
 <link rel="stylesheet" href="${rel(path.join(root, 'src/layouts.css'))}">
+${pg.format === 'story' ? '<style>html, body { height: 1920px; }</style>' : ''}
 </head><body>
-<main class="page theme-${THEME[pg.layout]} L-${pg.layout}${data.store.disclaimer ? ' has-disclaimer' : ''}" data-page="${pg.n}">
-  ${bg(pg, DECOR[pg.layout] ?? '')}
+<main class="page theme-${THEME[pg.layout]} L-${pg.layout}${pg.format ? ` fmt-${pg.format}` : ''}${data.store.disclaimer ? ' has-disclaimer' : ''}" data-page="${pg.n}">
+  ${bg(pg, typeof DECOR[pg.layout] === 'function' ? DECOR[pg.layout](pg) : DECOR[pg.layout] ?? '')}
   ${header(pg)}
   <section class="content">${body}</section>
   ${footer()}

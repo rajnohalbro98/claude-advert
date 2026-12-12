@@ -52,6 +52,11 @@ differ. Santa, the tree, the lights and the snow are vector illustrations drawn 
 the product photos are the same untouched official images. It runs through the same layout and price checks as the
 10 pages but sits outside the 01/10–10/10 series.
 
+**Story version** for Instagram/Facebook Stories and WhatsApp Status: `output/extras/christmas-story.png`
+(1080 × 1920) and `christmas-story@2x.png` (2160 × 3840). Same offers and artwork; every line of text sits in the
+centre safe zone, 250 px clear of the top and bottom where the apps draw their own controls, and QC fails if any text
+strays outside it. The top band carries hanging baubles, the bottom band snowy hills with pines and gifts.
+
 Hi-res copies at 2160 × 2700 are in `output/hires/`. The contact sheet is `output/contact-sheet.png`.
 The full QC results are in [`docs/QC_REPORT.md`](docs/QC_REPORT.md).
 

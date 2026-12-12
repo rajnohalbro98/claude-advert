@@ -132,9 +132,13 @@ else {
   for (const pg of dom.extras ?? []) {
     const src = data.extras.find((e) => e.slug === pg.slug);
     const from = data.pages.find((p) => p.n === src.offersFrom);
-    checkRendered(pg, src, `${src.eyebrow} artwork`);
+    const where = `${src.eyebrow} artwork (${src.slug})`;
+    checkRendered(pg, src, where);
+    // Stories: app UI covers roughly the top and bottom 250px, so every line of text must sit between them
+    if (pg.format === 'story' && (pg.textTop < 250 || pg.textBottom > pg.height - 250))
+      fail(`${where}: text from y=${pg.textTop} to y=${pg.textBottom} leaves the story safe zone (250–${pg.height - 250})`);
     const want = [from.hero, ...from.featured].sort().join(','), got = pg.offers.map((o) => o.ref).sort().join(',');
-    if (want !== got) fail(`${src.eyebrow} artwork: offers ${got} differ from page ${src.offersFrom}'s ${want}`);
+    if (want !== got) fail(`${where}: offers ${got} differ from page ${src.offersFrom}'s ${want}`);
   }
 }
 

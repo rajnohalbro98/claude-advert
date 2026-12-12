@@ -156,7 +156,10 @@ function measurePage() {
   const probe = (fam) => { const s = document.createElement('span'); s.style.cssText = `position:absolute;visibility:hidden;font:700 60px ${fam};white-space:nowrap`; s.textContent = 'Galaxy RM 9,899 Wmg'; document.body.appendChild(s); const w = s.getBoundingClientRect().width; s.remove(); return w; };
   const sharpAvailable = probe('"Samsung Sharp Sans", monospace') !== probe('monospace');
 
-  return { issues, minPromo, promoWeight, maxOther, maxOtherText, ratios, minFont, smallText, offers, missingSlots, filledSlots, brokenImages, sharpAvailable };
+  // vertical extent of all customer-facing text, for the story safe-zone check
+  const allRects = textRects.flatMap((t) => t.rects);
+  const textTop = Math.round(Math.min(...allRects.map((r) => r.top)) - pr.top), textBottom = Math.round(Math.max(...allRects.map((r) => r.bottom)) - pr.top);
+  return { issues, minPromo, promoWeight, maxOther, maxOtherText, ratios, minFont, smallText, offers, missingSlots, filledSlots, brokenImages, sharpAvailable, textTop, textBottom };
 }
 
 // ---------- run ----------
@@ -203,18 +206,21 @@ if ((data.extras ?? []).length) {
     const htmlFile = path.join(buildDir, `extra-${pg.slug}.html`);
     fs.writeFileSync(htmlFile, renderer.page(pg, { fontCss: css }));
     const url = pathToFileURL(htmlFile).href;
-    const shots = [[ctx1, `${pg.slug}.png`, {}], [ctx2, `${pg.slug}@2x.png`, {}], [ctx4, `${pg.slug}-print@4x.jpg`, { type: 'jpeg', quality: 92 }]];
+    // story format: 1080×1920, no print-size copy
+    const h = pg.format === 'story' ? 1920 : H;
+    const shots = [[ctx1, `${pg.slug}.png`, {}], [ctx2, `${pg.slug}@2x.png`, {}], [pg.format === 'story' ? null : ctx4, `${pg.slug}-print@4x.jpg`, { type: 'jpeg', quality: 92 }]];
     let m;
     for (const [ctx, file, opt] of shots) {
       if (!ctx) continue;
       const p = await ctx.newPage();
+      await p.setViewportSize({ width: W, height: h });
       await p.goto(url, { waitUntil: 'load' });
       await p.evaluate(() => document.fonts.ready);
-      await p.screenshot({ path: path.join(extrasDir, file), clip: { x: 0, y: 0, width: W, height: H }, ...opt });
+      await p.screenshot({ path: path.join(extrasDir, file), clip: { x: 0, y: 0, width: W, height: h }, ...opt });
       if (!m) m = await p.evaluate(measurePage);
       await p.close();
     }
-    extras.push({ n: pg.n, name: `extras/${pg.slug}`, slug: pg.slug, offersFrom: pg.offersFrom, ...m });
+    extras.push({ n: pg.n, name: `extras/${pg.slug}`, slug: pg.slug, format: pg.format ?? 'feed', height: h, offersFrom: pg.offersFrom, ...m });
     console.log(`✓ extras/${pg.slug}.png  (${m.offers.length} price entries)${m.issues.length ? `  ⚠ ${m.issues.length} layout issue(s)` : ''}`);
   }
   if (ctx4) await ctx4.close();
